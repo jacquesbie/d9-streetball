@@ -97,3 +97,8 @@ parrets assists til hinanden holdes op mod 34 kendte NBA-par. Nye kendte par til
 
 `log/` er en underside kun til Jacob: ikke i menuen, `noindex`, et stille link sidst i sidefoden (sat af `site_sider.js`).
 Den er ikke låst. Hver udgivelse, der ændrer tal eller sider, får en linje øverst i `log/log.json` (`{"d": "ÅÅÅÅ-MM-DD", "t": "tekst"}`).
+
+## Sidst opdateret (29. nov. 2026)
+
+Tidspunktet under titlen skal med ved hver ændring af sitet. `deploy.sh` kører `saet-tid.py`, hver gang der er noget at udgive.
+Udgiver du uden `deploy.sh` (fx fra en session i skyen), så kør `python3 saet-tid.py` før commit.

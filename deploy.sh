@@ -33,6 +33,8 @@ main() {
   python3 fjern-kampe.py
   # "Udvikling" i box scoren: sidens egen kopi (udvikling.js) gælder, også når build_site.py har bagt en ældre ind.
   python3 saet-udvikling.py
+  # "Sidst opdateret" under titlen sættes til nu, hver gang der er noget at udgive (Jacob 29. nov. 2026: "Det skal altid med").
+  if [ -n "$(git status --porcelain)" ]; then python3 saet-tid.py; fi
   git add -A
   if git diff --cached --quiet; then
     # Intet nyt at committe, men ligger der commits, som aldrig kom op (fx efter et afvist push), sendes de nu.
