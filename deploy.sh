@@ -34,7 +34,11 @@ main() {
   # "Udvikling" i box scoren: sidens egen kopi (udvikling.js) gælder, også når build_site.py har bagt en ældre ind.
   python3 saet-udvikling.py
   git add -A
-  if git diff --cached --quiet; then echo "Ingen ændringer at udgive."; exit 0; fi
+  if git diff --cached --quiet; then
+    # Intet nyt at committe, men ligger der commits, som aldrig kom op (fx efter et afvist push), sendes de nu.
+    if [ -n "$(git rev-list '@{u}..HEAD' 2>/dev/null)" ]; then git push; echo "Udgivet: https://jacquesbie.github.io/d9-streetball/"; else echo "Ingen ændringer at udgive."; fi
+    exit 0
+  fi
   # Medforfatter-linjen kommer fra D9_COAUTHOR, så den passer til den session, der udgiver (fx "Claude Fable 5.2 <noreply@anthropic.com>").
   git commit -m "Opdatér stats ($(date +%Y-%m-%d))" -m "Co-Authored-By: ${D9_COAUTHOR:-Claude <noreply@anthropic.com>}"
   git push
