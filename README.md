@@ -13,6 +13,11 @@ dem igen før hver udgivelse. Datoerne står øverst i `fjern-kampe.py`.
 Sikkerhedskopi: hele den gamle side med de to dage er commit `0439fd4` i git-historikken (`git show 0439fd4:index.html`);
 den ligger ikke på hjemmesiden. Skal dagene med igen: slet datoerne i `fjern-kampe.py`, byg og udgiv.
 
+**Udvikling** (29. nov.): visningen "Udvikling" i box scoren ligger i `udvikling.js`. `build_site.py` bager stadig sin egen
+(ældre) kopi ind i `index.html`, så `./deploy.sh` kører `saet-udvikling.py`, der sætter `udvikling.js` ind i stedet før hver
+udgivelse. Ret derfor Udvikling i `udvikling.js`. Trendlinjerne (form = seneste `FORM_DAGE` spilledage, og snit hidtil) står dér.
+`./deploy.sh` henter også selv det, der er lagt på GitHub siden sidst, før den udgiver.
+
 **Sidst opdateret** (fra 19. nov.): linjen under titlen og datoen i bunden sættes af `build_site.py`. Tidspunktet skifter
 kun, når den byggede side ændrer sig: siden bærer selv tidspunktet og en hash af indholdet i meta-tagget `d9-opdateret`, og en
 ny build med samme indhold beholder det gamle tidspunkt. `D9_UPDATED` bruges ikke længere; `D9_UPDATED_ISO=ÅÅÅÅ-MM-DDTHH:MM`

@@ -1,15 +1,44 @@
 #!/usr/bin/env bash
 # Commit and push the rebuilt page; GitHub Pages updates in about a minute.
+# Alt ligger i main(), så bash har læst hele scriptet, før noget køres (scriptet kan selv blive hentet i ny udgave).
 set -euo pipefail
 cd "$(dirname "$0")"
-# build_site.py skriver index.html forfra, så fantasy-knappen (forside.js) sættes ind igen, hvis linket mangler.
-# ?v= skal ændres, når forside.js ændres, så browsere ikke bruger en gammel kopi (GitHub Pages cacher i 10 min).
-grep -q 'src="forside.js' index.html || perl -0pi -e 's#</body>#<script src="forside.js?v=20261120"></script>\n</body>#' index.html
-# 6. jul. og 10. aug. holdes ude af dataene (se fjern-kampe.py), også efter en ny build.
-python3 fjern-kampe.py
-git add -A
-if git diff --cached --quiet; then echo "Ingen ændringer at udgive."; exit 0; fi
-# Medforfatter-linjen kommer fra D9_COAUTHOR, så den passer til den session, der udgiver (fx "Claude Fable 5.2 <noreply@anthropic.com>").
-git commit -m "Opdatér stats ($(date +%Y-%m-%d))" -m "Co-Authored-By: ${D9_COAUTHOR:-Claude <noreply@anthropic.com>}"
-git push
-echo "Udgivet: https://jacquesbie.github.io/d9-streetball/"
+
+main() {
+  # Er der lagt noget på GitHub, som ikke er her (fx ændringer lavet af Claude i skyen), hentes det først. Ellers bliver
+  # push afvist, og rettelser lavet direkte på sitet går tabt. Den nybyggede index.html lægges til side imens og sættes
+  # tilbage bagefter; derefter startes den hentede udgave af deploy.sh forfra.
+  local gren ny
+  gren=$(git rev-parse --abbrev-ref HEAD)
+  if [ -z "${D9_HENTET:-}" ] && git fetch -q origin "$gren" 2>/dev/null && ! git merge-base --is-ancestor FETCH_HEAD HEAD; then
+    echo "Henter nye ændringer fra GitHub først."
+    ny=$(mktemp)
+    cp index.html "$ny"
+    git checkout -q -- index.html
+    if ! git merge -q --no-edit --autostash -X ours FETCH_HEAD; then
+      git merge --abort 2>/dev/null || true
+      cp "$ny" index.html
+      echo "Stop: ændringerne på GitHub kunne ikke flettes ind. Intet er udgivet. Kopiér alt herover og send det til Claude."
+      exit 1
+    fi
+    cp "$ny" index.html
+    rm -f "$ny"
+    D9_HENTET=1 exec bash "$0" "$@"
+  fi
+
+  # build_site.py skriver index.html forfra, så fantasy-knappen (forside.js) sættes ind igen, hvis linket mangler.
+  # ?v= skal ændres, når forside.js ændres, så browsere ikke bruger en gammel kopi (GitHub Pages cacher i 10 min).
+  grep -q 'src="forside.js' index.html || perl -0pi -e 's#</body>#<script src="forside.js?v=20261120"></script>\n</body>#' index.html
+  # 6. jul. og 10. aug. holdes ude af dataene (se fjern-kampe.py), også efter en ny build.
+  python3 fjern-kampe.py
+  # "Udvikling" i box scoren: sidens egen kopi (udvikling.js) gælder, også når build_site.py har bagt en ældre ind.
+  python3 saet-udvikling.py
+  git add -A
+  if git diff --cached --quiet; then echo "Ingen ændringer at udgive."; exit 0; fi
+  # Medforfatter-linjen kommer fra D9_COAUTHOR, så den passer til den session, der udgiver (fx "Claude Fable 5.2 <noreply@anthropic.com>").
+  git commit -m "Opdatér stats ($(date +%Y-%m-%d))" -m "Co-Authored-By: ${D9_COAUTHOR:-Claude <noreply@anthropic.com>}"
+  git push
+  echo "Udgivet: https://jacquesbie.github.io/d9-streetball/"
+}
+
+main "$@"
