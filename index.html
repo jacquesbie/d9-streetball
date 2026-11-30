@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-11-30T08:48|7f08771c7211768e">
+<meta name="d9-opdateret" content="2026-11-30T08:54|ea6b698f233a7bfc">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,19 +144,25 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 .d9-pc-keys div { display: grid; gap: 2px; background: var(--color-bg); border-radius: var(--cds-radius, 8px); padding: 8px 10px; }
 .d9-pc-keys b { font-family: var(--font-anthropic-serif, inherit); font-weight: 400; font-size: 1.35rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .d9-pc-keys span { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
-.d9-pc h4 { margin: 0 0 6px; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium, 600); }
+.d9-pc section { display: grid; gap: 6px; min-width: 0; }
+.d9-pc-cols { display: grid; gap: 14px 28px; }
+.d9-pc-cols > div { display: grid; gap: 14px; align-content: start; min-width: 0; }
+@media (min-width: 56rem) { dialog.d9-pc { width: min(60rem, calc(100vw - 1.5rem)); } .d9-pc-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.d9-pc-rows { display: grid; grid-template-columns: minmax(0, 1fr) max-content max-content; }
+.d9-pc-rows > * { padding: 5px 0 5px 12px; border-bottom: 1px solid var(--color-border-line); display: flex; align-items: center; }
+.d9-pc-rows .l { padding-left: 0; }
+.d9-pc-rows .l { color: var(--color-fg-muted); }
+.d9-pc-rows b { font-weight: 600; font-variant-numeric: tabular-nums; justify-content: flex-end; }
+.d9-pc-rows .r { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); min-width: 4.5rem; }
+.d9-pc h4 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium, 600); }
 .d9-pc-pt { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 5px 10px; align-items: center; font-size: var(--cds-font-size-caption); }
 .d9-pc-pt i { display: block; height: 8px; border-radius: 4px; background: var(--d9-accent, var(--color-fg)); min-width: 2px; }
 .d9-pc-pt span:last-child { font-variant-numeric: tabular-nums; color: var(--color-fg-muted); }
-.d9-pc-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.d9-pc ul.d9-pc-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
-.d9-pc-list li span { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
-.d9-pc-stop { color: var(--color-fg); }
 .d9-pc-foot { display: flex; flex-wrap: wrap; gap: 8px; }
 .d9-pc-go { font: inherit; font-size: var(--cds-font-size-caption); cursor: pointer; text-decoration: none; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); border-radius: 999px; padding: 7px 14px; }
 .d9-pc-go:hover { border-color: var(--d9-accent, var(--color-fg-muted)); }
 .d9-pc-go.main { background: var(--color-fg); color: var(--color-panel); border-color: var(--color-fg); }
-@media (max-width: 30rem) { .d9-pc-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); } .d9-pc-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 30rem) { .d9-pc-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .d9 table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
 .d9 th, .d9 td { padding: 6px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--color-border-line); }
 .d9 th:first-child, .d9 td:first-child { text-align: left; position: sticky; left: 0; background: var(--color-panel); }
@@ -258,7 +264,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-11-30T08:48">30. nov. 2026 kl. 08:48</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-11-30T08:54">30. nov. 2026 kl. 08:54</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -308,7 +314,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
         <button class="d9-chip" data-mode="udv" title="Én spillers tal pr. spilledag: bliver det bedre?">Udvikling</button>
       </div></div>
     </div>
-    <p class="d9-boxtip" id="box-tip"><span aria-hidden="true">›</span> Tryk på en spiller i tabellen for at se et kort overblik over, hvordan spilleren spiller.</p>
+    <p class="d9-boxtip" id="box-tip"><span aria-hidden="true">›</span> Tryk på en spiller i tabellen for at se spillerens avancerede tal.</p>
     <div class="d9-scroll" id="box-table" data-source="player_games" aria-describedby="box-tip"></div>
   </section>
 
@@ -705,7 +711,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 </div>
 
 
-<p class="d9-foot">Opdateret 30. nov. 2026 kl. 08:48 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 30. nov. 2026 kl. 08:54 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -1306,11 +1312,9 @@ boxTable.addEventListener('click', (e) => {
   boxSort = boxSort && boxSort.col === col ? { col, dir: -boxSort.dir } : { col, dir: col === 'player' || col === 'res' ? 1 : -1 };
   drawAll();
 });
-// Player card (30 Nov 2026, user: "Man skal kunne klikke på hver spiller i tabellen for så at se et mere detaljeret
-// overblik over hvordan spilleren spiller ... det vigtigste uden at det bliver for meget"). A row of the box score opens
-// a dialog with the short version of the scouting report: who he resembles, four key numbers, how his baskets come
-// about, up to three strengths and weaknesses, one way to stop him, and the way on to the full report. Everything comes
-// from scoutAll() (all 3v3 and 4v4 games, whatever the filters say), so nothing is calculated twice.
+// Player card (30 Nov 2026): a row of the box score opens a dialog with the player's advanced numbers and the detail
+// behind the table's columns (see the blocks in playerCard). Everything comes from scoutAll() and seasonAll() (all 3v3
+// and 4v4 games, whatever the filters say), so nothing is calculated twice.
 boxTable.addEventListener('click', (e) => { const r = e.target.closest('tr[data-player]'); if (r && !e.target.closest('a')) playerCard(r.dataset.player, r.querySelector('button')); });
 let pcDlg = null, pcFrom = null;
 function playerCard(name, from) {
@@ -1327,28 +1331,62 @@ function playerCard(name, from) {
   const head = el('div', { className: 'd9-pc-head' }, el('div', {}, el('h3', { id: 'pc-h', textContent: s.p }),
     el('p', { className: 'sub', textContent: nOf(s.gp, 'kamp', 'kampe') + ' · ' + s.won + (s.won === 1 ? ' sejr' : ' sejre') + ' og ' + s.lost + ' nederlag' })), luk);
   const parts = [head];
-  if (s.nba) parts.push(el('p', {}, 'Minder om ', el('b', { textContent: s.nba.n }), ': ' + s.nba.d.charAt(0).toLowerCase() + s.nba.d.slice(1) + '.'));
-  const tags = styleTags(s.st);
-  if (tags.length) { const ul = el('ul', { className: 'd9-tags' }, ...tags.map((t) => el('li', { textContent: t }))); ul.setAttribute('aria-label', 'Spillestil'); parts.push(ul); }
-  const key = (lbl, v, f) => el('div', {}, el('b', { textContent: v == null ? '–' : f(v) }), el('span', { textContent: lbl }));
-  parts.push(el('div', { className: 'd9-pc-keys' }, key('Point pr. kamp', s.ppg, dk), key('Rebounds pr. kamp', s.rpg, dk), key('Assists pr. kamp', s.apg, dk), key('Skud-%', s.fgp, (v) => Math.round(v * 100) + '%')));
-  // how the baskets come about (video-typed baskets, at least 6)
-  if (s.st && s.st.tfgm >= 6) {
-    const pts = PT.map((t) => ({ t, n: s.st.pt[t.id].n })).filter((o) => o.n).sort((a, b) => b.n - a.n);
-    parts.push(el('div', {}, el('h4', { textContent: 'Sådan scorer ' + s.p }), el('div', { className: 'd9-pc-pt' },
-      ...pts.flatMap((o) => { const bar = el('i'); bar.style.width = Math.round((100 * o.n) / pts[0].n) + '%'; return [el('span', { textContent: o.t.label }), el('div', {}, bar), el('span', { textContent: pctTxt(o.n, s.st.tfgm) })]; })),
-      el('p', { className: 'sub', style: 'margin-top:6px', textContent: 'Andel af ' + s.st.tfgm + ' kurve set i videoen.' })));
+  // 30 Nov 2026, second round (user: "mere tænkt avancerede stats og mere detaljer på dem som stod i tabellen. Ikke
+  // gentagelser"): nothing that is already a column of the box score. Four blocks: the player's share of the team's
+  // numbers, the shots in detail, impact, and who he plays well with and against. Ranks are among the regulars (S.Q).
+  const X = seasonAll(scope), Q = S.Q, st = s.st;
+  const rankTxt = (f) => { if (!s.q) return ''; const v = f(s); if (v == null) return ''; const xs = Q.map(f).filter((x) => x != null); return 'nr. ' + (1 + xs.filter((x) => x > v + 1e-9).length) + ' af ' + xs.length; };
+  const row = (lbl, val, rank) => (val == null || val === '–' ? [] : [el('span', { className: 'l', textContent: lbl }), el('b', { textContent: val }), el('span', { className: 'r', textContent: rank || '' })]);
+  const sec = (h, rows, note) => { const k = rows.flat(); return k.length ? el('section', {}, el('h4', { textContent: h }), el('div', { className: 'd9-pc-rows' }, ...k), ...(note ? [el('p', { className: 'sub', textContent: note })] : [])) : null; };
+  // 1. share of the team's numbers (1.0 = an average team-mate)
+  const andel = [['usg', 'Skud'], ['pts', 'Point'], ['reb', 'Rebounds'], ['ast', 'Assists']].filter(([f]) => s.x[f].v != null);
+  if (andel.length) parts.push(el('section', {}, el('h4', { textContent: 'Andel af holdets tal' }),
+    el('div', { className: 'd9-pc-keys' }, ...andel.map(([f, lbl]) => el('div', {}, el('b', { textContent: dk(s.x[f].v) + '×' }), el('span', { textContent: lbl }),
+      el('span', { textContent: s.q && s.rank[f] ? 'nr. ' + s.rank[f].rank + ' af ' + s.rank[f].n : ' ' })))),
+    el('p', { className: 'sub', textContent: '1,0× er en gennemsnitlig holdkammerat i de samme kampe.' })));
+  // 2. the shots in detail
+  const zt = (q) => (q.a ? q.m + ' af ' + q.a + ' (' + pctTxt(q.m, q.a) + ')' : null), xf = X.xf.get(s.p), far = { m: s.z46.m + s.z6.m, a: s.z46.a + s.z6.a };
+  const zr = (ok) => rankTxt((o) => { const q = ok(o); return q.a >= 4 ? q.m / q.a : null; });
+  const skud = sec('Skuddene', [
+    row('Ved kurven (højst 2 m)', zt(s.rim), s.rim.a >= 4 ? zr((o) => o.rim) : ''),
+    row('2–4 m', zt(s.z24), s.z24.a >= 4 ? zr((o) => o.z24) : ''),
+    row('4 m og ud', zt(far), far.a >= 4 ? zr((o) => ({ m: o.z46.m + o.z6.m, a: o.z46.a + o.z6.a })) : ''),
+    row('Mod forventet (xFG)', xf && xf.n ? pctTxt(xf.m, xf.n) + ' mod ' + Math.round((100 * xf.x) / xf.n) + '%' : null, xf && xf.n ? pp((xf.m - xf.x) / xf.n) : ''),
+    row('Kurve på en aflevering', st.astk ? pctTxt(st.ast, st.astk) : null, st.astk ? st.ast + ' af ' + st.astk : ''),
+    row('Skud-% efter scoring / bom', s.hh.an >= 5 && s.hh.bn >= 5 ? pctTxt(s.hh.am, s.hh.an) + ' / ' + pctTxt(s.hh.bm, s.hh.bn) : null, ''),
+  ]);
+  if (skud) {
+    if (st.tfgm >= 6) {
+      const pts = PT.map((t) => ({ t, n: st.pt[t.id].n })).filter((o) => o.n).sort((a, b) => b.n - a.n);
+      skud.append(el('div', { className: 'd9-pc-pt' }, ...pts.flatMap((o) => { const bar = el('i'); bar.style.width = Math.round((100 * o.n) / pts[0].n) + '%';
+        return [el('span', { textContent: o.t.label }), el('div', {}, bar), el('span', { textContent: pctTxt(o.n, st.tfgm) })]; })),
+        el('p', { className: 'sub', textContent: 'Sådan bliver kurvene til (' + st.tfgm + ' kurve set i videoen).' }));
+    }
   }
-  if (s.q) {
-    const ranked = SCOUT_BARS.filter(([f]) => f !== 'usg' && s.rank[f] && !(s.x[f] && s.x[f].n < (SCOUT_LISTN[f] || 0))).map(([f, sg, label]) => ({ f, label, z: sg * s.z[f] }));
-    const good = ranked.filter((o) => o.z >= 0.6).sort((a, b) => b.z - a.z).slice(0, 3), bad = ranked.filter((o) => o.z <= -0.6).sort((a, b) => a.z - b.z).slice(0, 3);
-    const col = (h, xs, none) => el('div', {}, el('h4', { textContent: h }), xs.length
-      ? el('ul', { className: 'd9-pc-list' }, ...xs.map((o) => el('li', {}, o.label + ' ', el('span', { textContent: 'nr. ' + s.rank[o.f].rank + ' af ' + s.rank[o.f].n }))))
-      : el('p', { className: 'sub', textContent: none }));
-    parts.push(el('div', { className: 'd9-pc-two' }, col('Styrker', good, 'Ingen klare endnu.'), col('Svagheder', bad, 'Ingen klare.')));
-    const stop = scoutStop(s)[0];
-    if (stop) parts.push(el('div', {}, el('h4', { textContent: 'Sådan stopper du ' + s.p }), el('p', { className: 'd9-pc-stop', textContent: stop.txt })));
-  } else parts.push(el('p', { className: 'sub', textContent: 'Styrker og svagheder kræver mindst ' + SCOUT_MIN + ' kampe med fuld box score; ' + s.p + ' har ' + s.box + '.' }));
+  // 3. impact
+  const gsOf = (name) => { const rs = scope.rows.filter((r) => r.player === name && fullBox(r)); return rs.length ? { v: rs.reduce((t, r) => t + gmsc(r), 0) / rs.length, top: rs.slice().sort((x, y) => gmsc(y) - gmsc(x))[0] } : null; };
+  const gs = gsOf(s.p), er = X.elo.R.get(s.p), tg = s.x.clutch.n, wpaG = (o) => (X.wpa.has(o.p) && o.x.clutch.n ? X.wpa.get(o.p) / o.x.clutch.n : null);
+  const Gl = new Map(scope.games.map((g) => [g.game_id, g.game]));
+  const impact = sec('Impact', [
+    row('Justeret +/- pr. kamp', s.apm != null ? sgnDk(s.apm) : null, rankTxt((o) => o.apm)),
+    row('PIE (100 = snit)', s.pie != null ? String(Math.round(s.pie)) : null, rankTxt((o) => o.pie)),
+    row('Elo pr. kamp', er != null ? String(Math.round(er)) : null, er != null ? 'nr. ' + (X.rank.indexOf(s.p) + 1) + ' af ' + X.rank.length : ''),
+    row('WPA pr. kamp', wpaG(s) != null ? '+' + dk(wpaG(s), 2) : null, rankTxt(wpaG)),
+    row('Game Score, snit', gs ? dk(gs.v).replace('-', '−') : null, rankTxt((o) => { const g = gsOf(o.p); return g ? g.v : null; })),
+    row('Bedste kamp (Game Score)', gs ? dk(gmsc(gs.top)).replace('-', '−') : null, gs ? Gl.get(gs.top.game_id) || '' : ''),
+    row('Kampens spiller', X.potgG.get(s.p) ? (X.potg.get(s.p) || 0) + ' af ' + X.potgG.get(s.p) + ' kampe' : null, ''),
+    row('Clutch-point pr. kamp', tg ? dk(s.clu / tg, 2) : null, tg && s.gw ? nOf(s.gw, 'vinderkurv', 'vinderkurve') : ''),
+  ], 'Justeret +/-: point pr. kamp mod en gennemsnitsspiller, når med- og modspillere er regnet ud. WPA: vinderchance tilføjet med sine kurve.');
+  // 4. with and against whom
+  const med = sec('Med og mod hvem', [
+    row('Afleverer mest til', s.giveTop ? s.giveTop.who : null, s.giveTop ? nOf(s.giveTop.n, 'assist', 'assists') : ''),
+    row('Får flest oplæg fra', s.getTop ? s.getTop.who : null, s.getTop ? nOf(s.getTop.n, 'assist', 'assists') : ''),
+    row('Vinder mest sammen med', s.mate ? s.mate.who : null, s.mate ? s.mate.w + ' af ' + s.mate.g + ' kampe' : ''),
+    row('Nemesis', s.nem ? s.nem.opp : null, s.nem ? s.nem.mine + '–' + s.nem.his + ' på ' + dk(s.nem.sec / 60) + ' min' : ''),
+    row('Yndlingsmodstander', s.fav ? s.fav.opp : null, s.fav ? s.fav.mine + '–' + s.fav.his + ' på ' + dk(s.fav.sec / 60) + ' min' : ''),
+  ], s.nem || s.fav ? 'Nemesis og yndlingsmodstander: point for og imod, når de to dækker hinanden.' : '');
+  parts.push(el('div', { className: 'd9-pc-cols' }, el('div', {}, ...[skud].filter(Boolean)), el('div', {}, ...[impact, med].filter(Boolean))));
+  if (!s.q) parts.push(el('p', { className: 'sub', textContent: 'Placeringer kræver mindst ' + SCOUT_MIN + ' kampe med fuld box score; ' + s.p + ' har ' + s.box + '.' }));
   // the way on: the full scouting report (the chosen player follows along), and the coach report where there is one
   const fuld = el('button', { type: 'button', className: 'd9-pc-go main', textContent: 'Hele scouting-rapporten med video →' });
   fuld.addEventListener('click', () => {
@@ -1359,7 +1397,7 @@ function playerCard(name, from) {
   const foot = el('div', { className: 'd9-pc-foot' }, fuld);
   if ((window.D9_TRAENER || []).includes(s.p)) foot.append(el('a', { className: 'd9-pc-go', href: 'traener/' + s.p.toLowerCase() + '/', textContent: 'Trænerrapport →' }));
   parts.push(foot);
-  pcDlg.replaceChildren(...parts);
+  pcDlg.replaceChildren(...parts.filter(Boolean));
   if (!pcDlg.open) pcDlg.showModal();
   pcDlg.scrollTop = 0;
 }
@@ -1443,7 +1481,7 @@ function drawBox(sel) {
   const addRow = (l, isTotal) => {
     const tr = tb.insertRow(); const t0 = document.createElement('th'); t0.scope = 'row'; tr.append(t0);
     if (!isTotal && canOpen.has(l.player)) {
-      const b = el('button', { type: 'button', className: 'd9-pbtn', textContent: l.player, title: 'Se hvordan ' + l.player + ' spiller' }); b.setAttribute('aria-haspopup', 'dialog');
+      const b = el('button', { type: 'button', className: 'd9-pbtn', textContent: l.player, title: 'Avancerede tal for ' + l.player }); b.setAttribute('aria-haspopup', 'dialog');
       t0.append(b); tr.className = 'd9-prow'; tr.dataset.player = l.player;
     } else t0.textContent = l.player;
     const nba = !isTotal && nbaOf.get(l.player);
