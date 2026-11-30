@@ -1,6 +1,10 @@
 [
  {
   "d": "2026-11-30",
+  "t": "Spillerne i box scoren på forsiden kan nu trykkes på (navnet er understreget med en lille pil, og der står en linje om det over tabellen). Et tryk åbner et kort spillerkort: hvem spilleren minder om, spillestils-mærker, fire nøgletal, hvordan kurvene bliver til (pull-up, drive, catch & shoot, cut, putback), op til tre styrker og svagheder, ét råd til at stoppe spilleren og knapper videre til hele scouting-rapporten og trænerrapporten. Alt kommer fra scouting-rapporten (alle 3v3- og 4v4-kampe, uanset filtre). Ingen tal er ændret."
+ },
+ {
+  "d": "2026-11-30",
   "t": "Box scoren på forsiden er altid slået helt ud (ingen \"Vis alle\"-knap mere). Efter hver spillers navn står i parentes den NBA-spiller, vedkommende minder mest om (fra scouting-rapporten). Ingen tal er ændret."
  },
  {
