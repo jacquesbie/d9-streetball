@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-11-30T08:29|1509389cbe34066b">
+<meta name="d9-opdateret" content="2026-11-30T08:33|a29b1a9976654e3a">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,7 +122,6 @@ html:not([data-side="forside"]) #hl-card { display: none; }
 .d9-scroll { overflow: auto; max-height: 34rem; min-width: 0; }
 #box-table.d9-scroll { max-height: none; }
 .d9-nbalik { color: var(--color-muted, inherit); font-weight: 400; opacity: .75; }
-.d9-op { color: var(--color-ok); } .d9-ned { color: var(--color-bad); } .d9-fladt { color: var(--color-muted, inherit); }
 .d9 table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
 .d9 th, .d9 td { padding: 6px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--color-border-line); }
 .d9 th:first-child, .d9 td:first-child { text-align: left; position: sticky; left: 0; background: var(--color-panel); }
@@ -224,7 +223,7 @@ html:not([data-side="forside"]) #hl-card { display: none; }
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-11-30T08:29">30. nov. 2026 kl. 08:29</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-11-30T08:33">30. nov. 2026 kl. 08:33</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -670,7 +669,7 @@ html:not([data-side="forside"]) #hl-card { display: none; }
 </div>
 
 
-<p class="d9-foot">Opdateret 30. nov. 2026 kl. 08:29 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 30. nov. 2026 kl. 08:33 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -1272,8 +1271,6 @@ boxTable.addEventListener('click', (e) => {
 });
 const BOX_COLS = [
   { id: 'gp', label: 'Kampe' },
-  // 30 Nov 2026 (user): an arrow and a number for whether the player is trending up or down, adjusted for who he plays with
-  { id: 'TREND', label: 'Trend', trend: true },
   { id: 'MIN', label: 'MIN' }, { id: 'PTS', label: 'PTS' },
   { id: 'FG', label: 'FGM–FGA', pair: ['FGM', 'FGA'] }, { id: 'FGP', label: 'FG%', pct: ['FGM', 'FGA'] },
   { id: 'P2', label: '2PM–2PA', pair: ['P2M', 'P2A'] }, { id: 'P2P', label: '2P%', pct: ['P2M', 'P2A'] },
@@ -1296,7 +1293,7 @@ function boxLine(rs, mode) {
   const val = (r, f) => { const x = num(r[f]); return x === null || mode !== 'fmt' || !FMT_SCALED.has(f) ? x : (x * fmtSize(r)) / 3; };
   const agg = (f) => { const xs = rs.map((r) => val(r, f)).filter((x) => x !== null); if (!xs.length) return null; const t = xs.reduce((a, b) => a + b, 0); return mode === 'sum' ? t : t / xs.length; };
   for (const c of BOX_COLS) {
-    if (c.id === 'gp' || c.trend) continue;
+    if (c.id === 'gp') continue;
     if (c.pair) out[c.id] = [agg(c.pair[0]), agg(c.pair[1])];
     else if (c.pct) { let a = 0, b = 0; for (const r of rs) { const x = num(r[c.pct[0]]), y = num(r[c.pct[1]]); if (x === null || y === null) continue; a += x; b += y; } out[c.id] = b > 0 ? (a / b) * 100 : null; }
     else out[c.id] = agg(c.id);
@@ -1304,7 +1301,6 @@ function boxLine(rs, mode) {
   return out;
 }
 function boxFmt(c, v, mode) {
-  if (c.trend) return v === null || v === undefined ? '–' : (v >= TREND_MIN ? '▲ +' : v <= -TREND_MIN ? '▼ −' : '► ') + Math.abs(v).toFixed(1);
   if (c.kpi) return v === null || v === undefined ? '–' : c.kpi(v);
   const one = (x) => (x === null || x === undefined ? '–' : mode === 'sum' && c.id !== 'MIN' ? String(Math.round(x * 10) / 10) : x.toFixed(1));
   if (c.id === 'gp') return String(v);
@@ -1318,46 +1314,6 @@ function boxFmt(c, v, mode) {
   return one(v);
 }
 const sortVal = (c, v) => (c.pair ? (v[0] ?? null) : v);
-
-// ---------- trend, adjusted for who he plays with ----------
-// 30 Nov 2026 (user: "en pil eller tal der viser om man er opad eller nedad trendende i sit spil. Justeret for hvem man
-// spiller sammen med"). The same ridge regression as the adjusted +/- (a game's point difference = the sum of the
-// players' shares of the game, own team +, opponents -), but every player gets two columns: his level over all games
-// and an extra "recent" step that only counts in the last TREND_DAGE game days. The step is shrunk harder than the
-// level (TREND_LAMBDA_D), so one hot day against weak opposition hardly moves it. The number is the step in points per
-// game: how much better (+) or worse (-) the team does with him on the floor lately than his own level over the season,
-// with team-mates and opponents taken out. All 3v3 and 4v4 games, whatever the filters say. Needs a recent game and at
-// least TREND_MIN_GAMES earlier ones; otherwise no number.
-const TREND_DAGE = 2, TREND_LAMBDA_D = 8, TREND_MIN = 0.5, TREND_MIN_GAMES = 2;
-let trendKey = null, trendRes = new Map();
-function boxTrend() {
-  const sc = scoutScope(); if (!sc) return new Map();
-  const src = [dset('player_games').data, dset('games').data];
-  if (trendKey && src.every((d, i) => d === trendKey[i])) return trendRes;
-  const G = new Map(sc.games.map((g) => [g.game_id, g]));
-  const days = [...new Set(sc.games.map((g) => g.date))].sort(), recent = new Set(days.slice(-TREND_DAGE));
-  const byGame = new Map(); for (const r of sc.rows) { if (!byGame.has(r.game_id)) byGame.set(r.game_id, []); byGame.get(r.game_id).push(r); }
-  const players = [...new Set(sc.rows.map((r) => r.player))], idx = new Map(players.map((p, i) => [p, i])), n = players.length;
-  const cD = Math.sqrt(IMP_LAMBDA / TREND_LAMBDA_D), X = [], y = [], gR = new Map(players.map((p) => [p, 0])), gE = new Map(players.map((p) => [p, 0]));
-  for (const [gid, rs] of byGame) {
-    const g = G.get(gid), L = num(g && g.length_min), a = rs.find((r) => r.team === 'A');
-    if (!a || a.team_pts == null || a.opp_pts == null) continue;
-    const rec = recent.has(g.date), x = new Array(2 * n).fill(0);
-    for (const r of rs) {
-      const share = r.MIN != null && L ? Math.min(1, Number(r.MIN) / L) : 1, sg = r.team === 'A' ? share : -share, i = idx.get(r.player);
-      x[i] += sg; if (rec) x[n + i] += sg * cD;
-      (rec ? gR : gE).set(r.player, (rec ? gR : gE).get(r.player) + 1);
-    }
-    X.push(x); y.push(Number(a.team_pts) - Number(a.opp_pts));
-  }
-  const out = new Map();
-  if (X.length) {
-    const b = ridge(X, y, IMP_LAMBDA);
-    players.forEach((p, i) => { if (gR.get(p) >= 1 && gE.get(p) >= TREND_MIN_GAMES) out.set(p, { d: b[n + i] * cD, rec: gR.get(p), earlier: gE.get(p), level: b[i] }); });
-  }
-  trendKey = src; trendRes = out;
-  return out;
-}
 
 function drawBox(sel) {
   const p = sel.p;
@@ -1373,10 +1329,9 @@ function drawBox(sel) {
   const single = scope.startsWith('game:');
   const by = new Map(); for (const r of rows) { if (!by.has(r.player)) by.set(r.player, []); by.get(r.player).push(r); }
   const lines = [...by.entries()].map(([player, rs]) => ({ player, res: rs.some((r) => Number(r.won)) ? 'Sejr' : 'Nederlag', ...boxLine(rs, single ? 'sum' : mode) }));
-  // NBA look-alike in brackets and the trend, both from all 3v3/4v4 games (the filters don't apply, like the scouting report)
-  const trend = boxTrend(); let nbaOf = new Map();
+  // NBA look-alike in brackets, from all 3v3/4v4 games (the filters don't apply, like the scouting report)
+  let nbaOf = new Map();
   try { const sc = scoutScope(); if (sc) nbaOf = new Map(scoutAll(sc).list.filter((o) => o.nba).map((o) => [o.p, o.nba])); } catch (e) { console.error(e); }
-  for (const l of lines) { const t = trend.get(l.player); l.TREND = t ? t.d : null; }
   const s = boxSort || { col: 'PTS', dir: -1 };
   const colDef = BOX_COLS.find((c) => c.id === s.col);
   lines.sort((a, b) => {
@@ -1396,9 +1351,7 @@ function drawBox(sel) {
     const nba = !isTotal && nbaOf.get(l.player);
     if (nba) { const m = document.createElement('span'); m.className = 'd9-nbalik'; m.textContent = ' (' + nba.n + ')'; m.title = 'Minder mest om ' + nba.n + ' som NBA-spiller (scouting-rapporten, alle 3v3- og 4v4-kampe)'; t0.append(m); }
     if (single) { const tt = tr.insertCell(); tt.textContent = l.res; tt.style.textAlign = 'left'; }
-    BOX_COLS.forEach((c) => { if (single && c.id === 'gp') return; const td = tr.insertCell(); td.textContent = boxFmt(c, l[c.id], effMode); if (td.textContent === '–') td.className = 'na';
-      if (c.trend && td.textContent !== '–') { const v = l.TREND; td.className = v >= TREND_MIN ? 'd9-op' : v <= -TREND_MIN ? 'd9-ned' : 'd9-fladt'; const t = trend.get(l.player);
-        td.title = 'Justeret +/- de seneste ' + TREND_DAGE + ' spilledage (' + t.rec + ' kampe) i forhold til eget niveau før (' + t.earlier + ' kampe), med holdkammerater og modstandere regnet ud. Point pr. kamp; ▲ op, ▼ ned, ► uændret (under ' + TREND_MIN + ').'; } });
+    BOX_COLS.forEach((c) => { if (single && c.id === 'gp') return; const td = tr.insertCell(); td.textContent = boxFmt(c, l[c.id], effMode); if (td.textContent === '–') td.className = 'na'; });
     if (isTotal) tr.querySelectorAll('th, td').forEach((x) => { x.style.fontWeight = '600'; });
   };
   lines.forEach((l) => addRow(l, false));
