@@ -1,0 +1,148 @@
+{
+ "dato": "2026-11-30",
+ "dage": [
+  {
+   "dato": "2026-11-23",
+   "titel": "Kampgennemgang fra 23. november",
+   "v": "20261123-85eedb",
+   "kampe": {
+    "2026-11-23-k1": {
+     "fil": "2026-11-23/k1.mp4",
+     "billede": "2026-11-23/k1.jpg",
+     "sek": 98,
+     "kurve": 11,
+     "klip": 13,
+     "alle": false,
+     "v": "20261123-85eedb"
+    },
+    "2026-11-23-k2": {
+     "fil": "2026-11-23/k2.mp4",
+     "billede": "2026-11-23/k2.jpg",
+     "sek": 121,
+     "kurve": 14,
+     "klip": 16,
+     "alle": false,
+     "v": "20261123-85eedb"
+    },
+    "2026-11-23-k3": {
+     "fil": "2026-11-23/k3.mp4",
+     "billede": "2026-11-23/k3.jpg",
+     "sek": 89,
+     "kurve": 10,
+     "klip": 12,
+     "alle": false,
+     "v": "20261123-85eedb"
+    }
+   }
+  },
+  {
+   "dato": "2026-11-30",
+   "titel": "Kampgennemgang fra 30. november",
+   "v": "20261130-1e9e4b",
+   "kampe": {
+    "2026-11-30-k1": {
+     "fil": "2026-11-30/k1.mp4",
+     "billede": "2026-11-30/k1.jpg",
+     "sek": 110,
+     "kurve": 12,
+     "klip": 14,
+     "alle": false,
+     "v": "20261130-1e9e4b"
+    },
+    "2026-11-30-k2": {
+     "fil": "2026-11-30/k2.mp4",
+     "billede": "2026-11-30/k2.jpg",
+     "sek": 90,
+     "kurve": 16,
+     "klip": 12,
+     "alle": false,
+     "v": "20261130-1e9e4b"
+    },
+    "2026-11-30-k3": {
+     "fil": "2026-11-30/k3.mp4",
+     "billede": "2026-11-30/k3.jpg",
+     "sek": 104,
+     "kurve": 16,
+     "klip": 14,
+     "alle": false,
+     "v": "20261130-1e9e4b"
+    },
+    "2026-11-30-k4": {
+     "fil": "2026-11-30/k4.mp4",
+     "billede": "2026-11-30/k4.jpg",
+     "sek": 110,
+     "kurve": 21,
+     "klip": 16,
+     "alle": false,
+     "v": "20261130-1e9e4b"
+    }
+   }
+  }
+ ],
+ "kampe": {
+  "2026-11-23-k1": {
+   "fil": "2026-11-23/k1.mp4",
+   "billede": "2026-11-23/k1.jpg",
+   "sek": 98,
+   "kurve": 11,
+   "klip": 13,
+   "alle": false,
+   "v": "20261123-85eedb"
+  },
+  "2026-11-23-k2": {
+   "fil": "2026-11-23/k2.mp4",
+   "billede": "2026-11-23/k2.jpg",
+   "sek": 121,
+   "kurve": 14,
+   "klip": 16,
+   "alle": false,
+   "v": "20261123-85eedb"
+  },
+  "2026-11-23-k3": {
+   "fil": "2026-11-23/k3.mp4",
+   "billede": "2026-11-23/k3.jpg",
+   "sek": 89,
+   "kurve": 10,
+   "klip": 12,
+   "alle": false,
+   "v": "20261123-85eedb"
+  },
+  "2026-11-30-k1": {
+   "fil": "2026-11-30/k1.mp4",
+   "billede": "2026-11-30/k1.jpg",
+   "sek": 110,
+   "kurve": 12,
+   "klip": 14,
+   "alle": false,
+   "v": "20261130-1e9e4b"
+  },
+  "2026-11-30-k2": {
+   "fil": "2026-11-30/k2.mp4",
+   "billede": "2026-11-30/k2.jpg",
+   "sek": 90,
+   "kurve": 16,
+   "klip": 12,
+   "alle": false,
+   "v": "20261130-1e9e4b"
+  },
+  "2026-11-30-k3": {
+   "fil": "2026-11-30/k3.mp4",
+   "billede": "2026-11-30/k3.jpg",
+   "sek": 104,
+   "kurve": 16,
+   "klip": 14,
+   "alle": false,
+   "v": "20261130-1e9e4b"
+  },
+  "2026-11-30-k4": {
+   "fil": "2026-11-30/k4.mp4",
+   "billede": "2026-11-30/k4.jpg",
+   "sek": 110,
+   "kurve": 21,
+   "klip": 16,
+   "alle": false,
+   "v": "20261130-1e9e4b"
+  }
+ },
+ "v": "20261123-85eedb-20261130-1e9e4b"
+}
