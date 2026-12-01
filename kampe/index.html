@@ -351,6 +351,9 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     m.tEnd = m.makes[m.makes.length - 1].t;
     m.tMax = Math.max(m.tEnd, m.shots[m.shots.length - 1].t, 60);
     m.differs = g.score_w != null && (g.score_w !== sc.w || g.score_l !== sc.l);
+    // 1 Dec 2026 (30 Nov game 4): the video's baskets give the losers as many points as the winners or more, against the players' own
+    // result: no running score, graph or 'closed by' text is shown for such a game, only the result and the note
+    if (m.differs && sc.l >= sc.w) { m.has = false; m.modsat = { w: sc.w, l: sc.l }; return m; }
     // lead changes, ties, biggest leads, time in front
     let leader = null, changes = 0, ties = 0, maxW = 0, maxL = 0, prevT = 0;
     const lead = { w: 0, l: 0, t: 0 };
@@ -529,7 +532,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     $('#game-note').textContent = note.join(' ');
     const flow = ['#game-story', '#game-kpis', '#game-legend', '#game-chart', '#wp-h', '#game-wp'];
     if (!m.has) {
-      $('#game-story').textContent = 'Kurvenes rækkefølge kendes ikke i denne kamp, så forløbet kan ikke vises.';
+      $('#game-story').textContent = m.modsat ? 'Videoens kurve giver ' + m.modsat.w + '–' + m.modsat.l + ', og det passer ikke med jeres resultat ' + m.off.w + '–' + m.off.l + ', så forløbet vises ikke for denne kamp.' : 'Kurvenes rækkefølge kendes ikke i denne kamp, så forløbet kan ikke vises.';
       for (const id of flow.slice(1)) $(id).replaceChildren();
       $('#game-list').replaceChildren();
     } else {
