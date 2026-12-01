@@ -68,6 +68,9 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
 
 /* all games: one small card per game with the margin as a sparkline */
 .km-day { display: grid; gap: var(--gap-sm); }
+#days .d9-chip small { font-weight: 400; color: var(--color-fg-muted); margin-left: 4px; }
+#days .d9-chip .vid { margin-left: 5px; font-size: .8em; }
+.km-court .mk.gp { opacity: .6; }
 .km-day h3 { font-size: var(--fs-caption); font-weight: 600; color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .05em; }
 .km-grid { display: grid; gap: var(--gap-sm); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .km-g { font: inherit; text-align: left; cursor: pointer; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line);
@@ -206,9 +209,17 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
   </header>
 
   <section class="d9-card" id="all-card" aria-labelledby="all-h" hidden>
-    <div class="d9-head"><h2 id="all-h">Alle kampe</h2></div>
-    <p class="d9-note">Kurven i hvert kort er føringen kurv for kurv: orange over stregen, når vinderne var foran, blå under, når taberne var. Tryk på en kamp for at se den.</p>
+    <div class="d9-head"><h2 id="all-h">Spilledage</h2></div>
+    <div class="d9-chips" id="days" role="group" aria-label="Spilledag"></div>
     <div id="all" class="d9" style="gap: var(--gap-md)"></div>
+    <details id="day-hl" class="km-more" hidden>
+      <summary id="day-hl-h"></summary>
+      <div class="km-video" style="margin-top: var(--gap-sm)">
+        <video id="day-vid" controls playsinline preload="none"></video>
+        <p class="d9-note" id="day-hl-note"></p>
+      </div>
+    </details>
+    <p class="d9-note">Vælg en spilledag og tryk på en kamp for at se den herunder. Kurven i hvert kort er føringen kurv for kurv: orange over stregen, når vinderne var foran, blå under, når taberne var.</p>
   </section>
 
   <section class="d9-card" id="game-card" aria-labelledby="game-h" hidden>
@@ -305,7 +316,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
   const dayName = (d) => Number(d.slice(8, 10)) + '. ' + MONTHS[Number(d.slice(5, 7)) - 1] + ' ' + d.slice(0, 4);
   const FORMAT_DEFAULT = ['3v3', '4v4'];
 
-  let GAMES = [], Q = 0.2, CUR = null, FMT = new Set(), VID = null;
+  let GAMES = [], Q = 0.2, CUR = null, FMT = new Set(), VID = null, DAY = null, HL = {};
   let EV = new Map();
 
   function fail(msg) { $('#take').replaceChildren(el('span', { className: 'd9-fail', textContent: msg })); }
@@ -411,8 +422,12 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     // shots, assists and rebounds from 'events'; steals, blocks and turnovers from 'defevents' (heat/build_def_events.py)
     EV = byGame([...(data.events || []).filter((e) => e.type === 'shot' || e.type === 'ast' || e.type === 'reb'),
       ...(data.defevents || []).filter((e) => e.type === 'stl' || e.type === 'blk' || e.type === 'tov')]);
-    // game recaps: only the latest game day has them (highlights/kampvideo.py empties video/ on every new day)
+    // game recaps: the two latest game days have them (highlights/kampvideo.py keeps two day folders in video/)
     try { const r = await fetch('video/video.json', { cache: 'no-cache' }); if (r.ok) VID = await r.json(); } catch (e) { VID = null; }
+    // the day's highlight video, also for the two latest game days (highlights/udgiv_dag.py: seneste.* and forrige.*)
+    for (const n of ['seneste', 'forrige']) {
+      try { const r = await fetch('../highlight/' + n + '.json', { cache: 'no-cache' }); if (r.ok) { const h = await r.json(); HL[h.dato] = Object.assign(h, { navn: n }); } } catch (e) {}
+    }
     colourPlayers(data.games || [], data.events || []);
     GAMES = (data.games || []).slice().sort((a, b) => (a.date + String(a.game_no).padStart(2, '0')).localeCompare(b.date + String(b.game_no).padStart(2, '0')))
       .map((g) => build(g, pg.get(g.game_id) || [], sg.get(g.game_id) || []));
@@ -439,9 +454,12 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
 
   function pick(id, scroll) {
     CUR = id;
+    const dag = GAMES.find((m) => m.id === id).g.date;
+    if (dag !== DAY) { DAY = dag; drawAll(); }
     for (const b of document.querySelectorAll('.km-g')) b.setAttribute('aria-pressed', b.dataset.id === id);
     if (decodeURIComponent(location.hash.slice(1)) !== id) history.replaceState(null, '', '#' + id);
     drawGame(GAMES.find((m) => m.id === id));
+    if (scroll === 'dag') return;
     if (scroll) $('#game-card').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
   const gameLink = (m, text) => { const b = el('button', { className: 'km-link', type: 'button', textContent: text || m.g.game }); b.onclick = () => pick(m.id, true); return b; };
@@ -466,8 +484,27 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
   function drawAll() {
     const days = new Map();
     for (const m of GAMES) { if (!days.has(m.g.date)) days.set(m.g.date, []); days.get(m.g.date).push(m); }
-    $('#all').replaceChildren(...[...days].reverse().map(([d, ms]) => el('div', { className: 'km-day' },
-      el('h3', { textContent: dayName(d) + ' · ' + [...new Set(ms.map((m) => m.g.format))].join('/') }),
+    if (!DAY || !days.has(DAY)) DAY = [...days.keys()].pop();
+    // one day open at a time (Jacob 1. dec 2026: "når man vælger en dag så skal de andre kollapse"): a chip per day, newest first
+    const medVideo = (d) => !!HL[d] || days.get(d).some((m) => VID && VID.kampe && VID.kampe[m.id]);
+    $('#days').replaceChildren(...[...days].reverse().map(([d, ms]) => {
+      const b = el('button', { className: 'd9-chip', type: 'button' }, dayName(d).replace(/ \d{4}$/, ''),
+        el('small', { textContent: [...new Set(ms.map((m) => m.g.format))].join('/') + ' · ' + ms.length + (ms.length === 1 ? ' kamp' : ' kampe') }),
+        medVideo(d) ? el('span', { className: 'vid', textContent: '▶', title: 'Med video' }) : null);
+      b.setAttribute('aria-pressed', d === DAY);
+      b.onclick = () => { if (d !== DAY) pick(ms[0].id, 'dag'); };
+      return b;
+    }));
+    const hl = HL[DAY], box = $('#day-hl'), vid = $('#day-vid');
+    box.hidden = !hl;
+    if (!hl) { box.open = false; vid.pause(); vid.removeAttribute('src'); vid.removeAttribute('poster'); vid.load(); }
+    else {
+      const src = '../highlight/' + hl.navn + '.mp4?v=' + hl.v;
+      if (vid.getAttribute('src') !== src) { vid.pause(); vid.poster = '../highlight/' + hl.navn + '.jpg?v=' + hl.v; vid.src = src; vid.load(); }
+      $('#day-hl-h').textContent = hl.titel + ' (' + Math.floor(hl.sek / 60) + ':' + String(hl.sek % 60).padStart(2, '0') + ' min)';
+      $('#day-hl-note').textContent = 'Dagens samlede highlight-video, ' + Math.floor(hl.sek / 60) + ':' + String(hl.sek % 60).padStart(2, '0') + ' min. Hver kamp har også sin egen gennemgang: tryk på kampen. Der ligger video for de to seneste spilledage.';
+    }
+    $('#all').replaceChildren(...[...days].filter(([d]) => d === DAY).map(([d, ms]) => el('div', { className: 'km-day' },
       el('div', { className: 'km-grid' }, ...ms.map((m) => {
         const b = el('button', { className: 'km-g', type: 'button' },
           el('span', { className: 'top' }, el('span', { className: 'no', textContent: 'Kamp ' + m.g.game_no }),
@@ -511,10 +548,10 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     const v = VID && VID.kampe && VID.kampe[m.id], box = $('#game-video'), vid = $('#game-vid');
     box.hidden = !v;
     if (!v) { vid.pause(); vid.removeAttribute('src'); vid.removeAttribute('poster'); vid.load(); return; }
-    const src = 'video/' + v.fil + '?v=' + VID.v;
-    if (vid.getAttribute('src') !== src) { vid.pause(); vid.poster = 'video/' + v.billede + '?v=' + VID.v; vid.src = src; vid.load(); }
+    const tag = v.v || VID.v, src = 'video/' + v.fil + '?v=' + tag;
+    if (vid.getAttribute('src') !== src) { vid.pause(); vid.poster = 'video/' + v.billede + '?v=' + tag; vid.src = src; vid.load(); }
     const min = Math.floor(v.sek / 60), sek = String(v.sek % 60).padStart(2, '0');
-    $('#game-vid-note').textContent = (v.alle === false ? 'Kampens ' + v.klip + ' bedste spil: den afgørende kurv, de store skud, steals og blokke, ' : 'Alle ' + v.kurve + ' kurve i rækkefølge med stillingen undervejs, ') + min + ':' + sek + ' min. Teksten om hver kurv er lavet automatisk ud fra tallene, og lyden er D9-sangen. Videoerne findes kun for den seneste spilledag og bliver skiftet ud, næste gang der er spillet.';
+    $('#game-vid-note').textContent = (v.alle === false ? 'Kampens ' + v.klip + ' bedste spil: den afgørende kurv, de store skud, steals og blokke, ' : 'Alle ' + v.kurve + ' kurve i rækkefølge med stillingen undervejs, ') + min + ':' + sek + ' min. Teksten om hver kurv er lavet automatisk ud fra tallene, og lyden er D9-sangen. Videoerne findes for de to seneste spilledage; den ældste bliver fjernet, næste gang der er spillet.';
   }
 
   function drawGame(m) {
@@ -647,7 +684,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     const isDef = (e) => e.type === 'stl' || e.type === 'blk' || e.type === 'tov';
     const noSpot = all.filter((e) => e.type === 'shot').length - placed.filter((e) => e.type === 'shot').length;
     const defs = all.filter(isDef), noDef = defs.length - placed.filter(isDef).length;
-    $('#court-note').textContent = 'Hvert mærke er én hændelse, dér hvor den skete, i spillerens farve. Tryk på et mærke for at se hvad det var, og på en spiller for kun at se ham.'
+    $('#court-note').textContent = 'Hvert mærke er én hændelse, dér hvor den skete, i spillerens farve. Tryk på et mærke for at se hvad det var, og på en spiller for kun at se ham.' + ((EV.get(m.id) || []).some((e) => e.gp) ? ' Blege mærker er gæt: skuddet blev taget uden for kameraets billede eller uden sporing, og pladsen er sat ud fra, hvor spilleren sidst blev set.' : '')
       + (noSpot ? ' ' + noSpot + ' skud har ingen position og er ikke tegnet, men tæller i spillerlisten.' : '')
       + (noDef ? ' Det samme gælder ' + noDef + (noDef === 1 ? ' steal, blok eller boldtab.' : ' steals, blokke eller boldtab.') : '')
       + ' Kameraet står lavt, så steder langt fra kurven kan ligge 1–2 m forkert.'
@@ -691,7 +728,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     };
     for (const e of shown) {
       const k = kindOf(e), c = pcol(e.player), hollow = k === 'miss' || k === 'tov' || (k === 'reb' && Number(e.off) === 1);
-      const mk = sv('g', { class: 'mk', tabindex: 0, role: 'img', 'aria-label': what(e).filter(Boolean).join('. ') });
+      const mk = sv('g', { class: 'mk' + (e.gp ? ' gp' : ''), tabindex: 0, role: 'img', 'aria-label': what(e).filter(Boolean).join('. ') + (e.gp ? '. Pladsen er et gæt' : '') });
       if (k === 'make' && Number(e.value) === 2) mk.append(sv('circle', { cx: e.u, cy: e.v, r: R + 0.14, fill: 'none', stroke: c, 'stroke-width': 0.07 }));
       mk.append(shape(k, e.u, e.v, R, { class: 'ring', fill: 'var(--color-panel)' }));
       mk.append(shape(k, e.u, e.v, R - 0.06, hollow ? { fill: 'var(--color-panel)', stroke: c, 'stroke-width': 0.09 } : { fill: c }));
@@ -699,7 +736,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
       const show = () => {
         hideCourtTip(); mk.classList.add('on');
         const [a, b, cc] = what(e);
-        courtTip = el('div', { className: 'km-tip' }, el('b', { textContent: a }), el('span', { textContent: b }), cc ? el('span', { textContent: cc }) : null);
+        courtTip = el('div', { className: 'km-tip' }, el('b', { textContent: a }), el('span', { textContent: b }), cc ? el('span', { textContent: cc }) : null, e.gp ? el('span', { textContent: 'Pladsen er et gæt: uden for billedet eller uden sporing.' }) : null);
         host.append(courtTip);
         const hb = host.getBoundingClientRect(), tb = mk.getBoundingClientRect(), w = courtTip.offsetWidth, h = courtTip.offsetHeight;
         let left = tb.left + tb.width / 2 - hb.left - w / 2; left = Math.max(0, Math.min(left, hb.width - w));

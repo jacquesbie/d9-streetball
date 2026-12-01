@@ -1,6 +1,10 @@
 [
  {
   "d": "2026-12-01",
+  "t": "Ny side pr. spiller: tryk på en spiller i box scoren på forsiden (eller \"Min spiller\" i menuen), og alt om spilleren står samlet: scouting-profil med video, heatmaps, Elo, avancerede tal, spillestil, nemesis og udvikling fra spilledag til spilledag, med link til trænerrapporten. Kampsiden: spilledagene er nu knapper, og kun den valgte dags kampe er foldet ud, så kampens tal står lige under. Der ligger video for de to seneste spilledage (30. nov. og 23. nov.), både dagens highlight-video og en gennemgang af hver kamp, og kampgennemgangene er blevet længere: op til 16 klip pr. kamp mod 8 før (30. nov.: ca. 1:30–1:50 min pr. kamp mod ca. 1:00). Skudpladser 30. nov.: de 69 af dagens 173 skud, der ikke havde en plads på banen (32 taget uden for kameraets billede, resten ved billedkanten eller uden sporing), har fået en gættet plads ud fra, hvor spilleren sidst blev set; de står som blege mærker på kampens banekort og tæller med i heatmaps. Ingen tal i box scoren er ændret."
+ },
+ {
+  "d": "2026-12-01",
   "t": "Trænerrapporter: spilledagen 30. nov. er lagt ind i rapporterne for de otte, der spillede (Casper, Nicklas, Frederik, Jacob, Faber, Thomas, Benjamin), og Phillip har fået sin første rapport, som bygger på én spilledag. Hver rapport er stadig én samlet rapport. Kameraet 30. nov. var nyt og ikke vidvinkel: 32 af dagens 173 skud blev taget uden for billedet og tæller kun i statistikken, ikke i tallene for skudteknik; afstande fra den dag er ikke med i rapporternes tal for sted på banen; forsvar og spil uden bold er ikke set på video den dag. Hop (Mr. Vertical): 19 hop fra 30. nov. er målt og lagt til (Thomas 7, Faber 4, Nicklas 3, Jacob 3, Casper 1, Phillip 1). Ingen spillers max vertical er ændret, og rækkefølgen er den samme. Phillips tal er foreløbigt, fordi hans højde ikke er oplyst (regnet med 185 cm)."
  },
  {
