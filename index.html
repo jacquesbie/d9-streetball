@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-01T19:22|7bcbf439dbfb4a36">
+<meta name="d9-opdateret" content="2026-12-02T00:24|2c960d04a6b0f37f">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -280,7 +280,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-01T19:22">1. dec. 2026 kl. 19:22</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-02T00:24">2. dec. 2026 kl. 00:24</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -727,7 +727,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 </div>
 
 
-<p class="d9-foot">Opdateret 1. dec. 2026 kl. 19:22 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 2. dec. 2026 kl. 00:24 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -741,7 +741,10 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
     // 1 Dec 2026 (user: "klikke på sin spiller og der skal alt være med ... overordnede video, profil, heatmaps, ELO og al den
     // slags"): one page per player, ?side=spiller&p=<navn>. The cards are the ordinary ones with their player choice set to
     // him; 'pc-page' (made below, filled by the page's drawPcPage) holds the player switch and the advanced numbers.
-    { id: 'spiller', navn: 'Min spiller', om: 'Alt om én spiller samlet: profil, video, avancerede tal, heatmaps, Elo, spillestil, nemesis og udvikling',
+    // 2 Dec 2026 (user: "Min spiller og spillere er det samme? Slet Min spiller"): not in the menu or the front-page tiles any
+    // more (skjult); the page itself stays, because the box score's pop-up shows it in a frame (&indlejret=1). Opened
+    // directly it goes to the Spillere page with that player chosen.
+    { id: 'spiller', skjult: true, navn: 'Min spiller', om: 'Alt om én spiller samlet: profil, video, avancerede tal, heatmaps, Elo, spillestil, nemesis og udvikling',
       kort: ['pc-page', 'scout-card', 'heat-card', 'elo-card', 'pc-adv', 'style-card', 'nemesis-card', 'boxscore'] },
     { id: 'spillere', navn: 'Spillere', om: 'Scouting report med video og spillestil', kort: ['scout-card', 'style-card'] },
     { href: 'kampe/', navn: 'Kampene', om: 'Hver kamp kurv for kurv, videogennemgang af de to seneste spilledage og rekorder' },
@@ -777,6 +780,10 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
   if (side.id === 'spiller') {
     spiller = new URLSearchParams(location.search).get('p') || lager.get('d9-min-spiller') || '';
     window.D9_SPILLER = spiller;
+    if (!new URLSearchParams(location.search).get('indlejret')) {
+      if (spiller) params((o) => { o.scoutPlayer = spiller; });
+      location.replace('./?side=spillere'); return;
+    }
     if (spiller) {
       lager.set('d9-min-spiller', spiller); lager.set('d9-udv-spiller', spiller);
       params((o) => {
@@ -809,7 +816,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
   // menu
   const nav = el('nav', { className: 'd9-nav' });
   nav.setAttribute('aria-label', 'Sider');
-  SIDER.forEach((s) => { const a = el('a', { href: url(s), textContent: s.navn }); if (s === side) a.setAttribute('aria-current', 'page'); nav.append(a); });
+  SIDER.filter((s) => !s.skjult).forEach((s) => { const a = el('a', { href: url(s), textContent: s.navn }); if (s === side) a.setAttribute('aria-current', 'page'); nav.append(a); });
   const header = document.getElementById('top');
   header.prepend(nav);
   const h1 = header.querySelector('.d9-title');
@@ -865,7 +872,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
     // the way on to the sub pages
     const gå = el('section', { className: 'd9-go' });
     gå.setAttribute('aria-label', 'Flere sider');
-    SIDER.filter((s) => s !== side).forEach((s) => gå.append(el('a', { href: url(s) }, el('b', { textContent: s.navn }), el('span', { textContent: s.om }))));
+    SIDER.filter((s) => s !== side && !s.skjult).forEach((s) => gå.append(el('a', { href: url(s) }, el('b', { textContent: s.navn }), el('span', { textContent: s.om }))));
     root.append(gå);
   }
 
