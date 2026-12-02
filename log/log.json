@@ -1,6 +1,10 @@
 [
  {
   "d": "2026-12-02",
+  "t": "Formatjusteret er nu udgangspunktet overalt: alle tal pr. kamp i scouting-rapporten, priserne, sjove tal, avancerede tal (Game Score, point over forventet) og tabellen under Avanceret er regnet om til 3 mod 3 (tal fra 4 mod 4 ganges med 4/3). Følger: Årets forsvarsspiller Phillip vises med 2,00 steals og 0,33 blocks pr. kamp (før 1,50 og 0,25), Clutch Player Phillip med 1,33 clutch-point (før 1,00), flest vinderkurve pr. kamp er nu delt mellem Faber og Phillip (0,33), og NBA-ligheden er ændret for Nicehair (Kel'el Ware → Jabari Smith Jr.) og Casper (Kyrie Irving → Anthony Edwards). Prisvinderne er de samme. Ikke regnet om: totaler, rekorder i en enkelt kamp, procenter, andele, +/-, Elo, PER, PIE og WPA."
+ },
+ {
+  "d": "2026-12-02",
   "t": "Box scoren på forsiden åbner nu i Formatjusteret (snit pr. kamp regnet om til 3 mod 3), med en kort forklaring under knapperne. \"Pr. kamp\" hedder nu \"Pr. kamp, ikke formatjusteret\". Felterne \"Flest point pr. kamp\" og \"Flest rebounds pr. kamp\" øverst er også formatjusteret. Udvikling-grafen var allerede formatjusteret og siger det nu tydeligt. Ingen tal i dataene er ændret."
  },
  {
