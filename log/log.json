@@ -1,6 +1,10 @@
 [
  {
   "d": "2026-12-02",
+  "t": "Det avancerede filter er flyttet op til de øvrige filtre øverst på siden (under \"Skift filter\", sammen med Format og Spilledage). Linjen \"Viser\" nævner, hvad der er valgt, og sammenligningen står stadig over box scoren. Ingen tal er ændret."
+ },
+ {
+  "d": "2026-12-02",
   "t": "Det avancerede filter sammenligner nu med kampene uden for filtret i stedet for spillerens normale snit: \"Med\" og \"Mod\" måler mod alle de andre kampe (uden den makker eller modstander), og når der er valgt spillere, står der en ekstra række under den valgte spiller med tallene fra de øvrige kampe. Pilene i spillerens række dækker nu alle kolonner i tabellen. Ingen tal er ændret."
  },
  {

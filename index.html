@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-02T12:10|5314f1b30c2cc4f6">
+<meta name="d9-opdateret" content="2026-12-02T12:14|72e12f8de2715a36">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -238,7 +238,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 .d9-legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
 .d9-chip:disabled { opacity: .45; cursor: default; }
 /* advanced filter (2 Dec 2026) */
-.d9-adv { border: 1px solid var(--color-border-line); border-radius: 10px; padding: 10px 12px; margin: 10px 0; display: grid; gap: 10px; }
+.d9-adv { flex: 1 1 100%; border-top: 1px solid var(--color-border-line); padding-top: 12px; display: grid; gap: 10px; }   /* in the top filter section with Format and Spilledage (user 2 Dec 2026: "Filtreringen skal ligge i toppen med det hele") */
 .d9-adv h3 { margin: 0; font-size: var(--cds-font-size-caption); letter-spacing: .04em; text-transform: uppercase; color: var(--color-fg-muted); }
 .d9-adv-grid { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; }
 .d9-adv-sum { margin: 0; font-size: var(--cds-font-size-caption); }
@@ -293,7 +293,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-02T12:10">2. dec. 2026 kl. 12:10</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-02T12:14">2. dec. 2026 kl. 12:14</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -304,6 +304,20 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
     <div class="d9-field">Format<div class="d9-chips" id="d9-formats"></div></div>
     <div class="d9-field">Spilledage<div class="d9-chips" id="d9-days"></div></div>
     <label class="d9-check" for="d9-complete"><input id="d9-complete" type="checkbox"> Kun komplette kampe</label>
+    <div class="d9-adv" id="d9-adv">
+      <h3>Avanceret filter</h3>
+      <div class="d9-adv-grid">
+        <label class="d9-field" for="d9-adv-me">Spiller<select id="d9-adv-me"></select></label>
+        <div class="d9-field">Spiller med<div class="d9-chips" id="d9-adv-with"></div></div>
+        <div class="d9-field">Spiller mod<div class="d9-chips" id="d9-adv-vs"></div></div>
+      </div>
+      <div class="d9-adv-grid">
+        <div class="d9-field">Resultat<div class="d9-chips" id="d9-adv-res"></div></div>
+        <div class="d9-field">Kamp på dagen<div class="d9-chips" id="d9-adv-no"></div></div>
+        <label class="d9-check" for="d9-adv-close"><input id="d9-adv-close" type="checkbox"> Kun tætte kampe (afgjort med højst 3)</label>
+        <button class="d9-reset" id="d9-adv-reset" type="button">Ryd avanceret filter</button>
+      </div>
+    </div>
     <button class="d9-reset" id="d9-reset">Nulstil alt</button>
   </section>
 
@@ -343,21 +357,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
         <button class="d9-chip" data-mode="udv" title="Én spillers tal pr. spilledag: bliver det bedre?">Udvikling</button>
       </div></div>
     </div>
-    <div class="d9-adv" id="d9-adv">
-      <h3>Avanceret filter</h3>
-      <div class="d9-adv-grid">
-        <label class="d9-field" for="d9-adv-me">Spiller<select id="d9-adv-me"></select></label>
-        <div class="d9-field">Spiller med<div class="d9-chips" id="d9-adv-with"></div></div>
-        <div class="d9-field">Spiller mod<div class="d9-chips" id="d9-adv-vs"></div></div>
-      </div>
-      <div class="d9-adv-grid">
-        <div class="d9-field">Resultat<div class="d9-chips" id="d9-adv-res"></div></div>
-        <div class="d9-field">Kamp på dagen<div class="d9-chips" id="d9-adv-no"></div></div>
-        <label class="d9-check" for="d9-adv-close"><input id="d9-adv-close" type="checkbox"> Kun tætte kampe (afgjort med højst 3)</label>
-        <button class="d9-reset" id="d9-adv-reset" type="button">Ryd avanceret filter</button>
-      </div>
-      <p class="d9-adv-sum" id="d9-adv-sum"></p>
-    </div>
+    <p class="d9-adv-sum" id="d9-adv-sum"></p>
     <p class="d9-fmtnote" id="box-fmt-note"></p>
     <p class="d9-boxtip" id="box-tip"><span aria-hidden="true">›</span> Tryk på en spiller i tabellen for at se alt om spilleren: profil, video, heatmaps, Elo og avancerede tal.</p>
     <div class="d9-scroll" id="box-table" data-source="player_games" aria-describedby="box-tip"></div>
@@ -756,7 +756,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 </div>
 
 
-<p class="d9-foot">Opdateret 2. dec. 2026 kl. 12:10 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 2. dec. 2026 kl. 12:14 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -874,6 +874,9 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
       const dele = [f.length ? f.join(' + ') : 'alle formater',
         !dage.length ? '' : on.length === dage.length || !on.length ? 'alle spilledage' : on.length === 1 ? navn(on[0]) : on.length + ' af ' + dage.length + ' spilledage'];
       const c = filt.querySelector('#d9-complete'); if (c && c.checked) dele.push('kun komplette kampe');
+      // 2 Dec 2026: the advanced filter lives in the same section; its own summary line (by the box score) names what is chosen
+      const am = filt.querySelector('#d9-adv-me'), ar = filt.querySelector('#d9-adv-reset'), ab = document.querySelector('#d9-adv-sum b');
+      if (ar && !ar.hidden && ab) dele.push(ab.textContent.replace(/:\s*$/, '')); else if (am && am.value) dele.push('spiller: ' + am.value);
       const t = dele.filter(Boolean).join(' · '); if (tekst.textContent !== t) tekst.textContent = t;
     };
     new MutationObserver(opsum).observe(filt, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed'] });
@@ -1739,7 +1742,7 @@ function drawAdvFilter(sel) {
   advNo.replaceChildren(...[['1', '1. kamp'], ['2', '2. kamp'], ['3+', '3. kamp og senere']].map(([k, t]) => chip(t, A.no.includes(k), { k })));
   advClose.checked = A.close; $('#d9-adv-reset').hidden = !sel.advOn;
   const out = $('#d9-adv-sum');
-  if (!me && !sel.advOn) { out.replaceChildren('Vælg en spiller for at se, om spilleren er bedre eller dårligere med og mod hver af de andre. Filtrene her gælder hele siden, ligesom Format og Spilledage.'); return; }
+  if (!me && !sel.advOn) { out.replaceChildren('Vælg en spiller for at se, om spilleren er bedre eller dårligere med og mod hver af de andre. Vælg spilleren under filtrene øverst på siden ("Skift filter").'); return; }
   const parts = [];
   if (sel.advOn) {
     const txt = [A.w.length ? 'med ' + A.w.join(' og ') : '', A.v.length ? 'mod ' + A.v.join(' og ') : '', A.res === 'w' ? 'kun sejre' : A.res === 'l' ? 'kun nederlag' : '', A.no.length ? 'kun ' + A.no.map((k) => (k === '3+' ? '3. kamp og senere' : k + '. kamp')).join(', ') + ' på dagen' : '', A.close ? 'kun tætte kampe' : ''].filter(Boolean).join(', ');
