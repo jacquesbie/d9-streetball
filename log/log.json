@@ -1,6 +1,10 @@
 [
  {
   "d": "2026-12-02",
+  "t": "Nemesis-kortet hedder nu \"Nemesis og bedste makker\". Oversigten har fået kolonnen \"Bedste makker\", og under den kan man i feltet \"Vis\" skifte fra modstandere til makkere: for den valgte spiller står PER sammen med hver makker mod PER i alle de andre kampe, med sejre–nederlag, og bedste og sværeste makker er skrevet ud (mindst 3 kampe sammen og 3 uden). Ingen tal er ændret."
+ },
+ {
+  "d": "2026-12-02",
   "t": "Ny side \"Grafer\": hver spiller er en prik, sat efter to tal. Otte færdige grafer (bl.a. skud mod FG%, point mod TS%, assists mod boldtab, steals mod blokke, PER mod +/-), og man kan selv vælge de to akser blandt 20 tal. Stiplede snitlinjer deler grafen i fire felter, og en tendenslinje viser, om man ligger over eller under det, de andre spilleres tal plejer at give. Tryk på en prik for tallene. Grafen følger filtrene øverst. Ingen tal er ændret."
  },
  {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-02T21:29|6af57f5974242ee6">
+<meta name="d9-opdateret" content="2026-12-02T22:24|b27e01bd84f99f5d">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -286,6 +286,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 .d9-clip video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--cds-radius); background: #000; }
 .d9-cliplink { font-size: var(--cds-font-size-caption); margin-left: 4px; white-space: nowrap; }
 /* clips:end */
+#nem-mak[hidden], #nem-detail[hidden], #nem-head[hidden], #nem-controls[hidden] { display: none !important; }   /* their display rules beat the hidden attribute */
 /* scatter charts (2 Dec 2026) */
 .d9-graf { position: relative; min-width: 0; }
 .d9-graf svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -324,7 +325,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-02T21:29">2. dec. 2026 kl. 21:29</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-02T22:24">2. dec. 2026 kl. 22:24</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -511,16 +512,22 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
   </section>
 
   <section class="d9-card" id="nemesis-card" aria-labelledby="nem-h">
-    <div><h2 id="nem-h">Nemesis-tabellen</h2>
+    <div><h2 id="nem-h">Nemesis og bedste makker</h2>
       <p class="d9-note">Hvem dækker hvem, og hvem vinder duellen? Den, der står over for dig ved check ball, er din direkte modstander resten af sekvensen, indtil bolden er død igen. Point er regnet pr. 10 minutter med bolden i spil, mens I dækkede hinanden. I kolonnen "± ift. andre" er plus altid godt for den valgte spiller. Matchups er tjekket på video ved hvert check for 12. okt. (2v2), 17. okt. (3v3) og 2. nov. (3v3). Vælg 2v2 under Format for at få 12. okt. med. Små stikprøver (under 2 min.) er grå.</p></div>
     <div class="d9-scroll" id="nem-overview" data-source="matchups"></div>
     <div class="d9-controls" id="nem-controls">
       <label class="d9-field" for="d9-nem-player">Spiller<select id="d9-nem-player"></select></label>
+      <label class="d9-field" for="d9-nem-view">Vis<select id="d9-nem-view"><option value="nem">Modstandere: nemesis og dueller</option><option value="mak">Makkere: bedst sammen med hvem?</option></select></label>
     </div>
     <p class="d9-nem-head" id="nem-head" data-source="matchups"></p>
     <div class="d9-grid2" id="nem-detail" style="min-width:0">
       <div style="min-width:0"><h3 class="d9-field" id="nem-off-h" style="margin-bottom:6px">Når spilleren angriber</h3><div class="d9-scroll" id="nem-off" data-source="matchups"></div></div>
       <div style="min-width:0"><h3 class="d9-field" id="nem-def-h" style="margin-bottom:6px">Når spilleren forsvarer</h3><div class="d9-scroll" id="nem-def" data-source="matchups"></div></div>
+    </div>
+    <div id="nem-mak" hidden style="min-width:0;display:grid;gap:10px">
+      <p class="d9-nem-head" id="nem-mak-head"></p>
+      <div class="d9-scroll" id="nem-mak-table" data-source="player_games"></div>
+      <p class="d9-note">Spillerens PER i kampene sammen med hver makker, mod spillerens PER i alle de andre valgte kampe. PER samler point, skud, rebounds, assists, steals, blokke og boldtab i ét tal, hvor 15 er snittet i kampen. Bedste og sværeste makker kræver mindst 3 kampe sammen og 3 uden; færre kampe står nederst i gråt. Tallene følger filtrene øverst og bygger på få kampe, så læs dem som en pejling.</p>
     </div>
   </section>
 
@@ -802,7 +809,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 </div>
 
 
-<p class="d9-foot">Opdateret 2. dec. 2026 kl. 21:29 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 2. dec. 2026 kl. 22:24 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -1117,7 +1124,7 @@ const PRESETS = {
 };
 const FORMATS = ['2v2', '3v3', '4v4'];
 const DEFAULTS = { rows: 'player', cols: 'none', metric: 'PTS', agg: 'fmt', minGames: 1, formats: ['3v3', '4v4'], hideDays: [], completeOnly: false, boxScope: 'all', boxMode: 'fmt', advMe: '', advWith: [], advVs: [], advRes: '', advNo: [], advClose: false, grafX: 'FGA', grafY: 'FGP', grafMin: 3, grafTrend: true, grafAvg: true,
-  heatMetric: 'pts', heatPlayer: 'all', heatGame: 'all', heatView: 'hex', heatDots: false, nemPlayer: '', stylePlayer: 'all' };
+  heatMetric: 'pts', heatPlayer: 'all', heatGame: 'all', heatView: 'hex', heatDots: false, nemPlayer: '', nemView: 'nem', stylePlayer: 'all' };
 // Nicknames for duos that have earned one (shown wherever the pair appears).
 const PAIR_NAMES = { 'Daniel + Faber': 'Rim brothers' };
 const pairName = (k) => (PAIR_NAMES[k] ? PAIR_NAMES[k] + ' (' + k + ')' : k);
@@ -2340,6 +2347,47 @@ function nemTable(lines, head, total) {
   if (total) add(total).querySelectorAll('th, td').forEach((x) => { x.style.fontWeight = '600'; });
   return table;
 }
+// ---------- best teammate (2 Dec 2026, user: "man skal både kunne finde sin nemesis men også sin bedste makker. Måske via en
+// drop-down for at det ikke bliver endless scrolling") ----------
+const MAK_MIN = 3, makDa = (x) => (x == null ? '–' : x.toFixed(1).replace('.', ',').replace('-', '−'));
+function makRows(sel, me) {          // me's PER with each teammate against me's PER in all the other selected games
+  const G = sel.games, names = [...new Set(G.flatMap((g) => [...(g.winners || []), ...(g.losers || [])]))].filter((n) => n !== me);
+  return names.map((n) => {
+    const gs = G.filter((g) => { const sd = advSide(g, me); return sd && sd[0].includes(n); }), ids = new Set(gs.map((g) => g.game_id));
+    const a = advLine(sel.rows, gs, me), o = advLine(sel.rows, G.filter((g) => !ids.has(g.game_id)), me);
+    return { n, a, o, ok: a.n >= MAK_MIN && o.n >= MAK_MIN && a.per != null && o.per != null, d: a.per != null && o.per != null ? a.per - o.per : null };
+  }).filter((r) => r.a.n > 0);
+}
+const makBest = (rows) => rows.filter((r) => r.ok).sort((a, b) => b.d - a.d)[0] || null;
+const nemViewSel = $('#d9-nem-view');
+nemViewSel.addEventListener('change', () => dash.setParams({ nemView: nemViewSel.value }));
+function drawMak(sel) {
+  const view = sel.p.nemView === 'mak' ? 'mak' : 'nem', box = $('#nem-mak'); nemViewSel.value = view; box.hidden = view !== 'mak';
+  if (view !== 'mak') return;
+  const names = [...new Set(sel.games.flatMap((g) => [...(g.winners || []), ...(g.losers || [])]))].sort((a, b) => a.localeCompare(b, 'da'));
+  $('#nem-controls').hidden = !names.length; nemHead.hidden = true; $('#nem-detail').hidden = true;
+  if (!names.length) { box.hidden = true; return; }
+  const x = names.includes(sel.p.nemPlayer) ? sel.p.nemPlayer : names.includes(nemSel.value) ? nemSel.value : names[0];
+  nemSel.replaceChildren(...names.map((n) => new Option(n, n))); nemSel.value = x;      // every player of the selected games, also those without matchup data
+  const rows = makRows(sel, x).sort((a, b) => (b.ok - a.ok) || ((b.d ?? -1e9) - (a.d ?? -1e9)));
+  const best = makBest(rows), worst = rows.filter((r) => r.ok).sort((a, b) => a.d - b.d)[0] || null, all = advLine(sel.rows, sel.games, x), head = $('#nem-mak-head');
+  const say = (label, r) => el('span', null, label + ': ', el('b', { textContent: r.n }), ' – ' + x + ' har PER ' + makDa(r.a.per) + ' med ham mod ' + makDa(r.o.per) + ' uden (' + r.a.n + ' kampe sammen, ' + r.a.w + '–' + (r.a.n - r.a.w) + '). ');
+  head.replaceChildren(...(best && best.d > 0 ? [say('Bedste makker', best)] : ['Ingen bedste makker endnu (mindst ' + MAK_MIN + ' kampe sammen og ' + MAK_MIN + ' uden). ']),
+    ...(worst && worst !== best && worst.d < 0 ? [say('Sværeste makker', worst)] : []), x + 's PER i alle ' + all.n + ' valgte kampe: ' + makDa(all.per) + '.');
+  const t = document.createElement('table'), hr = t.createTHead().insertRow();
+  ['Makker', 'Forskel', 'PER med', 'PER uden', 'Kampe', 'Sejre–nederlag'].forEach((l) => hr.append(el('th', { scope: 'col', textContent: l })));
+  const tb = t.createTBody();
+  for (const r of rows) {
+    const tr = tb.insertRow(); tr.append(el('th', { scope: 'row', textContent: r.n }));
+    const td = tr.insertCell(), c = r.d == null || !r.ok || Math.abs(r.d) < 1 ? '' : r.d > 0 ? 'up' : 'down';
+    td.textContent = r.d == null ? '–' : (c === 'up' ? '▲ ' : c === 'down' ? '▼ ' : '') + (r.d > 0 ? '+' : '') + makDa(r.d); if (c) td.className = c;
+    tr.insertCell().textContent = makDa(r.a.per); tr.insertCell().textContent = makDa(r.o.per); tr.insertCell().textContent = r.a.n; tr.insertCell().textContent = r.a.w + '–' + (r.a.n - r.a.w);
+    if (!r.ok) { tr.querySelectorAll('th, td').forEach((q) => q.classList.add('na')); tr.title = 'Færre end ' + MAK_MIN + ' kampe sammen eller uden: for lidt til at sige noget.'; }
+  }
+  if (!rows.length) tb.insertRow().append(el('td', { colSpan: 6, className: 'na', textContent: x + ' har ingen kampe i de valgte kampe.' }));
+  $('#nem-mak-table').replaceChildren(t);
+}
+
 function drawNemesis(sel) {
   const M = dset('matchups');
   if (M.status !== 'ok') { if (M.status === 'error') [nemBox, nemOff, nemDef].forEach((el) => failLine(el, 'Failed to load')); return; }
@@ -2352,7 +2400,7 @@ function drawNemesis(sel) {
   const want = sel.p.nemPlayer, x = players.includes(want) ? want : players[0];
   // overview: everybody's nemesis and favourite opponent
   const ov = document.createElement('table'); const hr = ov.createTHead().insertRow();
-  ['Spiller', 'Min', 'Nemesis', 'Yndlingsmodstander'].forEach((l, i) => { const t = document.createElement('th'); t.scope = 'col'; t.textContent = l; if (i > 1) t.style.textAlign = 'left'; hr.append(t); });
+  ['Spiller', 'Min', 'Nemesis', 'Yndlingsmodstander', 'Bedste makker'].forEach((l, i) => { const t = document.createElement('th'); t.scope = 'col'; t.textContent = l; if (i > 1) t.style.textAlign = 'left'; hr.append(t); });
   const tb = ov.createTBody();
   for (const p of players.slice().sort((a, b) => a.localeCompare(b, 'da'))) {
     const n = nemesisOf(headToHead(pairs, p));
@@ -2363,6 +2411,7 @@ function drawNemesis(sel) {
     t0.append(b); tr.append(t0);
     tr.insertCell().textContent = (mins[p] / 60).toFixed(1);
     for (const o of [n.nem, n.fav]) { const td = tr.insertCell(); td.style.textAlign = 'left'; td.textContent = o ? duel(o) : '–'; if (!o) td.className = 'na'; }
+    { const mb = makBest(makRows(sel, p)), td = tr.insertCell(); td.style.textAlign = 'left'; td.textContent = mb && mb.d > 0 ? mb.n + ' (PER ' + makDa(mb.a.per) + ' mod ' + makDa(mb.o.per) + ', ' + mb.a.n + ' k.)' : '–'; if (!(mb && mb.d > 0)) td.className = 'na'; }
   }
   nemBox.replaceChildren(ov);
   nemSel.replaceChildren(...players.slice().sort((a, b) => a.localeCompare(b, 'da')).map((p) => new Option(p, p)));
@@ -3921,7 +3970,7 @@ function drawAll() {
   setK(vals);
   $('#ins-wl').hidden = !wl; $('#ins-duo').hidden = !du[0]; $('#ins-twos').hidden = !vals['twos.player'];
   safe(boxTable, () => drawBox(sel)); safe(grafPlot, () => drawGraf(sel)); safe($('#scout-keys'), drawScout); safe($('#awards'), drawSeasonCards); safe(heatBox, () => drawHeat(sel));
-  safe(styleBars, () => drawStyle(sel)); safe(nemBox, () => drawNemesis(sel)); safe(impChart, () => drawImpact(sel)); safe(advChart, () => drawAdv(sel));
+  safe(styleBars, () => drawStyle(sel)); safe(nemBox, () => drawNemesis(sel)); safe($('#nem-mak-table'), () => drawMak(sel)); safe(impChart, () => drawImpact(sel)); safe(advChart, () => drawAdv(sel));
   safe($('#trio-table'), () => drawTrios(sel)); safe(tableBox, () => drawPivot(sel)); safe($('#duos'), () => drawDuos(du)); safe(null, () => drawGames(sel));
   safe($('#rel-now'), drawReliab); safe(document.getElementById('pc-page'), drawPcPage);
 }
