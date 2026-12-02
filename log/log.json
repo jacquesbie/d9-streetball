@@ -1,6 +1,10 @@
 [
  {
   "d": "2026-12-02",
+  "t": "Nyt avanceret filter i box scoren på forsiden. Vælg en spiller, og tabellen får to kolonner, \"Med\" og \"Mod\": de viser spillerens PER sammen med og mod hver af de andre, mod spillerens normale PER, med grøn pil for bedre og rød for dårligere samt sejre–nederlag (mindst 2 kampe for en pil). Vælg derefter spillere under \"Spiller med\" og \"Spiller mod\" for at se hele box scoren for netop de kampe; i spillerens egen række viser små pile, hvilke tal der er over og under det normale. Desuden filtre for sejre/nederlag, 1., 2. eller senere kamp på dagen og tætte kampe (afgjort med højst 3). Filtrene gælder hele siden ligesom Format og Spilledage. Ingen tal er ændret."
+ },
+ {
+  "d": "2026-12-02",
   "t": "Kampgennemgang på video for alle spilledage: de 18 kampe fra 28. sep., 12. okt., 17. okt., 26. okt., 2. nov. og 16. nov. har nu hver deres video under Kampene (før kun de to seneste spilledage). Videoerne er klippet af de udgivne tal. I kampe, hvor resultatet er spillernes eget og videoen tæller anderledes, vises ingen løbende stilling. 12. okt. viser kun kurvene. Ingen tal er ændret."
  },
  {
