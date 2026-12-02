@@ -1,6 +1,10 @@
 [
  {
   "d": "2026-12-02",
+  "t": "På mobil viser box scoren igen, hvilken NBA-spiller hver spiller minder om: nu i sin egen kolonne \"Minder om\" lige efter navnet, som ruller væk, når man bladrer til højre i tallene. Ingen tal er ændret."
+ },
+ {
+  "d": "2026-12-02",
   "t": "Siden er tilpasset mobil. Box scoren viser nu fire-fem talkolonner ad gangen i stedet for én (NBA-navnet i parentes er taget ud af tabellen på små skærme og står stadig i spillerens pop-up), tabelrækker, knapper og valgfelter er større og lettere at ramme, spiller-pop-up'en fylder hele skærmen, tabeller har ikke længere deres egen rullekasse, og menuen toner ud i højre side, så man kan se, at den kan rulles. Ingen tal er ændret, og intet er ændret på computer."
  },
  {

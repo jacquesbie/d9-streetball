@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-02T15:03|948d1129405325b4">
+<meta name="d9-opdateret" content="2026-12-02T15:43|a85fb4d663860e0b">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,6 +134,7 @@ html[data-indlejret] .d9-page { padding-top: 0; }
 .d9-scroll { overflow: auto; max-height: 34rem; min-width: 0; }
 #box-table.d9-scroll { max-height: none; }
 .d9-nbalik { color: var(--color-muted, inherit); font-weight: 400; opacity: .75; }
+.d9 .d9-nbacol { display: none; }
 /* player card (30 Nov 2026): the box score rows open a short profile */
 .d9-boxtip { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
 .d9-card:has(#box-table.d9-udv-on) .d9-boxtip { display: none; }
@@ -291,7 +292,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
   .d9 table { font-size: 14px; }
   .d9 th, .d9 td { padding: 10px 7px; }                                   /* taller rows are easier to hit, narrower cells show more columns */
   .d9 th:first-child, .d9 td:first-child { max-width: 40vw; overflow: hidden; text-overflow: ellipsis; box-shadow: 1px 0 0 var(--color-border-line); }
-  #box-table .d9-nbalik { display: none; }                                 /* the NBA look-alike made the name column 260 px wide; it is in the pop-up */
+  #box-table .d9-nbalik { display: none; } .d9 .d9-nbacol { display: table-cell; text-align: left; color: var(--color-fg-muted); }                                 /* the NBA look-alike made the name column 260 px wide; it is in the pop-up */
   .d9 thead th button { min-height: 36px; padding: 6px 2px; }
   .d9-scroll { max-height: none; }                                         /* no scroll box inside the page's own scroll */
   .d9-chip, .d9-preset, .d9-reset { padding: 9px 14px; }
@@ -313,7 +314,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-02T15:03">2. dec. 2026 kl. 15:03</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-02T15:43">2. dec. 2026 kl. 15:43</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -776,7 +777,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 </div>
 
 
-<p class="d9-foot">Opdateret 2. dec. 2026 kl. 15:03 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 2. dec. 2026 kl. 15:43 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -1679,7 +1680,9 @@ function drawBox(sel) {
   const effMode = single ? 'sum' : mode;
   const table = document.createElement('table'); const hr = table.createTHead().insertRow();
   const head = (id, label) => { const t = document.createElement('th'); t.scope = 'col'; const b = document.createElement('button'); b.dataset.col = id; b.textContent = label; t.append(b); if (s.col === id) t.setAttribute('aria-sort', s.dir > 0 ? 'ascending' : 'descending'); hr.append(t); };
-  head('player', 'Spiller'); if (single) head('res', 'Resultat');
+  head('player', 'Spiller');
+  hr.append(el('th', { scope: 'col', className: 'd9-nbacol', textContent: 'Minder om', title: 'Den NBA-spiller, spilleren minder mest om (scouting-rapporten, alle 3v3- og 4v4-kampe)' }));   // phones only: a column of its own that scrolls away (user 2 Dec 2026)
+  if (single) head('res', 'Resultat');
   const showMM = !!me && !single && meBase.n > 0;
   if (showMM) for (const [t, tip] of [['Med ' + me, ' spiller sammen med spilleren i rækken'], ['Mod ' + me, ' spiller mod spilleren i rækken']]) {
     const th = el('th', { scope: 'col', textContent: t, title: me + 's PER, når ' + me + tip + ', mod ' + me + 's PER i alle de andre valgte kampe (dem uden den makker eller modstander). Grøn pil = ' + me + ' spiller bedre end i de andre kampe, rød = dårligere. Sejre–nederlag står ved siden af. Mindst 2 kampe på hver side.' });
@@ -1700,6 +1703,7 @@ function drawBox(sel) {
     if (l.rest) { tr.className = 'd9-restrow'; t0.title = 'Samme spiller i de valgte kampe, som det avancerede filter har valgt fra. Pilene i rækken over sammenligner med denne række.'; }
     const nba = !isTotal && !l.rest && nbaOf.get(l.player);
     if (nba) { const m = document.createElement('span'); m.className = 'd9-nbalik'; m.textContent = ' (' + nba.n + ')'; m.title = 'Minder mest om ' + nba.n + ' som NBA-spiller (scouting-rapporten, alle 3v3- og 4v4-kampe)'; t0.append(m); }
+    tr.append(el('td', { className: 'd9-nbacol', textContent: nba ? nba.n : '' }));
     if (single) { const tt = tr.insertCell(); tt.textContent = l.res; tt.style.textAlign = 'left'; }
     if (showMM) for (const withHim of [true, false]) {
       const td = tr.insertCell(); td.className = 'd9-mm';
@@ -1735,7 +1739,7 @@ function drawBox(sel) {
   }
   if (single && g1 && Number(g1.unk_miss_x)) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = BOX_COLS.length + 1; td.className = 'na';
     td.textContent = 'Desuden ' + g1.unk_miss_x + ' bom, hvor hverken skytte eller hold kunne ses: de tæller med i kampens forsøg, ikke i holdenes.'; }
-  if (!lines.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = BOX_COLS.length + 3; td.textContent = 'Ingen kampe med de valgte filtre.'; td.className = 'na'; }
+  if (!lines.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = BOX_COLS.length + 4; td.textContent = 'Ingen kampe med de valgte filtre.'; td.className = 'na'; }
   boxTable.replaceChildren(table);
 }
 
