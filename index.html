@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-02T15:43|a85fb4d663860e0b">
+<meta name="d9-opdateret" content="2026-12-02T21:29|6af57f5974242ee6">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -286,6 +286,16 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 .d9-clip video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--cds-radius); background: #000; }
 .d9-cliplink { font-size: var(--cds-font-size-caption); margin-left: 4px; white-space: nowrap; }
 /* clips:end */
+/* scatter charts (2 Dec 2026) */
+.d9-graf { position: relative; min-width: 0; }
+.d9-graf svg { display: block; width: 100%; height: auto; overflow: visible; }
+.d9-graf .ax { stroke: var(--color-border-line); stroke-width: 1; } .d9-graf .grid { stroke: var(--color-border-line); stroke-width: 1; opacity: .5; }
+.d9-graf .avg { stroke: var(--color-fg-muted); stroke-width: 1; stroke-dasharray: 4 4; } .d9-graf .trend { stroke: var(--d9-accent, var(--color-fg)); stroke-width: 2; opacity: .8; }
+.d9-graf text { fill: var(--color-fg-muted); font-size: 11px; font-family: inherit; } .d9-graf text.nm { fill: var(--color-fg); font-size: 12px; font-weight: 600; } .d9-graf text.q { font-size: 11px; opacity: .8; } .d9-graf text.axl { font-size: 12px; fill: var(--color-fg); }
+.d9-graf .dot { fill: var(--color-fg); stroke: var(--color-panel); stroke-width: 2; } .d9-graf .dot.me { fill: var(--d9-accent, var(--color-fg)); } .d9-graf .hit { fill: transparent; cursor: pointer; }
+.d9-graf g.pt:hover .dot, .d9-graf g.pt.on .dot { stroke: var(--color-fg); }
+.d9-graf-tip { position: absolute; z-index: 2; max-width: 15rem; background: var(--color-bg); color: var(--color-fg); border: 1px solid var(--color-border-line); border-radius: 8px; padding: 8px 10px; font-size: var(--cds-font-size-caption); box-shadow: 0 4px 14px rgba(0,0,0,.18); pointer-events: none; }
+.d9-graf-tip b { display: block; font-size: var(--cds-font-size-body); }
 /* ---- phone (2 Dec 2026, user: "optimere sitet til mobilbrug. Det er nok det brugerne gør mest") ---- */
 @media (max-width: 640px) {
   .d9-card { padding: 14px 12px; }
@@ -314,7 +324,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-02T15:43">2. dec. 2026 kl. 15:43</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-02T21:29">2. dec. 2026 kl. 21:29</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -382,6 +392,21 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
     <p class="d9-fmtnote" id="box-fmt-note"></p>
     <p class="d9-boxtip" id="box-tip"><span aria-hidden="true">›</span> Tryk på en spiller i tabellen for at se alt om spilleren: profil, video, heatmaps, Elo og avancerede tal.</p>
     <div class="d9-scroll" id="box-table" data-source="player_games" aria-describedby="box-tip"></div>
+  </section>
+
+  <section class="d9-card" id="graf-card" aria-labelledby="graf-h">
+    <div><h2 id="graf-h">Grafer: hvor ligger du?</h2>
+      <p class="d9-note">Hver prik er en spiller, sat efter to tal. Vælg en færdig graf, eller byg din egen med de to felter. Tallene er snit pr. kamp, formatjusteret, for de kampe, filtrene øverst har valgt.</p></div>
+    <div class="d9-field">Færdige grafer<div class="d9-chips" id="graf-presets"></div></div>
+    <div class="d9-controls">
+      <label class="d9-field" for="graf-x">Vandret<select id="graf-x"></select></label>
+      <label class="d9-field" for="graf-y">Lodret<select id="graf-y"></select></label>
+      <label class="d9-field" for="graf-min">Mindst<select id="graf-min"><option value="1">1 kamp</option><option value="3">3 kampe</option><option value="5">5 kampe</option><option value="10">10 kampe</option></select></label>
+      <label class="d9-check" for="graf-avg"><input id="graf-avg" type="checkbox"> Snitlinjer (2x2)</label>
+      <label class="d9-check" for="graf-trend"><input id="graf-trend" type="checkbox"> Tendenslinje</label>
+    </div>
+    <div class="d9-graf" id="graf-plot" data-source="player_games"></div>
+    <p class="d9-note" id="graf-read"></p>
   </section>
 
   <section class="d9-card" id="scout-card" aria-labelledby="scout-h">
@@ -777,7 +802,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 </div>
 
 
-<p class="d9-foot">Opdateret 2. dec. 2026 kl. 15:43 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 2. dec. 2026 kl. 21:29 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -799,6 +824,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
     { id: 'spillere', navn: 'Spillere', om: 'Scouting report med video og spillestil', kort: ['scout-card', 'style-card'] },
     { href: 'kampe/', navn: 'Kampene', om: 'Hver kamp kurv for kurv, videogennemgang af hver kamp fra alle spilledage og rekorder' },
     { id: 'hold', navn: 'Hold og dueller', om: 'Elo, nemesis, makkerpar, trioer og on/off', kort: ['elo-card', 'nemesis-card', 'duos-card', 'trio-card'] },
+    { id: 'grafer', navn: 'Grafer', om: 'Hvor ligger du? 2x2-grafer med snit og tendenslinje, og byg din egen', kort: ['graf-card'] },
     { id: 'banen', navn: 'Banen', om: 'Hvor på banen skud, assists og rebounds falder', kort: ['heat-card'] },
     { id: 'avanceret', navn: 'Avanceret', om: 'Impact, vinderchance, skudkvalitet og pivot', kort: ['impact-card', 'adv-card', 'pivot'] },
     { id: 'sjove', navn: 'Priser og sjove tal', om: 'Sæsonens priser, rekorder, indsigter og sjove tal', kort: ['season-card', 'fun-card', 'insights'] },
@@ -1090,7 +1116,7 @@ const PRESETS = {
   format: { rows: 'player', cols: 'format', metric: 'PTS', agg: 'fmt' },
 };
 const FORMATS = ['2v2', '3v3', '4v4'];
-const DEFAULTS = { rows: 'player', cols: 'none', metric: 'PTS', agg: 'fmt', minGames: 1, formats: ['3v3', '4v4'], hideDays: [], completeOnly: false, boxScope: 'all', boxMode: 'fmt', advMe: '', advWith: [], advVs: [], advRes: '', advNo: [], advClose: false,
+const DEFAULTS = { rows: 'player', cols: 'none', metric: 'PTS', agg: 'fmt', minGames: 1, formats: ['3v3', '4v4'], hideDays: [], completeOnly: false, boxScope: 'all', boxMode: 'fmt', advMe: '', advWith: [], advVs: [], advRes: '', advNo: [], advClose: false, grafX: 'FGA', grafY: 'FGP', grafMin: 3, grafTrend: true, grafAvg: true,
   heatMetric: 'pts', heatPlayer: 'all', heatGame: 'all', heatView: 'hex', heatDots: false, nemPlayer: '', stylePlayer: 'all' };
 // Nicknames for duos that have earned one (shown wherever the pair appears).
 const PAIR_NAMES = { 'Daniel + Faber': 'Rim brothers' };
@@ -1741,6 +1767,106 @@ function drawBox(sel) {
     td.textContent = 'Desuden ' + g1.unk_miss_x + ' bom, hvor hverken skytte eller hold kunne ses: de tæller med i kampens forsøg, ikke i holdenes.'; }
   if (!lines.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = BOX_COLS.length + 4; td.textContent = 'Ingen kampe med de valgte filtre.'; td.className = 'na'; }
   boxTable.replaceChildren(table);
+}
+
+// ---------- scatter charts (2 Dec 2026, user: "nogle grafer, 2x2 f.eks ... skud % versus volume ... eller muligheden for
+// selv at lave det. Eventuelt med nogle korrelations linjer så man kan se om man ligger over eller under noget") ----------
+const GRAF_M = [
+  { id: 'FGA', label: 'Skud pr. kamp', get: (l) => l.FG[1] }, { id: 'FGP', label: 'FG%', pct: 1 }, { id: 'PTS', label: 'Point pr. kamp' }, { id: 'TS', label: 'TS%', pct: 1 },
+  { id: 'P2A', label: "2'er-forsøg pr. kamp", get: (l) => l.P2[1] }, { id: 'P2P', label: '2P%', pct: 1 }, { id: 'REB', label: 'Rebounds pr. kamp' }, { id: 'OREB', label: 'Offensive rebounds pr. kamp' },
+  { id: 'DREB', label: 'Defensive rebounds pr. kamp' }, { id: 'AST', label: 'Assists pr. kamp' }, { id: 'TOV', label: 'Boldtab pr. kamp' }, { id: 'ASTTO', label: 'Assists pr. boldtab', get: (l) => (l.ASTTO == null ? null : l.ASTTO / 100) },
+  { id: 'STL', label: 'Steals pr. kamp' }, { id: 'BLK', label: 'Blokke pr. kamp' }, { id: 'SAST', label: 'Screen assists pr. kamp' }, { id: 'PM', label: '+/- pr. kamp', signed: 1 },
+  { id: 'PER', label: 'PER', get: (l) => (l.PER == null ? null : l.PER * 0.15) }, { id: 'MIN', label: 'Minutter pr. kamp' }, { id: 'WIN', label: 'Sejrs-%', pct: 1, get: (l) => l.win }, { id: 'GP', label: 'Antal kampe', int: 1, get: (l) => l.gp },
+];
+// q = what each corner means: top left, top right, bottom left, bottom right
+const GRAF_P = [
+  { t: 'Skud: mængde og træfsikkerhed', x: 'FGA', y: 'FGP', q: ['Vælger sine skud', 'Skyder meget og rammer', 'Få skud, få i', 'Skyder meget, rammer lidt'] },
+  { t: 'Scorer: point og effektivitet', x: 'PTS', y: 'TS', q: ['Effektiv, men få point', 'Mange point, effektivt', 'Få point, dyrt købt', 'Mange point, dyrt købt'] },
+  { t: 'Spilfordeler: assists og boldtab', x: 'AST', y: 'TOV', q: ['Taber bolden uden at skabe', 'Skaber meget, taber meget', 'Passer på bolden', 'Skaber meget, taber lidt'] },
+  { t: 'Forsvar: steals og blokke', x: 'STL', y: 'BLK', q: ['Blokerer', 'Gør begge dele', 'Ingen af delene', 'Stjæler'] },
+  { t: 'Rebounds: i angreb og forsvar', x: 'OREB', y: 'DREB', q: ['Rydder op bagved', 'Tager dem i begge ender', 'Lader andre om det', 'Jager egne bom'] },
+  { t: "2'ere: forsøg og træfsikkerhed", x: 'P2A', y: 'P2P', q: ['Sjælden, men sikker', 'Farlig udefra', 'Bliver indenfor', 'Skyder løs udefra'] },
+  { t: 'Betydning: PER og +/-', x: 'PER', y: 'PM', q: ['Holdet vinder, tallene er små', 'Gode tal, holdet vinder', 'Små tal, holdet taber', 'Gode tal, holdet taber'] },
+  { t: 'Point og sejre', x: 'PTS', y: 'WIN', q: ['Vinder uden at score', 'Scorer og vinder', 'Hverken eller', 'Scorer, men taber'] },
+];
+const grafPlot = $('#graf-plot'), grafX = $('#graf-x'), grafY = $('#graf-y'), grafMin = $('#graf-min'), grafAvg = $('#graf-avg'), grafTrend = $('#graf-trend'), grafPre = $('#graf-presets');
+[grafX, grafY].forEach((sl) => sl.replaceChildren(...GRAF_M.map((m) => new Option(m.label, m.id))));
+grafX.addEventListener('change', () => dash.setParams({ grafX: grafX.value })); grafY.addEventListener('change', () => dash.setParams({ grafY: grafY.value }));
+grafMin.addEventListener('change', () => dash.setParams({ grafMin: Number(grafMin.value) }));
+grafAvg.addEventListener('change', () => dash.setParams({ grafAvg: grafAvg.checked })); grafTrend.addEventListener('change', () => dash.setParams({ grafTrend: grafTrend.checked }));
+grafPre.addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (!b) return; const pr = GRAF_P[Number(b.dataset.i)]; dash.setParams({ grafX: pr.x, grafY: pr.y }); });
+let grafSel = null, grafW = 0;
+if (window.ResizeObserver) new ResizeObserver(() => { if (grafSel && Math.abs(grafPlot.clientWidth - grafW) > 8) drawGraf(grafSel); }).observe(grafPlot);
+function drawGraf(sel) {
+  grafSel = sel; const p = sel.p, NS = 'http://www.w3.org/2000/svg';
+  const mx = GRAF_M.find((m) => m.id === p.grafX) || GRAF_M[0], my = GRAF_M.find((m) => m.id === p.grafY) || GRAF_M[1];
+  grafX.value = mx.id; grafY.value = my.id; grafMin.value = String(p.grafMin || 3); grafAvg.checked = p.grafAvg !== false; grafTrend.checked = p.grafTrend !== false;
+  const pre = GRAF_P.find((q) => q.x === mx.id && q.y === my.id);
+  grafPre.replaceChildren(...GRAF_P.map((q, i) => chip(q.t, q === pre, { i })));
+  const by = new Map(); for (const r of sel.rows) { if (!by.has(r.player)) by.set(r.player, []); by.get(r.player).push(r); }
+  const val = (m, l) => { const v = m.get ? m.get(l) : l[m.id]; return typeof v === 'number' && Number.isFinite(v) ? v : null; };
+  const pts = [...by.entries()].map(([name, rs]) => { const l = boxLine(rs, 'fmt'); l.win = (100 * rs.filter((r) => Number(r.won)).length) / rs.length; return { name, gp: l.gp, x: val(mx, l), y: val(my, l) }; })
+    .filter((o) => o.gp >= (p.grafMin || 3) && o.x !== null && o.y !== null);
+  const fm = (m, v) => (m.pct ? Math.round(v) + ' %' : m.int ? String(Math.round(v)) : (m.signed && v > 0 ? '+' : '') + v.toFixed(1).replace('.', ',').replace('-', '−'));
+  const read = $('#graf-read');
+  if (pts.length < 3) { grafPlot.replaceChildren(el('p', { className: 'd9-note', textContent: 'For få spillere med de valgte filtre og mindst ' + (p.grafMin || 3) + ' kampe. Sæt "Mindst" ned, eller vælg flere kampe.' })); read.replaceChildren(); return; }
+  const W = grafW = Math.max(300, Math.min(grafPlot.clientWidth || 640, 860)), smal = W < 460, H = Math.round(smal ? W * 1.12 : Math.min(W * 0.92, 540)), L = 46, R = 16, T = 16, B = 46;
+  const ext = (k) => { let a = Math.min(...pts.map((o) => o[k])), b = Math.max(...pts.map((o) => o[k])); if (a === b) { a -= 1; b += 1; } const pad = (b - a) * 0.12; return [a - pad, b + pad]; };
+  const [x0, x1] = ext('x'), [y0, y1] = ext('y');
+  const sx = (v) => L + ((v - x0) / (x1 - x0)) * (W - L - R), sy = (v) => H - B - ((v - y0) / (y1 - y0)) * (H - T - B);
+  const ticks = (a, b, n) => { const raw = (b - a) / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), st = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((k) => k >= raw) || raw; const out = []; for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) out.push(Math.round(v * 1e6) / 1e6); return out; };
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', my.label + ' mod ' + mx.label + ' for ' + pts.length + ' spillere');
+  const mk = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; };
+  const tk = (m, v) => (m.pct ? Math.round(v) + '%' : String(Math.round(v * 100) / 100).replace('.', ',').replace('-', '−'));
+  for (const v of ticks(x0, x1, W < 420 ? 4 : 6)) svg.append(mk('line', { class: 'grid', x1: sx(v), x2: sx(v), y1: T, y2: H - B }), mk('text', { x: sx(v), y: H - B + 16, 'text-anchor': 'middle' }, tk(mx, v)));
+  for (const v of ticks(y0, y1, 5)) svg.append(mk('line', { class: 'grid', x1: L, x2: W - R, y1: sy(v), y2: sy(v) }), mk('text', { x: L - 6, y: sy(v) + 4, 'text-anchor': 'end' }, tk(my, v)));
+  svg.append(mk('line', { class: 'ax', x1: L, x2: W - R, y1: H - B, y2: H - B }), mk('line', { class: 'ax', x1: L, x2: L, y1: T, y2: H - B }));
+  svg.append(mk('text', { class: 'axl', x: (L + W - R) / 2, y: H - 8, 'text-anchor': 'middle' }, mx.label + ' →'), mk('text', { class: 'axl', x: 12, y: (T + H - B) / 2, 'text-anchor': 'middle', transform: 'rotate(-90 12 ' + (T + H - B) / 2 + ')' }, my.label + ' →'));
+  const n = pts.length, ax = pts.reduce((t, o) => t + o.x, 0) / n, ay = pts.reduce((t, o) => t + o.y, 0) / n;
+  if (grafAvg.checked) {
+    svg.append(mk('line', { class: 'avg', x1: sx(ax), x2: sx(ax), y1: T, y2: H - B }), mk('line', { class: 'avg', x1: L, x2: W - R, y1: sy(ay), y2: sy(ay) }));
+    if (pre && !smal) [[L + 6, T + 12, 'start'], [W - R - 6, T + 12, 'end'], [L + 6, H - B - 8, 'start'], [W - R - 6, H - B - 8, 'end']].forEach(([x, y, a], i) => svg.append(mk('text', { class: 'q', x, y, 'text-anchor': a }, pre.q[i])));
+  }
+  // least squares: y = a + b x, r = correlation
+  let sxx = 0, sxy = 0, syy = 0; for (const o of pts) { sxx += (o.x - ax) ** 2; sxy += (o.x - ax) * (o.y - ay); syy += (o.y - ay) ** 2; }
+  const b = sxx > 0 ? sxy / sxx : 0, a = ay - b * ax, r = sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : 0;
+  if (grafTrend.checked && sxx > 0) {
+    let xa = x0, xb = x1; const cl = (x) => Math.min(y1, Math.max(y0, a + b * x));        // keep the line inside the plot
+    if (b !== 0) { const xs = [(y0 - a) / b, (y1 - a) / b].sort((u, v) => u - v); xa = Math.max(x0, xs[0]); xb = Math.min(x1, xs[1]); }
+    svg.append(mk('line', { class: 'trend', x1: sx(xa), y1: sy(cl(xa)), x2: sx(xb), y2: sy(cl(xb)) }));
+  }
+  // labels: first free spot right, left, above, below
+  const me = sel.adv && sel.adv.me, boxes = pts.map((o) => [sx(o.x) - 8, sy(o.y) - 8, sx(o.x) + 8, sy(o.y) + 8]);
+  const hit = (q) => boxes.some((c) => q[0] < c[2] && q[2] > c[0] && q[1] < c[3] && q[3] > c[1]);
+  const tip = el('div', { className: 'd9-graf-tip', hidden: true });
+  const show = (o, g) => {
+    svg.querySelectorAll('g.pt.on').forEach((x) => x.classList.remove('on')); g.classList.add('on');
+    const res = o.y - (a + b * o.x), side = (v, av) => (Math.abs(v - av) < 1e-9 ? 'på' : v > av ? 'over' : 'under');
+    tip.replaceChildren(el('b', { textContent: o.name }), mx.label + ': ' + fm(mx, o.x) + ' (' + side(o.x, ax) + ' snittet ' + fm(mx, ax) + ')', el('br'), my.label + ': ' + fm(my, o.y) + ' (' + side(o.y, ay) + ' snittet ' + fm(my, ay) + ')', el('br'),
+      grafTrend.checked ? (res >= 0 ? 'Over' : 'Under') + ' tendenslinjen med ' + fm({ ...my, signed: 0 }, Math.abs(res)) + (my.pct ? '-point' : '') + ' · ' : '', o.gp + ' kampe');
+    tip.hidden = false; const k = grafPlot.clientWidth / W, px = sx(o.x) * k, py = sy(o.y) * k;
+    tip.style.left = Math.max(0, Math.min(px + 12, grafPlot.clientWidth - tip.offsetWidth - 2)) + 'px'; tip.style.top = (py + 14 + tip.offsetHeight > H * k ? py - tip.offsetHeight - 12 : py + 14) + 'px';
+  };
+  pts.slice().sort((u, v) => (u.name === me) - (v.name === me)).forEach((o) => {
+    const cx = sx(o.x), cy = sy(o.y), w = o.name.length * 7 + 4, g = mk('g', { class: 'pt', tabindex: '0' });
+    const opt = [[cx + 10, cy - 7, 'start'], [cx - 10 - w, cy - 7, 'end'], [cx - w / 2, cy - 24, 'middle'], [cx - w / 2, cy + 10, 'middle']].map(([x, y, an]) => ({ q: [x, y, x + w, y + 15], an }))
+      .filter((c) => c.q[0] >= L - 2 && c.q[2] <= W - 2 && c.q[1] >= 2 && c.q[3] <= H - B + 2);
+    const c = opt.find((k) => !hit(k.q)) || opt[0];
+    g.append(mk('circle', { class: 'dot' + (o.name === me ? ' me' : ''), cx, cy, r: 6 }));
+    if (c) { boxes.push(c.q); g.append(mk('text', { class: 'nm', x: c.an === 'start' ? c.q[0] : c.an === 'end' ? c.q[2] : (c.q[0] + c.q[2]) / 2, y: c.q[1] + 12, 'text-anchor': c.an }, o.name)); }
+    g.append(mk('circle', { class: 'hit', cx, cy, r: 18 }));
+    g.addEventListener('pointerenter', () => show(o, g)); g.addEventListener('click', (e) => { e.stopPropagation(); show(o, g); }); g.addEventListener('focus', () => show(o, g));
+    svg.append(g);
+  });
+  svg.addEventListener('pointerleave', () => { tip.hidden = true; svg.querySelectorAll('g.pt.on').forEach((x) => x.classList.remove('on')); });
+  grafPlot.replaceChildren(svg, tip);
+  const ar = Math.abs(r), styrke = ar < 0.2 ? 'ingen tydelig' : ar < 0.5 ? 'en svag' : ar < 0.75 ? 'en moderat' : 'en stærk';
+  read.replaceChildren(el('b', { textContent: 'Sådan læses den: ' }), 'tryk på en prik for at se tallene. ',
+    grafAvg.checked ? 'De stiplede linjer er snittet af de ' + n + ' spillere og deler grafen i fire felter. ' : '',
+    grafAvg.checked && pre && smal ? 'Felterne: øverst til venstre "' + pre.q[0] + '", øverst til højre "' + pre.q[1] + '", nederst til venstre "' + pre.q[2] + '", nederst til højre "' + pre.q[3] + '". ' : '',
+    grafTrend.checked ? 'Den skrå linje viser, hvad "' + my.label + '" plejer at være for en spiller med samme "' + mx.label + '": ligger man over linjen, har man mere, end tallet på den vandrette akse plejer at give, og under den mindre. Her er der ' + styrke + ' sammenhæng (r = ' + r.toFixed(2).replace('.', ',').replace('-', '−') + '); med ' + n + ' spillere skal der ikke meget til at flytte linjen.' : '',
+    me ? ' ' + me + ' er den farvede prik.' : '');
 }
 
 // ---------- advanced filter (2 Dec 2026) ----------
@@ -3794,7 +3920,7 @@ function drawAll() {
   safe(funTable, () => Object.assign(vals, drawFun(sel)));
   setK(vals);
   $('#ins-wl').hidden = !wl; $('#ins-duo').hidden = !du[0]; $('#ins-twos').hidden = !vals['twos.player'];
-  safe(boxTable, () => drawBox(sel)); safe($('#scout-keys'), drawScout); safe($('#awards'), drawSeasonCards); safe(heatBox, () => drawHeat(sel));
+  safe(boxTable, () => drawBox(sel)); safe(grafPlot, () => drawGraf(sel)); safe($('#scout-keys'), drawScout); safe($('#awards'), drawSeasonCards); safe(heatBox, () => drawHeat(sel));
   safe(styleBars, () => drawStyle(sel)); safe(nemBox, () => drawNemesis(sel)); safe(impChart, () => drawImpact(sel)); safe(advChart, () => drawAdv(sel));
   safe($('#trio-table'), () => drawTrios(sel)); safe(tableBox, () => drawPivot(sel)); safe($('#duos'), () => drawDuos(du)); safe(null, () => drawGames(sel));
   safe($('#rel-now'), drawReliab); safe(document.getElementById('pc-page'), drawPcPage);

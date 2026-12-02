@@ -1,6 +1,10 @@
 [
  {
   "d": "2026-12-02",
+  "t": "Ny side \"Grafer\": hver spiller er en prik, sat efter to tal. Otte færdige grafer (bl.a. skud mod FG%, point mod TS%, assists mod boldtab, steals mod blokke, PER mod +/-), og man kan selv vælge de to akser blandt 20 tal. Stiplede snitlinjer deler grafen i fire felter, og en tendenslinje viser, om man ligger over eller under det, de andre spilleres tal plejer at give. Tryk på en prik for tallene. Grafen følger filtrene øverst. Ingen tal er ændret."
+ },
+ {
+  "d": "2026-12-02",
   "t": "På mobil viser box scoren igen, hvilken NBA-spiller hver spiller minder om: nu i sin egen kolonne \"Minder om\" lige efter navnet, som ruller væk, når man bladrer til højre i tallene. Ingen tal er ændret."
  },
  {
