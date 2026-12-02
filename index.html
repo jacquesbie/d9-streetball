@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-02T07:51|2101d797521ccb42">
+<meta name="d9-opdateret" content="2026-12-02T07:56|af975953f0f7fa23">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -283,7 +283,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-02T07:51">2. dec. 2026 kl. 07:51</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-02T07:56">2. dec. 2026 kl. 07:56</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -340,7 +340,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 
   <section class="d9-card" id="scout-card" aria-labelledby="scout-h">
     <div><h2 id="scout-h">Scouting report</h2>
-      <p class="d9-note">Én rapport pr. spiller, regnet på alle 3v3- og 4v4-kampe. Filtrene øverst gælder ikke her, så rapporten følger selv med, når nye kampe kommer ind. Placeringerne er blandt spillerne med mindst 4 kampe med fuld box score, og små stikprøver trækkes mod gruppens snit, før der rangeres, så 2 af 2 ikke topper en liste. Point, skud, rebounds og assists er målt som andel af holdets, hvor 1,0 er en ligelig fordeling, så 3v3 og 4v4 kan sammenlignes. Afstande er sporingens. NBA-sammenligningen er den aktive NBA-spiller (listen er fra 2026), hvis styrker og svagheder ligner mest ud fra de samme tal; hver NBA-spiller bruges kun én gang.<!-- clips:start --> Styrker og tips med et videoklip har et ▶ Se klip.<!-- clips:end --> Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo, PER og WPA regnes ikke om).</p></div>
+      <p class="d9-note">Én rapport pr. spiller, regnet på alle 3v3- og 4v4-kampe. Filtrene øverst gælder ikke her, så rapporten følger selv med, når nye kampe kommer ind. Placeringerne er blandt spillerne med mindst 4 kampe med fuld box score, og små stikprøver trækkes mod gruppens snit, før der rangeres, så 2 af 2 ikke topper en liste. Point, skud, rebounds og assists er målt som andel af holdets, hvor 1,0 er en ligelig fordeling, så 3v3 og 4v4 kan sammenlignes. Afstande er sporingens. NBA-sammenligningen er den aktive NBA-spiller (listen er fra 2026), hvis styrker og svagheder ligner mest ud fra de samme tal; hver NBA-spiller bruges kun én gang.<!-- clips:start --> Styrker og tips med et videoklip har et ▶ Se klip.<!-- clips:end --> Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo og PER regnes ikke om; WPA i alt og de enkelte kurves WPA er heller ikke regnet om, men WPA pr. kamp er).</p></div>
     <div class="d9-controls">
       <label class="d9-field" for="d9-scout-player">Spiller<select id="d9-scout-player"></select></label>
       <label class="d9-field" for="d9-scout-cmp">Sammenlign med en D9- eller NBA-spiller<input id="d9-scout-cmp" type="search" list="d9-scout-cmp-list" placeholder="Søg, fx Thomas eller Curry" autocomplete="off"><datalist id="d9-scout-cmp-list"></datalist></label>
@@ -380,7 +380,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 
   <section class="d9-card" id="season-card" aria-labelledby="season-h">
     <div><h2 id="season-h">Sæsonens priser og rekorder</h2>
-      <p class="d9-note">Regnet på alle 3v3- og 4v4-kampe; filtrene øverst gælder ikke her, så tallene følger selv med, når nye kampe kommer ind. Alle priser gives pr. kamp, så det ikke afgør, hvem der var med flest gange. De bruger de samme tal som scouting-rapporten og kræver mindst 4 kampe med fuld box score. Hvordan hver pris findes, står under "Sådan tælles det". Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo, PER og WPA regnes ikke om).</p></div>
+      <p class="d9-note">Regnet på alle 3v3- og 4v4-kampe; filtrene øverst gælder ikke her, så tallene følger selv med, når nye kampe kommer ind. Alle priser gives pr. kamp, så det ikke afgør, hvem der var med flest gange. De bruger de samme tal som scouting-rapporten og kræver mindst 4 kampe med fuld box score. Hvordan hver pris findes, står under "Sådan tælles det". Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo og PER regnes ikke om; WPA i alt og de enkelte kurves WPA er heller ikke regnet om, men WPA pr. kamp er).</p></div>
     <div class="d9-fun-tiles" id="awards" data-source="player_games plays"></div>
     <div class="d9-grid2" style="min-width:0">
       <div style="min-width:0"><h3 class="d9-sub3">Rekordbog</h3><div class="d9-scroll" id="records-table" data-source="player_games plays"></div></div>
@@ -467,7 +467,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 
   <section class="d9-card" id="adv-card" aria-labelledby="adv-h">
     <div><h2 id="adv-h">Avancerede tal: vinderchance, skudkvalitet og Game Score</h2>
-      <p class="d9-note">WPA (Win Probability Added) er, hvor meget hver kurv øgede holdets chance for at vinde ud fra stillingen; 1,0 svarer til en hel kamp. Det findes for kampe, hvor kurvenes rækkefølge kendes (28. sep. kamp 1–2, 12. okt. og fra 17. okt.). Skudkvalitet sammenligner skud-% med det forventede ud fra afstanden alene (xFG%): over forventet = rammer svære skud, høj xFG% = tager tætte skud. Bommenes plads er sporingens. Game Score er John Hollingers tal for én kamp, og Kampens spiller har kampens højeste. Følger filtrene øverst. Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo, PER og WPA regnes ikke om).</p></div>
+      <p class="d9-note">WPA (Win Probability Added) er, hvor meget hver kurv øgede holdets chance for at vinde ud fra stillingen; 1,0 svarer til en hel kamp. Det findes for kampe, hvor kurvenes rækkefølge kendes (28. sep. kamp 1–2, 12. okt. og fra 17. okt.). Skudkvalitet sammenligner skud-% med det forventede ud fra afstanden alene (xFG%): over forventet = rammer svære skud, høj xFG% = tager tætte skud. Bommenes plads er sporingens. Game Score er John Hollingers tal for én kamp, og Kampens spiller har kampens højeste. Følger filtrene øverst. Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo og PER regnes ikke om; WPA i alt og de enkelte kurves WPA er heller ikke regnet om, men WPA pr. kamp er).</p></div>
     <div class="d9-grid2" style="min-width:0">
       <div style="min-width:0"><h3 class="d9-sub3">WPA pr. kamp: vinderchance tilføjet med egne kurve</h3><div class="d9-chart" id="adv-chart" data-source="plays"></div></div>
       <div class="d9-scroll" id="adv-table" data-source="plays player_games" style="min-width:0"></div>
@@ -490,7 +490,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
   <section class="d9-card" id="pivot" aria-labelledby="pivot-h">
     <div>
       <h2 id="pivot-h">Pivot: vend og drej tallene</h2>
-      <p class="d9-note">Hver kamp er dato + kampnummer, så to kampe med samme resultat på forskellige dage holdes adskilt. "Kamp nr. på dagen" samler alle 1.-kampe, 2.-kampe osv. på tværs af datoer. Bomskud tæller kun på en spiller, når skytten ses sikkert eller sandsynligt i videoen. Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo, PER og WPA regnes ikke om).</p>
+      <p class="d9-note">Hver kamp er dato + kampnummer, så to kampe med samme resultat på forskellige dage holdes adskilt. "Kamp nr. på dagen" samler alle 1.-kampe, 2.-kampe osv. på tværs af datoer. Bomskud tæller kun på en spiller, når skytten ses sikkert eller sandsynligt i videoen. Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo og PER regnes ikke om; WPA i alt og de enkelte kurves WPA er heller ikke regnet om, men WPA pr. kamp er).</p>
     </div>
     <div class="d9-presets" aria-label="Genveje">
       <span class="lbl">Genveje:</span>
@@ -531,7 +531,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 
   <section class="d9-card" id="fun-card" aria-labelledby="fun-h">
     <div><h2 id="fun-h">Sjove tal</h2>
-      <p class="d9-note">Ud fra rækkefølgen af de kontrollerede kurve (28. sep., 12. okt. og fra 17. okt.) og sporingen. 28. sep. kamp 3 tæller med i hot hand, men først i vinderkurve, clutch, runs og comebacks, når I har bekræftet, hvem der vandt. Titlerne gives pr. kamp med kendt stilling (mindst 3), så det ikke afgør, hvem der var med flest gange. Følger filtrene øverst (12. okt. er 2v2). Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo, PER og WPA regnes ikke om).</p></div>
+      <p class="d9-note">Ud fra rækkefølgen af de kontrollerede kurve (28. sep., 12. okt. og fra 17. okt.) og sporingen. 28. sep. kamp 3 tæller med i hot hand, men først i vinderkurve, clutch, runs og comebacks, når I har bekræftet, hvem der vandt. Titlerne gives pr. kamp med kendt stilling (mindst 3), så det ikke afgør, hvem der var med flest gange. Følger filtrene øverst (12. okt. er 2v2). Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo og PER regnes ikke om; WPA i alt og de enkelte kurves WPA er heller ikke regnet om, men WPA pr. kamp er).</p></div>
     <div class="d9-fun-tiles" data-source="plays">
       <div class="d9-tile"><span class="lbl">Flest vinderkurve pr. kamp (min. 3 kampe)</span>
         <span class="big" data-k="fun.gw.player">—</span>
@@ -731,7 +731,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 </div>
 
 
-<p class="d9-foot">Opdateret 2. dec. 2026 kl. 07:51 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 2. dec. 2026 kl. 07:56 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -1162,7 +1162,7 @@ function selection() {
 // ---------- records, takeaway, insights ----------
 // 2 Dec 2026 (user: "Så meget som muligt skal som udgangspunkt være formatjusteret"): the format factor of a row or a
 // game, team size / 3 (4v4 x 4/3, 2v2 x 2/3). Every per-game counting number on the page is multiplied by it before
-// the average; totals, single-game records, percentages, shares, minutes, +/-, Elo, PER, PIE and WPA are left alone.
+// the average (WPA per game too); totals, single-game records, percentages, shares, minutes, +/-, Elo, PER and PIE are left alone.
 function fmtK(r) { const m = /^(\d)v\d$/.exec((r && r.format) || ''); return m ? Number(m[1]) / 3 : 1; }
 function records(rows) {
   const by = {};
@@ -1475,7 +1475,7 @@ function playerCard(name, from, host, hvem) {
   }
   // 3. impact
   const gsOf = (name) => { const rs = scope.rows.filter((r) => r.player === name && fullBox(r)); return rs.length ? { v: rs.reduce((t, r) => t + gmsc(r), 0) / rs.length, top: rs.slice().sort((x, y) => gmsc(y) - gmsc(x))[0] } : null; };
-  const gs = gsOf(s.p), er = X.elo.R.get(s.p), tg = s.x.clutch.n, wpaG = (o) => (X.wpa.has(o.p) && o.x.clutch.n ? X.wpa.get(o.p) / o.x.clutch.n : null);
+  const gs = gsOf(s.p), er = X.elo.R.get(s.p), tg = s.x.clutch.n, wpaG = (o) => (X.wpaF.has(o.p) && o.x.clutch.n ? X.wpaF.get(o.p) / o.x.clutch.n : null);
   const Gl = new Map(scope.games.map((g) => [g.game_id, g.game]));
   const impact = sec('Impact', [
     row('Justeret +/- pr. kamp', s.apm != null ? sgnDk(s.apm) : null, rankTxt((o) => o.apm)),
@@ -3154,7 +3154,7 @@ function drawScout() {
   ]);
   dlRows($('#scout-more'), [
     ['Elo pr. kamp', er != null ? Math.round(er) + ' (nr. ' + (X.rank.indexOf(s.p) + 1) + ' af ' + X.rank.length + ')' : '–'],
-    ['WPA (vinderchance tilføjet)', X.wpa.has(s.p) && s.x.clutch.n ? '+' + dk(X.wpa.get(s.p) / s.x.clutch.n, 2) + ' pr. kamp (+' + dk(X.wpa.get(s.p), 2) + ' i alt)' : '–'],
+    ['WPA (vinderchance tilføjet)', X.wpa.has(s.p) && s.x.clutch.n ? '+' + dk(X.wpaF.get(s.p) / s.x.clutch.n, 2) + ' pr. kamp (+' + dk(X.wpa.get(s.p), 2) + ' i alt)' : '–'],
     ['Kampens spiller', X.potgG.get(s.p) ? (X.potg.get(s.p) || 0) + ' af ' + X.potgG.get(s.p) + ' kampe' : '–'],
     ['Afleverer mest til', s.giveTop ? s.giveTop.who + ' (' + s.giveTop.n + ')' : '–'],
     ['Får flest oplæg fra', s.getTop ? s.getTop.who + ' (' + s.getTop.n + ')' : '–'],
@@ -3286,23 +3286,23 @@ function drawAdv(sel) {
   const plays = playsIn(sel);
   if (!plays) { if (dset('plays').status === 'error') failLine(advChart, 'Failed to load'); return; }
   const G = new Map(sel.allGames.map((g) => [g.game_id, g])), fx = xfgModel(), bs = wpaOf(plays), tlIds = new Set(bs.map((b) => b.gid)), st = new Map();
-  const get = (p) => { if (!st.has(p)) st.set(p, { p, gp: 0, wpa: 0, tg: 0, gs: 0, gsn: 0, potg: 0, potgG: 0, n: 0, m: 0, x: 0, pts: 0, xpts: 0, sg: new Set() }); return st.get(p); };
+  const get = (p) => { if (!st.has(p)) st.set(p, { p, gp: 0, wpa: 0, wpaF: 0, tg: 0, gs: 0, gsn: 0, potg: 0, potgG: 0, n: 0, m: 0, x: 0, pts: 0, xpts: 0, sg: new Set() }); return st.get(p); };
   for (const r of sel.rows) { const s = get(r.player); s.gp += 1; if (tlIds.has(r.game_id)) s.tg += 1; if (fullBox(r)) { s.gs += gmsc(r) * fmtK(r); s.gsn += 1; } }
-  for (const b of bs) get(b.r.player).wpa += b.d;
+  for (const b of bs) { get(b.r.player).wpa += b.d; get(b.r.player).wpaF += b.d * fmtK(G.get(b.gid)); }   // wpaF: per game, format-adjusted (user, 2 Dec 2026)
   const potg = potgOf(sel.rows), potgIds = new Set(potg.map((o) => o.gid)); for (const o of potg) get(o.r.player).potg += 1;
   for (const r of sel.rows) if (potgIds.has(r.game_id)) get(r.player).potgG += 1;
   if (fx) for (const r of plays) if (r.type === 'shot' && r.d != null) {
     const s = get(r.player), p = fx(r.d); s.n += 1; s.m += Number(r.made); s.sg.add(r.game_id); s.x += p; const fk = fmtK(G.get(r.game_id)); s.pts += Number(r.made) * Number(r.value) * fk; s.xpts += p * Number(r.value) * fk;
   }
   const list = [...st.values()].filter((s) => s.gp >= 2);
-  const bars = list.filter((s) => s.tg >= 2).sort((a, b) => b.wpa / b.tg - a.wpa / a.tg || a.p.localeCompare(b.p, 'da'));
-  if (bars.length) hbars(advChart, advTip, bars.map((s) => ({ key: s.p, v: s.wpa / s.tg, txt: '+' + dk(s.wpa / s.tg, 2),
-    tip: [s.p, 'WPA i alt: +' + dk(s.wpa, 2) + ' på ' + s.tg + ' kampe', 'Pr. kamp: +' + dk(s.wpa / s.tg, 2)] })), 'WPA pr. kamp');
+  const bars = list.filter((s) => s.tg >= 2).sort((a, b) => b.wpaF / b.tg - a.wpaF / a.tg || a.p.localeCompare(b.p, 'da'));
+  if (bars.length) hbars(advChart, advTip, bars.map((s) => ({ key: s.p, v: s.wpaF / s.tg, txt: '+' + dk(s.wpaF / s.tg, 2),
+    tip: [s.p, 'WPA i alt: +' + dk(s.wpa, 2) + ' på ' + s.tg + ' kampe', 'Pr. kamp, formatjusteret: +' + dk(s.wpaF / s.tg, 2)] })), 'WPA pr. kamp');
   else failLine(advChart, 'Ingen kampe med kurvenes rækkefølge i de valgte kampe.');
   sortTable($('#adv-table'), 'adv', list, [
     { id: 'p', label: 'Spiller', v: (s) => s.p, f: (s) => s.p },
     { id: 'wpa', label: 'WPA i alt', v: (s) => (s.tg ? s.wpa : null), f: (s) => (s.tg ? '+' + dk(s.wpa, 2) : '–') },
-    { id: 'wpag', label: 'WPA pr. kamp', v: (s) => (s.tg ? s.wpa / s.tg : null), f: (s) => (s.tg ? '+' + dk(s.wpa / s.tg, 2) : '–') },
+    { id: 'wpag', label: 'WPA pr. kamp', v: (s) => (s.tg ? s.wpaF / s.tg : null), f: (s) => (s.tg ? '+' + dk(s.wpaF / s.tg, 2) : '–') },
     { id: 'gs', label: 'Game Score pr. kamp', v: (s) => (s.gsn ? s.gs / s.gsn : null), f: (s) => (s.gsn ? dk(s.gs / s.gsn) : '–') },
     { id: 'potg', label: 'Kampens spiller', v: (s) => (s.potgG ? s.potg / s.potgG : null), f: (s) => (s.potgG ? s.potg + ' af ' + s.potgG : '–') },
     { id: 'fg', label: 'Skud-% (med plads)', v: (s) => (s.n ? s.m / s.n : null), f: (s) => (s.n ? pctTxt(s.m, s.n) + ' af ' + s.n : '–') },
@@ -3396,14 +3396,14 @@ let seasonKey = null, seasonRes = null;
 function seasonAll(scope) {
   const src = ['player_games', 'games', 'plays'].map((id) => dset(id).data);
   if (seasonKey && src.every((d, i) => d === seasonKey[i])) return seasonRes;
-  const plays = playsIn(scope) || [], bs = wpaOf(plays), wpa = new Map(), potg = new Map(), xf = new Map(), fx = xfgModel();
-  for (const b of bs) wpa.set(b.r.player, (wpa.get(b.r.player) || 0) + b.d);
+  const plays = playsIn(scope) || [], bs = wpaOf(plays), wpa = new Map(), wpaF = new Map(), gK = new Map(scope.games.map((g) => [g.game_id, fmtK(g)])), potg = new Map(), xf = new Map(), fx = xfgModel();
+  for (const b of bs) { wpa.set(b.r.player, (wpa.get(b.r.player) || 0) + b.d); wpaF.set(b.r.player, (wpaF.get(b.r.player) || 0) + b.d * (gK.get(b.gid) || 1)); }
   const pgs = potgOf(scope.rows), pgIds = new Set(pgs.map((o) => o.gid)), potgG = new Map();
   for (const o of pgs) potg.set(o.r.player, (potg.get(o.r.player) || 0) + 1);
   for (const r of scope.rows) if (pgIds.has(r.game_id)) potgG.set(r.player, (potgG.get(r.player) || 0) + 1);
   if (fx) for (const r of plays) if (r.type === 'shot' && r.d != null) { const s = xf.get(r.player) || { n: 0, m: 0, x: 0 }; s.n += 1; s.m += Number(r.made); s.x += fx(r.d); xf.set(r.player, s); }
   const elo = eloRun(scope), rank = [...elo.R].sort((a, b) => b[1] - a[1]).map(([p]) => p);
-  seasonKey = src; seasonRes = { bs, wpa, potg, potgG, xf, elo, rank, book: recordBook(scope, plays) };
+  seasonKey = src; seasonRes = { bs, wpa, wpaF, potg, potgG, xf, elo, rank, book: recordBook(scope, plays) };
   return seasonRes;
 }
 function recordBook(scope, plays) {
