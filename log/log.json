@@ -1,6 +1,10 @@
 [
  {
   "d": "2026-12-02",
+  "t": "Box scoren på forsiden åbner nu i Formatjusteret (snit pr. kamp regnet om til 3 mod 3), med en kort forklaring under knapperne. \"Pr. kamp\" hedder nu \"Pr. kamp, ikke formatjusteret\". Felterne \"Flest point pr. kamp\" og \"Flest rebounds pr. kamp\" øverst er også formatjusteret. Udvikling-grafen var allerede formatjusteret og siger det nu tydeligt. Ingen tal i dataene er ændret."
+ },
+ {
+  "d": "2026-12-02",
   "t": "Menupunktet \"Min spiller\" er fjernet, fordi det viste det samme som \"Spillere\". Vinduet, der åbner ved tryk på en spiller i box scoren, er uændret."
  },
  {

@@ -61,7 +61,7 @@
   STATS.forEach(function (s) { var b = el('button', { className: 'd9-chip', textContent: s.navn, type: 'button' }); b.dataset.stat = s.id; chips.append(b); });
   var dom = el('p', { className: 'd9-udv-dom' }), fig = el('div', { className: 'd9-udv-fig' }), tip = el('div', { className: 'd9-tip', hidden: true });
   var forkl = el('p', { className: 'd9-udv-forkl' }), tw = el('div', { className: 'd9-udv-tw' });
-  var note = el('p', { className: 'd9-note', textContent: 'Ét punkt pr. spilledag: snit pr. kamp, regnet om til 3 mod 3 som i "Formatjusteret" (procenter er alle dagens skud lagt sammen, +/- er ikke regnet om). ' +
+  var note = el('p', { className: 'd9-note', textContent: 'Alle tal i grafen og tabellen er formatjusteret: ét punkt pr. spilledag med snittet pr. kamp, regnet om til 3 mod 3 (tal fra 4 mod 4 ganges med 4/3), så dage med 3 mod 3 og 4 mod 4 kan sammenlignes. Procenter er alle dagens skud lagt sammen, og +/- regnes ikke om. ' +
     'Alle 3v3- og 4v4-kampe er med, uanset filtrene. En spilledag er kun 2–5 korte kampe, så et enkelt punkt kan svinge meget: se på de to linjer i stedet. Form er snittet af de seneste ' + FORM_DAGE + ' spilledage (alle kampene lagt sammen), og snit hidtil er alle kampe til og med den dag. ' +
     'Ligger form på den gode side af snittet, er feltet imellem grønt, og så går det den rigtige vej; rødt er den forkerte. De første ' + FORM_DAGE + ' spilledage er de to linjer ens. Klik på en række i tabellen for at se den i grafen.' });
   rod.append(el('div', { className: 'd9-udv-top' }, el('label', { className: 'd9-field', htmlFor: 'd9-udv-sp', textContent: 'Spiller' }, selSp), el('div', { className: 'd9-field', textContent: 'Tal' }, chips)), dom, fig, forkl, tw, note);
@@ -103,11 +103,11 @@
     else {
       var ord = r.ret === 0 ? 'Omtrent uændret' : r.ret > 0 ? 'Op' : 'Ned', god = r.ret === 0 ? '' : (r.ret > 0) !== !!s.lavGod ? 'op' : 'ned';
       dom.append(el('b', { className: god, textContent: ord + (r.ret ? ' ' + forskel(r.d, s).replace(/^[+−]/, '') : '') }),
-        ' · ' + s.navn + (s.pct ? '' : ' pr. kamp') + ' de seneste 2 spilledage: ' + tal(r.ny.v, s) + ' (' + r.nyK + ' kampe) mod ' + tal(r.gl.v, s) + ' før (' + r.glK + ' kampe).' + (s.lavGod && r.ret ? ' Færre er bedre.' : ''));
+        ' · ' + s.navn + (s.pct ? '' : s.raa ? ' pr. kamp' : ' pr. kamp (formatjusteret)') + ' de seneste 2 spilledage: ' + tal(r.ny.v, s) + ' (' + r.nyK + ' kampe) mod ' + tal(r.gl.v, s) + ' før (' + r.glK + ' kampe).' + (s.lavGod && r.ret ? ' Færre er bedre.' : ''));
     }
     // chart
     var W = Math.max(300, Math.round(fig.clientWidth || box.clientWidth || 640)), H = 250, m = { t: 26, r: 18, b: 30, l: 36 };
-    var svg = d3.create('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img').attr('aria-label', s.navn + ' pr. spilledag for ' + valgt);
+    var svg = d3.create('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img').attr('aria-label', s.navn + (s.pct || s.raa ? '' : ', formatjusteret,') + ' pr. spilledag for ' + valgt);
     var alleV = []; pkt.forEach(function (p) { if (p.v !== null) alleV.push(p.v); if (p.g !== null) alleV.push(p.g); if (!s.pct) p.kampe.forEach(function (k) { alleV.push(k); }); });
     var lo = Math.min(0, d3.min(alleV) || 0), hi = s.pct ? 100 : (d3.max(alleV) || 1);
     var x = d3.scalePoint().domain(pkt.map(function (p) { return p.d.date; })).range([m.l, W - m.r]).padding(0.4);
