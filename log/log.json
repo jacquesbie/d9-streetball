@@ -1,6 +1,10 @@
 [
  {
   "d": "2026-12-05",
+  "t": "Nemesis-tabellen er tilbage i den gamle form med point, FGM–FGA, point pr. 10 min og \"± ift. andre\", men stadig streng på, hvem der dækker hvem: kun sikre par tæller, nemesis og yndlingsmodstander kræver mindst 15 sekvenser mod hinanden og mindst 3 point forskel (rangeret pr. sekvens), tabellerne har en kolonne for sekvenser, par under 8 sekvenser er grå, og par under 3 sekvenser vises med en knap."
+ },
+ {
+  "d": "2026-12-05",
   "t": "Nemesis-tabellen: nemesis og yndlingsmodstander findes nu ud fra ± i stedet for pointforskellen, altså hvor meget bedre eller dårligere man spiller mod en bestemt modstander end sit eget niveau mod alle andre, i angreb og forsvar, målt i Game Score pr. 10 min (point, skud, assists og boldtab, formatjusteret; rebounds, steals og blocks tælles ikke pr. duel). Det kræver mindst 15 sekvenser mod hinanden og mindst 3 Game Score-point over eller under i den tid; tabellerne har fået kolonner for sekvenser, assists, boldtab og Game Score, par under 8 sekvenser er grå, og par under 3 sekvenser vises med en knap."
  },
  {
