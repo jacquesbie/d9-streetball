@@ -1,5 +1,9 @@
 [
  {
+  "d": "2026-12-05",
+  "t": "Nemesis-tabellen: nemesis og yndlingsmodstander findes nu ud fra ± i stedet for pointforskellen, altså hvor meget bedre eller dårligere man spiller mod en bestemt modstander end sit eget niveau mod alle andre, i angreb og forsvar, målt i Game Score pr. 10 min (point, skud, assists og boldtab, formatjusteret; rebounds, steals og blocks tælles ikke pr. duel). Det kræver mindst 15 sekvenser mod hinanden og mindst 3 Game Score-point over eller under i den tid; tabellerne har fået kolonner for sekvenser, assists, boldtab og Game Score, par under 8 sekvenser er grå, og par under 3 sekvenser vises med en knap."
+ },
+ {
   "d": "2026-12-04",
   "t": "Skudtyper: Jacob har selv set 27 kurve igennem, der stod som drive (mulige cuts). 8 er ændret: 6 til pull-up, 1 til catch & shoot og 1 til cut. Ny regel fra Jacob: et putback kan aldrig have en assist. De 4 kurve, der stod som putback med en assist, har han selv afgjort: 2 catch & shoot, 1 drive og 1 cut. Alle 395 kurve fra de otte videodage har en type: nu 119 drive, 113 pull-up, 110 catch & shoot, 27 cut og 26 putback. Scouting-klippene og spillervideoerne er bygget om efter de nye typer. Point og øvrige tal er uændrede."
  },

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-04T09:41|d8c4c2f569049a47">
+<meta name="d9-opdateret" content="2026-12-05T10:26|55e2797089fd60fb">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,6 +251,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 .d9-nem-head { margin: 0; font-size: var(--cds-font-size-body); max-width: 80ch; line-height: 1.5; }
 .d9-nem-head b { font-weight: 600; }
 .d9 tr.small th, .d9 tr.small td { color: var(--color-fg-muted); }
+.d9-nem-more:not(:empty) { margin-top: 8px; }
 .d9 tr.sel th, .d9 tr.sel td { font-weight: 600; }
 .d9-link { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-border-line); text-underline-offset: 3px; }
 .d9-link:hover { text-decoration-color: var(--color-fg-muted); }
@@ -315,6 +316,8 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
   .d9-nav { -webkit-mask-image: linear-gradient(to right, #000 86%, transparent); mask-image: linear-gradient(to right, #000 86%, transparent); }   /* hints that the menu scrolls */
   dialog.d9-pp { width: 100vw; height: 100dvh; margin: 0; padding: 8px 4px 0; border: 0; border-radius: 0; }
   .d9-controls { gap: 12px; }
+  .d9-nem-more .d9-reset { min-height: 44px; }                            /* nemesis tables: show/hide the pairs under 3 sequences */
+  #nem-overview td.nem-txt { white-space: normal; min-width: 10em; }      /* the duel texts wrap instead of making the table 900 px wide */
   html[data-indlejret] body { padding: 8px 6px 24px; }                    /* the player pop-up: the frame's own margins took a sixth of the width */
 }
 </style>
@@ -325,7 +328,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-04T09:41">4. dec. 2026 kl. 09:41</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-05T10:26">5. dec. 2026 kl. 10:26</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -513,7 +516,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 
   <section class="d9-card" id="nemesis-card" aria-labelledby="nem-h">
     <div><h2 id="nem-h">Nemesis og bedste makker</h2>
-      <p class="d9-note">Hvem dækker hvem, og hvem vinder duellen? Den, der står over for dig ved check ball, er din direkte modstander resten af sekvensen, indtil bolden er død igen. Point er regnet pr. 10 minutter med bolden i spil, mens I dækkede hinanden. I kolonnen "± ift. andre" er plus altid godt for den valgte spiller. Matchups er tjekket på video ved hvert check for 12. okt. (2v2), 17. okt. (3v3) og 2. nov. (3v3). Vælg 2v2 under Format for at få 12. okt. med. Små stikprøver (under 2 min.) er grå.</p></div>
+      <p class="d9-note">Hvem dækker hvem, og hvem vinder duellen? Den, der står over for dig ved check ball, er din direkte modstander resten af sekvensen, indtil bolden er død igen. Kolonnen ± viser, hvor meget bedre eller dårligere man spiller i duellen end sit eget niveau mod alle andre, i Game Score pr. 10 minutter med bolden i spil (GS/10 min: point, skud, assists og boldtab, formatjusteret). Rebounds, steals og blocks er ikke med, for de tælles ikke pr. duel. Plus er altid godt for den valgte spiller. Nemesis er den modstander, du har det laveste ± imod, når I har mødt hinanden i mindst 15 sekvenser, og det i alt giver mindst 3 Game Score-point under dit niveau; yndlingsmodstander er det modsatte. Sekv. = sekvenser, Ast = assists, Bt = boldtab. Matchups er tjekket på video ved hvert check for 12. okt. (2v2), 17. okt. (3v3) og 2. nov. (3v3). Vælg 2v2 under Format for at få 12. okt. med. Par under 8 sekvenser er grå, og par under 3 sekvenser vises først, når du trykker på knappen under tabellen.</p></div>
     <div class="d9-scroll" id="nem-overview" data-source="matchups"></div>
     <div class="d9-controls" id="nem-controls">
       <label class="d9-field" for="d9-nem-player">Spiller<select id="d9-nem-player"></select></label>
@@ -521,8 +524,8 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
     </div>
     <p class="d9-nem-head" id="nem-head" data-source="matchups"></p>
     <div class="d9-grid2" id="nem-detail" style="min-width:0">
-      <div style="min-width:0"><h3 class="d9-field" id="nem-off-h" style="margin-bottom:6px">Når spilleren angriber</h3><div class="d9-scroll" id="nem-off" data-source="matchups"></div></div>
-      <div style="min-width:0"><h3 class="d9-field" id="nem-def-h" style="margin-bottom:6px">Når spilleren forsvarer</h3><div class="d9-scroll" id="nem-def" data-source="matchups"></div></div>
+      <div style="min-width:0"><h3 class="d9-field" id="nem-off-h" style="margin-bottom:6px">Når spilleren angriber</h3><div class="d9-scroll" id="nem-off" data-source="matchups"></div><div class="d9-nem-more" id="nem-off-more"></div></div>
+      <div style="min-width:0"><h3 class="d9-field" id="nem-def-h" style="margin-bottom:6px">Når spilleren forsvarer</h3><div class="d9-scroll" id="nem-def" data-source="matchups"></div><div class="d9-nem-more" id="nem-def-more"></div></div>
     </div>
     <div id="nem-mak" hidden style="min-width:0;display:grid;gap:10px">
       <p class="d9-nem-head" id="nem-mak-head"></p>
@@ -725,8 +728,8 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
       <div class="d9-rule"><h3>Nemesis-tabellen (direkte modstander)</h3><ul>
         <li>Check ball tages altid i midten, lige uden for toppen af den sorte bue. Den, der checker angriberen, og de forsvarere, der står ved hver sin mand i det øjeblik, er direkte modstandere resten af sekvensen. Det gælder også, hvis de bytter mand undervejs, eller bolden skifter hold.</li>
         <li>En sekvens varer fra check, til bolden er død igen (kurv, bold ude eller stop). Point, skud og tid i sekvensen tæller mellem de to, der dækkede hinanden. Tid er minutter med bolden i spil.</li>
-        <li>Pr. 10 min gør modstandere sammenlignelige. "± ift. andre" i angreb er dine point pr. 10 min mod ham minus det, han i snit giver andre. I forsvar er det det, han i snit scorer mod andre, minus det, han scorer mod dig. Plus er godt for dig.</li>
-        <li>Nemesis er den modstander, du har den dårligste pointforskel imod (dine point mod ham minus hans mod dig), med mindst 3 minutter mod hinanden. Yndlingsmodstander er den med den bedste forskel.</li>
+        <li>± viser, om du spiller bedre eller dårligere i duellen end dit eget niveau mod alle andre: i angreb din produktion pr. 10 min mod ham minus din mod alle andre, i forsvar hans produktion mod alle andre minus hans mod dig, så plus altid er godt for dig. Produktion er point, skud, assists og boldtab vægtet som i Game Score og formatjusteret; rebounds, steals og blocks tælles ikke pr. duel.</li>
+        <li>Nemesis er den modstander, du har det laveste ± imod (angreb plus forsvar), når I har mødt hinanden i mindst 15 sekvenser, og det i alt giver mindst 3 Game Score-point under dit niveau; yndlingsmodstander er det modsatte. Par under 8 sekvenser er grå, og par under 3 sekvenser er skjult, indtil man trykker på knappen under tabellen.</li>
         <li>Parrene er fundet ud fra sporingen ved hvert check. 12. okt., 17. okt. og 2. nov. er gennemset på video; sekvenser uden et tydeligt check er udeladt (to den 17. okt., tolv den 2. nov.). 16., 23. og 30. nov. (rettet 4. dec.): hver sekvens er set af to uafhængige, blinde videokig. Et par tæller kun, når de to kig er enige, og enten mindst ét er sikkert, eller sporingens parring siger det samme; alt andet er udeladt. Det giver 76 % af spilletiden 16. nov., 65 % den 23. nov. og 42 % den 30. nov., hvor check-stedet for det meste ligger uden for billedet. Før stod de tre dage med sporingens par alene, og mange var forkerte. 2. nov.: 20 af de automatiske par var forkerte og er rettet (navnemærkerne byttede ofte rundt på de sorte og hvide T-shirts); de faste par den aften var Jacob–Nicklas, Moltved–Nicehair og Daniel–Thomas (83 % af sekvenserne). 28. sep. er ikke med: tre spillere havde næsten ens sorte T-shirts, og checket sker i billedets nederste kant.</li>
       </ul></div>
       <div class="d9-rule"><h3>Spillestil (afslutningstyper)</h3><ul>
@@ -809,7 +812,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 </div>
 
 
-<p class="d9-foot">Opdateret 4. dec. 2026 kl. 09:41 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 5. dec. 2026 kl. 10:26 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -1603,9 +1606,9 @@ function playerCard(name, from, host, hvem) {
     row('Afleverer mest til', s.giveTop ? s.giveTop.who : null, s.giveTop ? nOf(s.giveTop.n, 'assist', 'assists') : ''),
     row('Får flest oplæg fra', s.getTop ? s.getTop.who : null, s.getTop ? nOf(s.getTop.n, 'assist', 'assists') : ''),
     row('Vinder mest sammen med', s.mate ? s.mate.who : null, s.mate ? s.mate.w + ' af ' + s.mate.g + ' kampe' : ''),
-    row('Nemesis', s.nem ? s.nem.opp : null, s.nem ? s.nem.mine + '–' + s.nem.his + ' på ' + dk(s.nem.sec / 60) + ' min' : ''),
-    row('Yndlingsmodstander', s.fav ? s.fav.opp : null, s.fav ? s.fav.mine + '–' + s.fav.his + ' på ' + dk(s.fav.sec / 60) + ' min' : ''),
-  ], s.nem || s.fav ? 'Nemesis og yndlingsmodstander: point for og imod, når de to dækker hinanden.' : '');
+    row('Nemesis', s.nem ? s.nem.opp : null, s.nem ? sgnDk(s.nem.d) + ' pr. 10 min · ' + s.nem.seqs + ' sekv.' : ''),
+    row('Yndlingsmodstander', s.fav ? s.fav.opp : null, s.fav ? sgnDk(s.fav.d) + ' pr. 10 min · ' + s.fav.seqs + ' sekv.' : ''),
+  ], s.nem || s.fav ? 'Nemesis og yndlingsmodstander: hvor meget over eller under sit eget niveau spilleren er i duellen, i Game Score pr. 10 min (formatjusteret).' : '');
   parts.push(el('div', { className: 'd9-pc-cols' }, el('div', {}, ...[skud].filter(Boolean)), el('div', {}, ...[impact, med].filter(Boolean))));
   if (!s.q) parts.push(el('p', { className: 'sub', textContent: 'Placeringer kræver mindst ' + SCOUT_MIN + ' kampe med fuld box score; ' + s.p + ' har ' + s.box + '.' }));
   // the way on: the full scouting report (the chosen player follows along), and the coach report where there is one
@@ -2297,54 +2300,84 @@ function drawHeat(sel) {
 }
 
 // ---------- nemesis: direct opponents ----------
-// Rows of 'matchups': per game an attacker (player) and his direct opponent
-// (defender), the man in front of him at the check ball. sec = seconds with the
-// ball in play while the two guarded each other (the same for both directions);
-// pts, fgm, fga = the attacker's in that time.
-const NEM_MIN = 3, NEM_SMALL = 2;              // minutes: nemesis needs 3, under 2 is a small sample
+// Rows of 'matchups': per game an attacker (player) and his direct opponent (defender), the man in front of him at the
+// check ball. sec = seconds with the ball in play while the two guarded each other and seqs = sequences (both the same
+// for the two directions of a pair; checked 5 Dec 2026: all 38 pairs agree); pts, fgm, fga, ast, tov = the attacker's.
+// 5 Dec 2026 (user: "Jeg tror nemesis og omvendt det giver mest mening at det er +/- delen som skal være det. Så når
+// Faber dækker mig, spiller jeg så formatjusteret dårligere? Der må være mere end point i det ... men tag det bare med"):
+// a duel is measured against each player's own level against everybody else. Production = the parts of Game Score
+// (gmsc) that exist per duel, times the game's format factor (fmtK), per 10 minutes of ball in play. Rebounds, steals
+// and blocks are not recorded per duel and are left out.
+const NEM_SEQ = 15, NEM_GS = 3;      // nemesis / favourite: at least 15 sequences and at least 3 Game Score points off over the time met
+const NEM_GREY = 8, NEM_HIDE = 3;    // detail rows: under 8 sequences grey, under 3 hidden until asked for
 const nemSel = $('#d9-nem-player'), nemBox = $('#nem-overview'), nemOff = $('#nem-off'), nemDef = $('#nem-def'), nemHead = $('#nem-head');
 nemSel.addEventListener('change', () => dash.setParams({ nemPlayer: nemSel.value }));
 nemBox.addEventListener('click', (e) => { const b = e.target.closest('button[data-player]'); if (b) dash.setParams({ nemPlayer: b.dataset.player }); });
-const per10 = (pts, sec) => (sec > 0 ? (pts / sec) * 600 : null);
 const sgn = (x) => (x === null ? '–' : (Math.round(x * 10) > 0 ? '+' : Math.round(x * 10) < 0 ? '−' : '') + Math.abs(x).toFixed(1));
-function nemPairs(rows) {
-  const by = new Map();
+const nemGs = (r) => (Number(r.pts) || 0) + 0.4 * (Number(r.fgm) || 0) - 0.7 * (Number(r.fga) || 0) + 0.7 * (Number(r.ast) || 0) - (Number(r.tov) || 0);
+// per ordered pair (attacker, defender) over the given rows; gs = Game Score parts, format-adjusted game by game
+function nemPairs(rows, games) {
+  const fk = new Map((games || []).map((g) => [g.game_id, fmtK(g)])), by = new Map();
   for (const r of rows) {
     const k = r.player + '|' + r.defender;
-    const q = by.get(k) || { att: r.player, def: r.defender, sec: 0, pts: 0, fgm: 0, fga: 0 };
-    q.sec += Number(r.sec) || 0; q.pts += Number(r.pts) || 0; q.fgm += Number(r.fgm) || 0; q.fga += Number(r.fga) || 0;
+    const q = by.get(k) || { att: r.player, def: r.defender, sec: 0, seqs: 0, pts: 0, fgm: 0, fga: 0, ast: 0, tov: 0, gs: 0 };
+    for (const f of ['sec', 'seqs', 'pts', 'fgm', 'fga', 'ast', 'tov']) q[f] += Number(r[f]) || 0;
+    q.gs += nemGs(r) * (fk.get(r.game_id) ?? 1);
     by.set(k, q);
   }
   return [...by.values()];
 }
-function headToHead(pairs, x) {
-  const opp = new Map();
-  const get = (o) => opp.get(o) || { opp: o, sec: 0, mine: 0, his: 0 };
-  for (const q of pairs) {
-    if (q.att === x) { const o = get(q.def); o.sec = Math.max(o.sec, q.sec); o.mine += q.pts; opp.set(q.def, o); }
-    if (q.def === x) { const o = get(q.att); o.sec = Math.max(o.sec, q.sec); o.his += q.pts; opp.set(q.att, o); }
-  }
-  return [...opp.values()].map((o) => ({ ...o, net: o.mine - o.his }));
+const nemRate = (qs) => { const s = qs.reduce((t, q) => t + q.sec, 0); return s > 0 ? (qs.reduce((t, q) => t + q.gs, 0) / s) * 600 : null; };   // GS per 10 min
+// THE nemesis rule: every opponent of x in the pairs of one selection of games, and x's nemesis and favourite opponent.
+// att = x's GS/10 min against o minus x's against everybody else; dfn = o's GS/10 min against everybody else minus o's
+// against x (plus = good for x); d = att + dfn, null when a baseline has no time; tot = d over the time the two met.
+function nemesis(pairs, x) {
+  const opps = new Map(), slot = (o) => opps.get(o) || opps.set(o, { off: null, def: null }).get(o);
+  for (const q of pairs) { if (q.att === x) slot(q.def).off = q; if (q.def === x) slot(q.att).def = q; }
+  const diff = (a, b) => (a === null || b === null ? null : a - b);
+  const list = [...opps].map(([o, { off, def }]) => {
+    const att = off ? diff(nemRate([off]), nemRate(pairs.filter((q) => q.att === x && q.def !== o))) : null;
+    const dfn = def ? diff(nemRate(pairs.filter((q) => q.att === o && q.def !== x)), nemRate([def])) : null;
+    const sec = Math.max(off ? off.sec : 0, def ? def.sec : 0), seqs = Math.max(off ? off.seqs : 0, def ? def.seqs : 0);
+    const d = att === null || dfn === null ? null : att + dfn;
+    return { opp: o, off, def, sec, seqs, mine: off ? off.pts : 0, his: def ? def.pts : 0, att, dfn, d, tot: d === null ? null : (d * sec) / 600 };
+  });
+  const ok = list.filter((o) => o.d !== null && o.seqs >= NEM_SEQ);
+  return { opps: list,
+    nem: ok.filter((o) => o.tot <= -NEM_GS).sort((a, b) => a.d - b.d || b.seqs - a.seqs)[0] || null,
+    fav: ok.filter((o) => o.tot >= NEM_GS).sort((a, b) => b.d - a.d || b.seqs - a.seqs)[0] || null };
 }
-function nemesisOf(h2h) {
-  const ok = h2h.filter((o) => o.sec >= NEM_MIN * 60);
-  const worst = ok.slice().sort((a, b) => a.net - b.net || b.sec - a.sec)[0];
-  const best = ok.slice().sort((a, b) => b.net - a.net || b.sec - a.sec)[0];
-  return { nem: worst && worst.net < 0 ? worst : null, fav: best && best.net > 0 ? best : null };
-}
-const duel = (o) => o.opp + ' (' + o.mine + '–' + o.his + ', ' + (o.sec / 60).toFixed(1) + ' min)';
-function nemTable(lines, head, total) {
-  const table = document.createElement('table'); const hr = table.createTHead().insertRow();
-  head.forEach((l) => { const t = document.createElement('th'); t.scope = 'col'; t.textContent = l; hr.append(t); });
-  const tb = table.createTBody();
-  const add = (cells, cls) => {
-    const tr = tb.insertRow(); if (cls) tr.className = cls;
-    const t0 = document.createElement('th'); t0.scope = 'row'; t0.textContent = cells[0]; tr.append(t0);
+// "Faber (−3,2 pr. 10 min, 53 sekv., point 4–14)"
+const duelTxt = (o) => o.opp + ' (' + sgnDk(o.d) + ' pr. 10 min, ' + o.seqs + ' sekv., point ' + o.mine + '–' + o.his + ')';
+// a detail table: head = [label, title] pairs; rows under NEM_GREY sequences grey, under NEM_HIDE hidden behind a button
+function nemTable(lines, head, total, more, id) {
+  const table = el('table', { id }); const hr = table.createTHead().insertRow();
+  head.forEach(([l, t]) => hr.append(el('th', { scope: 'col', textContent: l, title: t || '' })));
+  const tb = table.createTBody(), tiny = [];
+  const add = (cells) => {
+    const tr = tb.insertRow();
+    tr.append(el('th', { scope: 'row', textContent: cells[0] }));
     cells.slice(1).forEach((c) => { const td = tr.insertCell(); td.textContent = c; if (c === '–') td.className = 'na'; });
     return tr;
   };
-  lines.forEach((l) => add(l.cells, l.sec < NEM_SMALL * 60 ? 'small' : ''));
+  for (const l of lines) {
+    const tr = add(l.cells);
+    if (l.seqs < NEM_GREY) { tr.className = 'small'; tr.title = 'Under ' + NEM_GREY + ' sekvenser: for lidt til at sige meget.'; }
+    if (l.seqs < NEM_HIDE) { tr.hidden = true; tiny.push(tr); }
+  }
   if (total) add(total).querySelectorAll('th, td').forEach((x) => { x.style.fontWeight = '600'; });
+  if (!tiny.length) more.replaceChildren();
+  else {
+    const show = 'Vis ' + tiny.length + ' par med under ' + NEM_HIDE + ' sekvenser';
+    const b = el('button', { type: 'button', className: 'd9-reset', textContent: show });
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id);
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      tiny.forEach((tr) => { tr.hidden = !open; });
+      b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Skjul dem igen' : show;
+    });
+    more.replaceChildren(b);
+  }
   return table;
 }
 // ---------- best teammate (2 Dec 2026, user: "man skal både kunne finde sin nemesis men også sin bedste makker. Måske via en
@@ -2392,7 +2425,7 @@ function drawNemesis(sel) {
   const M = dset('matchups');
   if (M.status !== 'ok') { if (M.status === 'error') [nemBox, nemOff, nemDef].forEach((el) => failLine(el, 'Failed to load')); return; }
   const ids = new Set(sel.games.map((g) => g.game_id));
-  const pairs = nemPairs(M.data.filter((r) => ids.has(r.game_id)));
+  const pairs = nemPairs(M.data.filter((r) => ids.has(r.game_id)), sel.games);
   const mins = {}; for (const q of pairs) mins[q.att] = (mins[q.att] || 0) + q.sec;
   const players = Object.keys(mins).sort((a, b) => mins[b] - mins[a] || a.localeCompare(b, 'da'));
   $('#nem-controls').hidden = $('#nem-detail').hidden = nemHead.hidden = !players.length;
@@ -2403,42 +2436,44 @@ function drawNemesis(sel) {
   ['Spiller', 'Min', 'Nemesis', 'Yndlingsmodstander', 'Bedste makker'].forEach((l, i) => { const t = document.createElement('th'); t.scope = 'col'; t.textContent = l; if (i > 1) t.style.textAlign = 'left'; hr.append(t); });
   const tb = ov.createTBody();
   for (const p of players.slice().sort((a, b) => a.localeCompare(b, 'da'))) {
-    const n = nemesisOf(headToHead(pairs, p));
+    const n = nemesis(pairs, p);
     const tr = tb.insertRow(); if (p === x) tr.className = 'sel';
     const t0 = document.createElement('th'); t0.scope = 'row';
     const b = Object.assign(document.createElement('button'), { className: 'd9-link', textContent: p }); b.dataset.player = p;
     if (p === x) b.setAttribute('aria-current', 'true');
     t0.append(b); tr.append(t0);
-    tr.insertCell().textContent = (mins[p] / 60).toFixed(1);
-    for (const o of [n.nem, n.fav]) { const td = tr.insertCell(); td.style.textAlign = 'left'; td.textContent = o ? duel(o) : '–'; if (!o) td.className = 'na'; }
-    { const mb = makBest(makRows(sel, p)), td = tr.insertCell(); td.style.textAlign = 'left'; td.textContent = mb && mb.d > 0 ? mb.n + ' (PER ' + makDa(mb.a.per) + ' mod ' + makDa(mb.o.per) + ', ' + mb.a.n + ' k.)' : '–'; if (!(mb && mb.d > 0)) td.className = 'na'; }
+    tr.insertCell().textContent = dk(mins[p] / 60);
+    for (const o of [n.nem, n.fav]) { const td = tr.insertCell(); td.style.textAlign = 'left'; td.textContent = o ? duelTxt(o) : '–'; td.className = o ? 'nem-txt' : 'nem-txt na'; }
+    { const mb = makBest(makRows(sel, p)), td = tr.insertCell(); td.style.textAlign = 'left'; td.textContent = mb && mb.d > 0 ? mb.n + ' (PER ' + makDa(mb.a.per) + ' mod ' + makDa(mb.o.per) + ', ' + mb.a.n + ' k.)' : '–'; td.className = mb && mb.d > 0 ? 'nem-txt' : 'nem-txt na'; }
   }
   nemBox.replaceChildren(ov);
   nemSel.replaceChildren(...players.slice().sort((a, b) => a.localeCompare(b, 'da')).map((p) => new Option(p, p)));
   nemSel.value = x;
   // headline for the chosen player
-  const n = nemesisOf(headToHead(pairs, x));
+  const n = nemesis(pairs, x);
   const parts = [];
-  const say = (label, o) => { const s = document.createElement('span'); s.append(label + ': '); const bb = document.createElement('b'); bb.textContent = o.opp; s.append(bb, ' – ' + x + ' ' + o.mine + ' point, ' + o.opp + ' ' + o.his + ' på ' + (o.sec / 60).toFixed(1) + ' min mod hinanden. '); return s; };
-  if (n.nem) parts.push(say('Nemesis', n.nem)); else parts.push(document.createTextNode('Ingen nemesis endnu (mindst ' + NEM_MIN + ' min mod hinanden og flest point imod). '));
+  const say = (label, o) => el('span', null, label + ': ', el('b', { textContent: o.opp }), ' – duellen ender ' + dk(Math.abs(o.d)) + ' Game Score-point pr. 10 min '
+    + (o.d < 0 ? 'under' : 'over') + ' normalen for ' + x + ', målt mod begge spilleres eget niveau (angreb ' + sgnDk(o.att) + ', forsvar ' + sgnDk(o.dfn) + ') på ' + o.seqs + ' sekvenser og '
+    + dk(o.sec / 60) + ' min. Point ' + o.mine + '–' + o.his + '. ');
+  parts.push(n.nem ? say('Nemesis', n.nem) : 'Ingen nemesis endnu (kræver mindst ' + NEM_SEQ + ' sekvenser mod hinanden og i alt mindst ' + NEM_GS + ' Game Score-point under ' + x + 's eget niveau i den tid). ');
   if (n.fav) parts.push(say('Yndlingsmodstander', n.fav));
   nemHead.replaceChildren(...parts);
-  // offence: x attacks; delta = x's rate against him minus what he allows others
-  const sum = (xs) => xs.reduce((t, q) => ({ sec: t.sec + q.sec, pts: t.pts + q.pts }), { sec: 0, pts: 0 });
-  const line = (opp, q, base, flip) => {
-    const rate = per10(q.pts, q.sec), b = base.sec > 0 ? per10(base.pts, base.sec) : null;
-    const d = rate === null || b === null ? null : flip ? b - rate : rate - b;
-    return { sec: q.sec, cells: [opp, (q.sec / 60).toFixed(1), String(q.pts), q.fgm + '–' + q.fga, rate === null ? '–' : rate.toFixed(1), sgn(d)] };
-  };
-  const byMin = (a, b) => b.sec - a.sec;
-  const off = pairs.filter((q) => q.att === x).map((q) => line(q.def, q, sum(pairs.filter((o) => o.def === q.def && o.att !== x)), false)).sort(byMin);
-  const def = pairs.filter((q) => q.def === x).map((q) => line(q.att, q, sum(pairs.filter((o) => o.att === q.att && o.def !== x)), true)).sort(byMin);
-  const tot = (qs) => { const t = qs.reduce((a, q) => ({ sec: a.sec + q.sec, pts: a.pts + q.pts, fgm: a.fgm + q.fgm, fga: a.fga + q.fga }), { sec: 0, pts: 0, fgm: 0, fga: 0 });
-    const r = per10(t.pts, t.sec); return ['I alt', (t.sec / 60).toFixed(1), String(t.pts), t.fgm + '–' + t.fga, r === null ? '–' : r.toFixed(1), '']; };
+  // the two directions; in the defence table the ± is turned so that plus is good for x
+  const r10 = (q) => { const r = nemRate([q]); return r === null ? '–' : (Math.round(r * 10) < 0 ? '−' : '') + dk(Math.abs(r)); };
+  const cells = (opp, q, d) => [opp, d === undefined ? '' : sgnDk(d), String(q.seqs), dk(q.sec / 60), String(q.pts), q.fgm + '–' + q.fga, String(q.ast), String(q.tov), r10(q)];   // ± second: it is the measure and must fit a phone
+  const bySeq = (a, b) => b.seqs - a.seqs || b.sec - a.sec;
+  const off = n.opps.filter((o) => o.off).map((o) => ({ seqs: o.off.seqs, sec: o.off.sec, cells: cells(o.opp, o.off, o.att) })).sort(bySeq);
+  const def = n.opps.filter((o) => o.def).map((o) => ({ seqs: o.def.seqs, sec: o.def.sec, cells: cells(o.opp, o.def, o.dfn) })).sort(bySeq);
+  const tot = (qs) => { const t = qs.reduce((a, q) => { for (const f of ['sec', 'seqs', 'pts', 'fgm', 'fga', 'ast', 'tov', 'gs']) a[f] += q[f]; return a; },
+    { sec: 0, seqs: 0, pts: 0, fgm: 0, fga: 0, ast: 0, tov: 0, gs: 0 }); return cells('I alt', t); };
+  const head = (who, pts, gsT, dT) => [[who], ['±', dT], ['Sekv.', 'Sekvenser'], ['Min', 'Minutter med bolden i spil'], [pts], ['FGM–FGA', 'Kurve–skud'], ['Ast', 'Assists'], ['Bt', 'Boldtab'],
+    ['GS/10 min', gsT]];
   $('#nem-off-h').textContent = 'Når ' + x + ' angriber';
   $('#nem-def-h').textContent = 'Når ' + x + ' forsvarer';
-  nemOff.replaceChildren(nemTable(off, ['Forsvarer', 'Min', 'Point', 'FGM–FGA', 'Pr. 10 min', '± ift. andre'], tot(pairs.filter((q) => q.att === x))));
-  nemDef.replaceChildren(nemTable(def, ['Angriber', 'Min', 'Point imod', 'FGM–FGA', 'Pr. 10 min', '± ift. andre'], tot(pairs.filter((q) => q.def === x))));
+  nemOff.replaceChildren(nemTable(off, head('Forsvarer', 'Point', x + 's Game Score pr. 10 min mod ham (point, skud, assists og boldtab, formatjusteret)',
+    x + 's GS/10 min mod ham minus ' + x + 's GS/10 min mod alle andre. Plus er godt for ' + x + '.'), tot(pairs.filter((q) => q.att === x)), $('#nem-off-more'), 'nem-off-t'));
+  nemDef.replaceChildren(nemTable(def, head('Angriber', 'Point imod', 'Hans Game Score pr. 10 min mod ' + x + ' (point, skud, assists og boldtab, formatjusteret)',
+    'Hans GS/10 min mod alle andre minus hans GS/10 min mod ' + x + '. Plus er godt for ' + x + '.'), tot(pairs.filter((q) => q.def === x)), $('#nem-def-more'), 'nem-def-t'));
 }
 
 // ---------- play types and tendencies (dataset 'plays') ----------
@@ -2795,7 +2830,7 @@ function drawFun(sel) {
 const SCOUT_FORMATS = ['3v3', '4v4'], SCOUT_MIN = 4;
 const dk = (x, d = 1) => x.toFixed(d).replace('.', ',');
 const nOf = (n, one, many) => n + ' ' + (n === 1 ? one : many);
-const sgnDk = (x) => sgn(x).replace('.', ','), duelDk = (o) => o.opp + ' (' + o.mine + '–' + o.his + ', ' + dk(o.sec / 60) + ' min)';
+const sgnDk = (x) => sgn(x).replace('.', ',');
 const og = (xs) => (xs.length > 1 ? xs.slice(0, -1).join(', ') + ' og ' + xs[xs.length - 1] : xs.join(''));
 const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props || {}); e.append(...kids); return e; };
 const dlRows = (dl, pairs) => dl.replaceChildren(...pairs.flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: v })]));
@@ -3109,7 +3144,7 @@ function scoutAll(scope) {
   const E = dset('events');
   if (E.status === 'ok') for (const e of E.data) if (e.type === 'ast' && e.to && scope.ids.has(e.game_id)) { inc(give, e.player, e.to); inc(got, e.to, e.player); }
   const most = (m) => { const x = m && [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'da'))[0]; return x ? { who: x[0], n: x[1] } : null; };
-  const M = dset('matchups'), pairs = M.status === 'ok' ? nemPairs(M.data.filter((r) => scope.ids.has(r.game_id))) : [];
+  const M = dset('matchups'), pairs = M.status === 'ok' ? nemPairs(M.data.filter((r) => scope.ids.has(r.game_id)), scope.games) : [];
   const tgAll = rows.filter((r) => ['TOV', 'AST'].every((f) => num(r[f]) !== null));
   const astoR = tgAll.reduce((t, r) => t + num(r.AST), 0) / Math.max(1, tgAll.reduce((t, r) => t + num(r.TOV), 0));
   const list = [];
@@ -3176,7 +3211,7 @@ function scoutAll(scope) {
       dsec += q.sec; dact += q.pts; dexp += (oth.reduce((t, o) => t + o.pts, 0) / os) * q.sec;
     }
     x.dmatch = { v: dsec ? (((dexp - dact) / dsec) * 600 * dsec) / (dsec + 600) : null, n: dsec };
-    const nm = pairs.length ? nemesisOf(headToHead(pairs, p)) : { nem: null, fav: null };
+    const nm = pairs.length ? nemesis(pairs, p) : { nem: null, fav: null };
     list.push({ p, x, st, rim, z24, z46, z6, mid, gp: rs.length, box: box.length, won, lost: rs.length - won, days: dates.length,
       first: sess(dates[0]), last: sess(lastD), ppg: avg('PTS'), rpg: avg('REB'), apg: avg('AST'), fgapg: avg('FGA'), fgm, fga, fgp: fga ? fgm / fga : null,
       ts: x.eff.v, per: perE > 0 ? (15 * perV) / perE : null, apm: x.apm.v, pie: x.pie.v, p2a, p2m, fgaL, orb, rebT, tov, astT, tovG: rs.filter(tg).length,
@@ -3493,7 +3528,7 @@ function drawScout() {
     ['Afleverer mest til', s.giveTop ? s.giveTop.who + ' (' + s.giveTop.n + ')' : '–'],
     ['Får flest oplæg fra', s.getTop ? s.getTop.who + ' (' + s.getTop.n + ')' : '–'],
     ['Vinder mest sammen med', s.mate ? s.mate.who + ' (' + s.mate.w + ' af ' + s.mate.g + ')' : '–'],
-    ['Nemesis', s.nem ? duelDk(s.nem) : '–'], ['Yndlingsmodstander', s.fav ? duelDk(s.fav) : '–'],
+    ['Nemesis', s.nem ? duelTxt(s.nem) : '–'], ['Yndlingsmodstander', s.fav ? duelTxt(s.fav) : '–'],
     ['Vinderkurve · føringskurve pr. kamp', s.x.clutch.n ? dk(s.gwV, 2) + ' · ' + dk(s.leadV, 2) : '–'],
     ['Clutch-point pr. kamp', s.x.clutch.n ? dk(s.x.clutch.v, 2) + ' (' + s.clu + ' i alt)' : '–'],
     ['Skud-% efter scoring / bom', s.hh.an && s.hh.bn ? pctTxt(s.hh.am, s.hh.an) + ' / ' + pctTxt(s.hh.bm, s.hh.bn) : '–'],
