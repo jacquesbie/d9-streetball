@@ -1,5 +1,9 @@
 [
  {
+  "d": "2026-12-08",
+  "t": "Box scoren på forsiden har fået visningen \"Pr. 10 min.\": alle tal pr. 10 minutter på banen, formatjusteret (tal fra 4 mod 4 ganges med 4/3 som i Formatjusteret). Tallene i de valgte kampe lægges sammen, deles med minutterne på banen og ganges med 10. Procenter er uændrede, +/- er pr. 10 minutter uden formatjustering, og MIN er snit pr. kamp. Ingen tal er ændret."
+ },
+ {
   "d": "2026-12-05",
   "t": "Nemesis-tabellen er tilbage i den gamle form med point, FGM–FGA, point pr. 10 min og \"± ift. andre\", men stadig streng på, hvem der dækker hvem: kun sikre par tæller, nemesis og yndlingsmodstander kræver mindst 15 sekvenser mod hinanden og mindst 3 point forskel (rangeret pr. sekvens), tabellerne har en kolonne for sekvenser, par under 8 sekvenser er grå, og par under 3 sekvenser vises med en knap."
  },
