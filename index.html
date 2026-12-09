@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-09T05:02|7d4f31c8212eabd3">
+<meta name="d9-opdateret" content="2026-12-09T19:43|44775bec07a95751">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,6 +158,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 .d9-pc-head h3 { margin: 0; font-family: var(--font-anthropic-serif, inherit); font-weight: 400; font-size: var(--cds-font-size-title, 1.5rem); line-height: 1.15; }
 .d9-pc-head p, .d9-pc p { margin: 0; }
 .d9-pc .sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.d9-pc p.d9-pc-om { font-size: 1rem; line-height: 1.55; max-width: 68ch; color: var(--color-fg); }
 .d9-pc-x { font: inherit; font-size: 1.25rem; line-height: 1; cursor: pointer; background: none; color: var(--color-fg); border: 1px solid var(--color-border-line); border-radius: 999px; width: 2.25rem; height: 2.25rem; flex: none; }
 .d9-pc-x:hover { border-color: var(--color-fg-muted); } .d9-pc-x:focus-visible, .d9-pc-go:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
 .d9-pc-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
@@ -328,7 +329,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-09T05:02">9. dec. 2026 kl. 05:02</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-09T19:43">9. dec. 2026 kl. 19:43</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -813,7 +814,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 </div>
 
 
-<p class="d9-foot">Opdateret 9. dec. 2026 kl. 05:02 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 9. dec. 2026 kl. 19:43 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -1533,6 +1534,198 @@ function drawPcPage() {
   playerCard(navn, null, host, hvem);
 }
 
+// ---------- the player in words (9 Dec 2026) ----------
+// User: "en kort beskrivelse af hver spiller med ord om hvem de er som spiller når man klikker på dem fra forsiden".
+// Two to four sentences at the top of the player page (and so of the pop-up), built from the scouting report's own
+// numbers (z-scores among the regulars, play types, zones), so the text follows every new game day and every correction
+// by itself. Words, not numbers: no box score columns and no NBA look-alike (he rejected that on 30 Nov). The same
+// recipe for everyone: 1 the role, 2 how the points are made, 3 from where, 4 what else he gives and what he rarely
+// does. Sentence variants are handed out in turn (alphabetical order) within each family, so two players in the same
+// family do not get the same wording. A player under SCOUT_MIN games gets a short text that says so; a regular with
+// fewer than 2 x SCOUT_MIN games gets a closing sentence that the picture may move.
+function spillerTekster(S) {
+  if (S.tekst) return S.tekst;
+  const ud = new Map(), tael = {}, Q = S.Q;
+  const vaelg = (fam, xs) => { const i = tael[fam] || 0; tael[fam] = i + 1; return xs[i % xs.length]; };
+  const stor = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  // a fact: weight, verb, rest, subject; led = normal word order, omv = after an adverbial ("Til gengæld henter han …")
+  const F = (w, v, r, su = 'han', kat = '') => ({ w, v, r, su, kat });
+  const led = (f) => f.su + ' ' + f.v + ' ' + f.r, omv = (f) => f.v + ' ' + f.su + ' ' + f.r;
+  const andel = (p, en, fl, best, hver = 'hver') => (p >= 0.92 ? 'næsten alle ' + fl : p >= 0.85 ? 'ni ud af ti ' + fl : p >= 0.775 ? 'fire ud af fem ' + fl
+    : p >= 0.71 ? 'tre ud af fire ' + fl : p >= 0.63 ? 'to ud af tre ' + fl : p >= 0.55 ? 'godt halvdelen af ' + best : p >= 0.47 ? 'omkring halvdelen af ' + best
+    : p >= 0.42 ? 'knap halvdelen af ' + best : p >= 0.37 ? 'fire ud af ti ' + fl : p >= 0.28 ? hver + ' tredje ' + en : p >= 0.22 ? hver + ' fjerde ' + en
+    : p >= 0.17 ? hver + ' femte ' + en : 'få af ' + best);
+  const kurve = (p) => andel(p, 'kurv', 'kurve', 'kurvene'), skud = (p) => andel(p, 'skud', 'skud', 'skuddene', 'hvert');
+  const PTT = { drive: { k: 'drives', l: 'drives, hvor han dribler sig helt ind til kurven', p: 'drives (dribling helt ind til kurven)' },
+    pullup: { k: 'pull-ups', l: 'pull-ups, altså skud direkte fra driblingen', p: 'pull-ups (skud fra driblingen)' },
+    catch: { k: 'catch & shoot', l: 'catch & shoot, hvor han skyder med det samme på en aflevering', p: 'catch & shoot (skud direkte på en aflevering)' },
+    cut: { k: 'cuts', l: 'cuts, hvor han får bolden helt tæt på kurven og afslutter med det samme', p: 'cuts (løb uden bold ind til en aflevering ved kurven)' },
+    putback: { k: 'putbacks', l: 'putbacks, hvor han lægger en offensiv rebound i igen', p: 'putbacks (en offensiv rebound lagt i igen)' } };
+  // the highest cut share among all players with at least 6 typed baskets (cuts have no z-score of their own)
+  const cutAndel = (o) => (o.st.tfgm >= 6 ? o.st.pt.cut.n / o.st.tfgm : 0), cutTop = Math.max(0, ...S.list.map(cutAndel));
+  const enTekst = (s) => {
+    const N = s.p, st = s.st, z = (f) => (s.z[f] == null ? 0 : s.z[f]);
+    const ene = (f, sg = 1) => s.q && Q.length > 2 && S.list.every((o) => o === s || sg * (o.z[f] || 0) < sg * z(f) - 1e-9);
+    const typer = PT.map((t) => ({ id: t.id, n: st.pt[t.id].n, a: st.tfgm ? st.pt[t.id].n / st.tfgm : 0 })).filter((t) => t.n).sort((a, b) => b.n - a.n);
+    const kampe = nOf(s.gp, 'kamp', 'kampe');
+    if (!s.q) {
+      const t = [vaelg('faa', [N + ' har kun spillet ' + kampe + ', så det er for tidligt at sige, hvem han er som spiller.',
+        'Med kun ' + kampe + ' er det for tidligt at tegne et billede af ' + N + ' som spiller.'])];
+      if (st.tfgm >= 2 && typer[0].n === st.tfgm) t.push((st.tfgm === 2 ? 'Begge hans kurve' : 'Alle hans ' + st.tfgm + ' kurve') + ' i videoen er kommet på ' + PTT[typer[0].id].l + '.');
+      else if (st.tfgm >= 3 && typer[0].a > 0.5) t.push('De fleste af hans ' + st.tfgm + ' kurve i videoen er kommet på ' + PTT[typer[0].id].l + '.');
+      return t;
+    }
+    const brugt = new Set(), ap = st.astk >= 6 ? st.ast / st.astk : null;
+    const za = s.rim.a + s.z24.a + s.z46.a + s.z6.a, zm = s.rim.m + s.z24.m + s.z46.m + s.z6.m;
+    const rimSjaelden = za >= 30 && s.rim.a / za <= 0.05;
+    // 1. the role: the strongest of eight profiles, or 'alsidig' when none stands out
+    const rolle = [['alt', Math.min(z('pts'), z('impact'), Math.max(z('reb'), z('def'))) + 0.5], ['selv', ap == null ? -9 : Math.min(z('pts'), -z('assisted'))],
+      ['fylder', Math.min(z('usg'), z('reb'))], ['fordeler', z('ast') - 0.3], ['udefra', s.p2a >= 8 ? z('longShare') - 0.5 : -9],
+      ['afslutter', ap == null ? -9 : Math.min(z('assisted'), z('catch'))], ['faaskud', -z('usg') - 0.3], ['forsvar', z('def') - 0.3]]
+      .sort((a, b) => b[1] - a[1])[0];
+    const r = rolle[1] >= 0.7 ? rolle[0] : 'alsidig';
+    let aabn;
+    if (r === 'alt') {
+      const kan = ['scorer meget', z('eff') >= 0.8 ? 'rammer sikkert' : '', z('reb') >= 0.8 ? 'henter rebounds' : z('def') >= 0.8 ? 'forsvarer' : ''].filter(Boolean);
+      brugt.add('eff'); if (z('reb') >= 0.8) brugt.add('reb'); else brugt.add('def');
+      aabn = vaelg('alt', [N + ' kan det meste på banen: han ' + og(kan) + '.', N + ' er spilleren, modstanderne skal have styr på: han ' + og(kan) + '.']);
+    } else if (r === 'selv') {
+      brugt.add('assisted');
+      aabn = vaelg('selv', [N + ' er scoreren, der helst skaber skuddet selv: kun ' + kurve(ap) + ' kommer efter et oplæg fra en medspiller.',
+        N + ' er blandt dem, der scorer mest, og han laver det meste selv: kun ' + kurve(ap) + ' kommer på et oplæg.']);
+    } else if (r === 'fylder') {
+      brugt.add('reb');
+      const u = ene('usg') ? 'ingen tager en større del af sit holds skud' : 'han tager mange af sit holds skud', b = ene('reb') ? 'ingen henter en større del af holdets rebounds' : 'han henter mange rebounds';
+      aabn = vaelg('fylder', [N + ' fylder meget i spillet: ' + u + ', og ' + b + '.', N + ' er sjældent langt fra bolden: ' + u + ', og ' + b + '.']);
+    } else if (r === 'fordeler') {
+      brugt.add('ast');
+      const a = ene('ast') ? 'ingen står for en større del af sit holds assists' : 'han står for en stor del af sit holds assists', f = z('usg') <= -0.8 ? ', og selv tager han få skud' : '';
+      aabn = vaelg('fordeler', [N + ' er først og fremmest den, der sætter de andre op: ' + a + f + '.', N + ' tænker aflevering før skud: ' + a + f + '.']);
+    } else if (r === 'udefra') {
+      brugt.add('longShare'); if (rimSjaelden) brugt.add('rimSjaelden');
+      const a = ene('longShare') ? 'ingen tager så stor en del af sine skud bag buen, hvor en kurv tæller 2' : 'han tager mange af sine skud bag buen, hvor en kurv tæller 2';
+      aabn = vaelg('udefra', [N + ' er skytten udefra: ' + a + (rimSjaelden ? ', og helt inde ved kurven ser man ham sjældent' : '') + '.',
+        N + ' holder til ude bag buen: ' + a + (rimSjaelden ? ', og helt inde ved kurven ser man ham sjældent' : '') + '.']);
+    } else if (r === 'afslutter') {
+      brugt.add('assisted');
+      aabn = vaelg('afslutter', [N + ' er afslutteren, der gør oplæg til point: ' + kurve(ap) + ' kommer efter en aflevering fra en medspiller.',
+        N + ' lever af at stå det rigtige sted: ' + kurve(ap) + ' kommer på et oplæg fra en medspiller.']);
+    } else if (r === 'faaskud') {
+      const a = ene('usg', -1) ? 'ingen tager en mindre del af sit holds skud' : 'han tager kun en lille del af sit holds skud';
+      aabn = vaelg('faaskud', [N + ' er holdspilleren, der lader de andre om at skyde: ' + a + '.', N + ' spiller en afdæmpet rolle i angrebet: ' + a + '.']);
+    } else if (r === 'forsvar') {
+      const d = [z('stl') >= 0.8 ? 'stjæler bolde' : '', z('blk') >= 0.8 ? 'blokerer skud' : ''].filter(Boolean);
+      brugt.add('def');
+      aabn = vaelg('forsvar', [N + ' gør mest væsen af sig i forsvaret: han ' + (d.length ? og(d) : 'stjæler bolde og blokerer skud') + '.',
+        N + ' er først og fremmest forsvarsspiller: han ' + (d.length ? og(d) : 'stjæler bolde og blokerer skud') + '.']);
+    } else aabn = vaelg('alsidig', [N + ' er svær at sætte i bås: han gør lidt af det hele.', N + ' er en alsidig spiller, der gør lidt af det hele uden at være låst til én rolle.']);
+    const t = [aabn];
+    // 2. how the points are made: the play types of the baskets seen on video (at least 6, as the style tags)
+    if (st.tfgm >= 6 && typer.length) {
+      const [a, b, c] = typer, L = (x) => PTT[x.id].l, K = (x) => PTT[x.id].k, P = (x) => PTT[x.id].p;
+      // a type he scores on unusually often and that is not his main one
+      const saer = typer.find((x) => x !== a && ((x.id === 'putback' && z('putback') >= 1.2) || (x.id === 'cut' && st.tfgm >= 12 && x.a >= 0.12 && x.a >= cutTop - 1e-9)));
+      const saerTxt = saer ? (saer.id === 'cut' ? 'ingen scorer oftere på ' : 'oftere end de fleste scorer han på ') + P(saer) : '';
+      let k;
+      if (st.tfgm < 12) k = vaelg('pt-faa', ['Når han scorer, er det oftest på ' + L(a) + '.', 'De kurve, han laver, kommer oftest på ' + L(a) + '.']);
+      else if (a.a >= 0.45) {
+        const to = saer ? ', og ' + saerTxt : b && b.a >= 0.2 ? null : '';
+        k = vaelg('pt-en', [stor(kurve(a.a)) + ' kommer på ' + L(a) + (to == null ? ', og derefter følger ' + K(b) : to) + '.',
+          'Han scorer mest på ' + L(a) + (to == null ? ', og ellers er det ' + K(b) : to) + '.',
+          'Hans foretrukne vej til point er ' + L(a) + (to == null ? '; ' + K(b) + ' kommer som nummer to' : to) + '.']);
+      } else if (b && a.a - b.a <= 0.08 && b.a >= 0.2) {
+        k = vaelg('pt-to', ['Kurvene deler sig mellem ' + P(a) + ' og ' + P(b), 'Han scorer omtrent lige ofte på ' + P(a) + ' og på ' + P(b)]) + (saer && saer !== b ? ', og ' + saerTxt : '') + '.';
+      } else {
+        const flere = [b, c].filter((x) => x && x.a >= 0.15 && x !== saer).map(K);
+        const rest = saer ? ', og ' + saerTxt : flere.length ? ', men han scorer også på ' + og(flere) : '';
+        k = vaelg('pt-flere', ['Flest kurve kommer på ' + L(a) + rest + '.', 'Han scorer på flere måder: oftest på ' + L(a) + rest + '.']);
+      }
+      t.push(k);
+    }
+    // 3. from where: the zones of the made shots (at least 8 with a measured distance)
+    const side = st.ns >= 10 ? (st.side.V / st.ns >= 0.4 ? 'venstre' : st.side.H / st.ns >= 0.4 ? 'højre' : '') : '';
+    if (r === 'udefra') { if (side) t.push('Skuddene kommer oftest fra ' + side + ' side af banen.'); }
+    else if (zm >= 8) {
+      const inde = (s.rim.m + s.z24.m) / zm, mel = s.z46.m / zm, ude = s.z6.m / zm, sideTxt = side ? ', og han skyder oftest fra ' + side + ' side af banen' : '';
+      const midN = s.z24.a + s.z46.a;
+      if (ude >= 0.25 && inde >= 0.4 && mel <= 0.15) { brugt.add('midFG'); t.push('Han scorer enten tæt på kurven eller langt ude, mens skuddene midt imellem sjældent går i' + sideTxt + '.'); }
+      else if (inde >= 0.6) {
+        const mere = side ? '' : z('rimFG') >= 0.85 && s.rim.a >= 8 ? ', og helt tæt på brænder han næsten aldrig' : z('midFG') >= 1 && midN >= 15 ? ', og fra mellemdistancen rammer han bedre end de fleste' : '';
+        if (mere.includes('mellemdistancen')) brugt.add('midFG');
+        t.push(vaelg('z-inde', [stor(kurve(inde)) + ' falder højst fire meter fra kurven' + mere + sideTxt + '.', 'Pointene bliver lavet tæt på: ' + kurve(inde) + ' falder højst fire meter fra kurven' + mere + sideTxt + '.']));
+      } else if (mel >= 0.4 && z('midFG') >= 0.7 && midN >= 15) {
+        brugt.add('midFG');
+        const godt = ene('midFG') ? 'ingen rammer bedre derfra' : 'han rammer bedre derfra end de fleste';
+        t.push(vaelg('z-mel', ['Mellemdistancen, to til seks meter fra kurven, er hans område: ' + godt + sideTxt + '.', 'Han er bedst fra mellemdistancen, to til seks meter fra kurven: ' + godt + sideTxt + '.']));
+      } else if (za >= 30 && s.z46.a / za >= 0.45) {
+        t.push(vaelg('z-skud', [stor(skud(s.z46.a / za)) + ' tager han fra fire til seks meters afstand' + sideTxt + '.', 'Han skyder mest fra fire til seks meters afstand, hvor ' + skud(s.z46.a / za) + ' bliver taget' + sideTxt + '.']));
+      } else if (side) t.push('Skuddene kommer oftest fra ' + side + ' side af banen.');
+    }
+    // 4. what else he gives the team (z at least 0.7 or more), and what he rarely does
+    const plus = [], minus = [], fri = (f) => !brugt.has(f);
+    if (fri('ast') && z('ast') >= 0.8) plus.push(ene('ast') ? F(z('ast'), 'står', 'for en større del af sit holds assists end nogen anden') : F(z('ast'), 'lægger', 'op til mange af holdets kurve'));
+    if (fri('reb') && z('reb') >= 0.8) plus.push(ene('reb') ? F(z('reb'), 'henter', 'en større del af holdets rebounds end nogen anden') : F(z('reb'), 'henter', 'mange rebounds'));
+    if (z('oreb') >= 1 && s.rebT >= 10 && z('reb') > -0.5) plus.push(F(z('oreb') - 0.3, 'går', 'efter de offensive rebounds'));
+    if (z('sast') >= 0.8) plus.push(ene('sast') ? F(z('sast'), 'sætter', 'flere screens, der fører til kurve, end nogen anden') : F(z('sast'), 'sætter', 'mange screens, der giver medspillerne frie skud'));
+    if (fri('def')) {
+      const st1 = z('stl') >= 0.8, bl = z('blk') >= 0.8, w = Math.max(st1 ? z('stl') : 0, bl ? z('blk') : 0);
+      if (st1 && bl) plus.push(F(w, 'stjæler', 'mange bolde og blokerer ' + (ene('blk') ? 'flere skud end nogen anden' : 'en del skud')));
+      else if (st1) plus.push(F(w, 'stjæler', ene('stl') ? 'flere bolde end nogen anden' : 'mange bolde'));
+      else if (bl) plus.push(F(w, 'blokerer', ene('blk') ? 'flere skud end nogen anden' : 'en del skud'));
+    }
+    if (z('dmatch') >= 0.7 && s.dsec >= 600) plus.push(F(z('dmatch'), 'scorer', 'mindre end normalt, når han dækker dem', 'hans direkte modstandere'));
+    if (z('motor') >= 0.9) plus.push(ene('motor') ? F(z('motor'), 'løber', 'mere end ham', 'ingen') : F(z('motor'), 'løber', 'meget'));
+    if (z('asto') >= 0.8 && z('tov') <= 0.5) plus.push(F(z('asto'), 'passer', 'godt på bolden'));
+    if (z('clutch') >= 1) plus.push(F(z('clutch'), 'scorer', 'ofte, når en tæt kamp skal afgøres'));
+    if (fri('eff') && z('eff') >= 1) plus.push(F(z('eff'), 'hører', 'til de mest træfsikre'));
+    if (fri('midFG') && z('midFG') >= 0.7 && s.z24.a + s.z46.a >= 15) plus.push(F(z('midFG') - 0.2, 'rammer', 'pænt fra mellemdistancen'));
+    if (fri('rimSjaelden') && rimSjaelden) minus.push(F(1.3, 'går', 'sjældent helt ind til kurven', 'han', 'type'));
+    if (s.fgaL >= 30 && s.p2a / s.fgaL <= 0.03 && fri('longShare')) minus.push(s.p2a === 0 ? F(1.2, 'har', 'endnu ikke forsøgt sig bag buen, hvor en kurv tæller 2', 'han', 'type') : F(1.2, 'skyder', 'næsten aldrig bag buen, hvor en kurv tæller 2', 'han', 'type'));
+    if (st.tfgm >= 12) {
+      if (z('drive') <= -1) minus.push(F(-z('drive'), 'dribler', 'sjældent selv ind til kurven', 'han', 'type'));
+      if (z('pullup') <= -1) minus.push(F(-z('pullup'), 'skyder', 'sjældent direkte fra driblingen', 'han', 'type'));
+      if (z('catch') <= -1) minus.push(F(-z('catch'), 'skyder', 'sjældent med det samme på en aflevering', 'han', 'type'));
+    }
+    if (fri('reb') && z('reb') <= -0.8) minus.push(F(-z('reb'), 'henter', 'ikke mange rebounds', 'han', 'hold'));
+    if (fri('ast') && z('ast') <= -0.75) minus.push(F(-z('ast'), 'lægger', 'sjældent op til de andres kurve', 'han', 'hold'));
+    if (z('sast') <= -1.1) minus.push(F(-z('sast') - 0.3, 'sætter', 'sjældent screens', 'han', 'hold'));
+    if (z('tov') >= 1.2) minus.push(F(z('tov'), 'mister', 'bolden lidt oftere end de fleste', 'han', 'bold'));
+    if (z('motor') <= -1.5) minus.push(F(-z('motor') - 0.5, 'er', 'ikke den, der løber mest', 'han', 'bold'));
+    if (fri('eff') && z('eff') <= -0.9) minus.push(F(-z('eff') + 0.3, 'er', 'det, der er mest at hente på', 'træfsikkerheden', 'skud'));
+    if (z('longFG') <= -1 && s.p2a >= 5) minus.push(F(-z('longFG'), 'går', 'sjældent i (' + s.p2m + ' af ' + s.p2a + ')', 'skuddene bag buen', 'skud'));
+    if (fri('midFG') && z('midFG') <= -1.2) minus.push(F(-z('midFG'), 'går', 'sjældnere i end hos de fleste', 'skuddene fra mellemdistancen', 'skud'));
+    if (z('rimFG') <= -1.2 && s.rim.a >= 8) minus.push(F(-z('rimFG'), 'brænder', 'lidt flere end de fleste helt tæt under kurven', 'han', 'skud'));
+    if (s.z6.a >= 15 && s.z6.m === 0) minus.push(F(1.1, 'har', 'endnu til gode at score fra seks meter og længere ude', 'han', 'skud'));
+    plus.sort((a, b) => b.w - a.w); minus.sort((a, b) => b.w - a.w);
+    // at most two of each; the second weakness from another kind than the first when there is one
+    let P2 = plus.slice(0, 2), M2 = minus.length ? [minus[0], minus.slice(1).find((m) => m.kat !== minus[0].kat) || minus[1]].filter(Boolean) : [];
+    const ny = s.box < 2 * SCOUT_MIN, plads = 4 - t.length - (ny ? 1 : 0);
+    // facts in a row: the same subject is not repeated when the fact before it is a plain clause without a comma
+    const hale = (xs) => xs.slice(1).map((f, i) => (f.su === 'han' && xs[i].su === 'han' && !xs[i].r.includes(',') ? ' og ' + f.v + ' ' + f.r : ', og ' + led(f))).join('');
+    const lige = (xs) => led(xs[0]) + hale(xs), vendt = (xs) => omv(xs[0]) + hale(xs);
+    if (P2.length && M2.length && plads < 2) {
+      // one sentence for both; when that makes four facts, the weakest one goes
+      while (P2.length + M2.length > 3) { if (P2[P2.length - 1].w <= M2[M2.length - 1].w) P2 = P2.slice(0, -1); else M2 = M2.slice(0, -1); }
+      if (plads >= 1) t.push(vaelg('begge', [stor(lige(P2)) + ', men ' + lige(M2) + '.', stor(lige(M2)) + ', men til gengæld ' + vendt(P2) + '.',
+        'Derudover ' + vendt(P2) + '; til gengæld ' + vendt(M2) + '.']));
+    } else {
+      if (P2.length && plads >= 1) t.push(vaelg('plus', [stor(lige(P2)) + '.', 'Derudover ' + vendt(P2) + '.',
+        'Holdet har også glæde af, at ' + led(P2[0]) + (P2[1] ? ', og at ' + led(P2[1]) : '') + '.']));
+      if (M2.length && plads >= (P2.length ? 2 : 1)) t.push(vaelg('minus', ['Til gengæld ' + vendt(M2) + '.', stor(lige(M2)) + '.', 'Omvendt ' + vendt(M2) + '.']));
+    }
+    if (ny) t.push('Han har kun spillet ' + kampe + ', så billedet kan nå at flytte sig.');
+    return t;
+  };
+  for (const s of S.list.slice().sort((a, b) => a.p.localeCompare(b.p, 'da'))) ud.set(s.p, enTekst(s));
+  S.tekst = ud;
+  return ud;
+}
+function spillerOm(S, navn) {
+  let t = [];
+  try { t = spillerTekster(S).get(navn) || []; } catch (e) { console.warn('spillertekst', e); }
+  return t.length ? el('p', { className: 'd9-pc-om', textContent: t.join(' ') }) : null;
+}
+
 let pcDlg = null, pcFrom = null;
 function playerCard(name, from, host, hvem) {
   const scope = scoutScope(); if (!scope) return;
@@ -1547,12 +1740,13 @@ function playerCard(name, from, host, hvem) {
   const luk = el('button', { type: 'button', className: 'd9-pc-x', textContent: '×', title: 'Luk' }); luk.setAttribute('aria-label', 'Luk'); luk.addEventListener('click', () => pcDlg.close());
   const head = el('div', { className: 'd9-pc-head' }, el('div', {}, el('h3', { id: 'pc-h', textContent: s.p }),
     el('p', { className: 'sub', textContent: nOf(s.gp, 'kamp', 'kampe') + ' · ' + s.won + (s.won === 1 ? ' sejr' : ' sejre') + ' og ' + s.lost + ' nederlag' })), luk);
-  let parts = [head];
+  const om = spillerOm(S, s.p);   // 9 Dec 2026: who he is as a player, in words
+  let parts = [head, om];
   if (host) {
     const hop = (id, txt) => { const b = el('a', { className: 'd9-pc-go', href: '#' + id, textContent: txt, target: '_self' }); return document.getElementById(id) ? b : null; };
     const jump = el('div', { className: 'd9-pc-jump' }, hop('scout-card', 'Profil og video ↓'), hop('heat-card', 'Heatmaps ↓'), hop('elo-card', 'Elo ↓'), hop('pc-adv', 'Avancerede tal ↓'), hop('style-card', 'Spillestil ↓'), hop('nemesis-card', 'Nemesis ↓'), hop('boxscore', 'Udvikling ↓'));
     if ((window.D9_TRAENER || []).includes(s.p)) jump.append(el('a', { className: 'd9-pc-go main', href: 'traener/' + s.p.toLowerCase() + '/', textContent: 'Trænerrapport →' }));
-    parts = [hvem, el('p', { className: 'sub', textContent: nOf(s.gp, 'kamp', 'kampe') + ' · ' + s.won + (s.won === 1 ? ' sejr' : ' sejre') + ' og ' + s.lost + ' nederlag (3v3 og 4v4)' }), jump];
+    parts = [hvem, el('p', { className: 'sub', textContent: nOf(s.gp, 'kamp', 'kampe') + ' · ' + s.won + (s.won === 1 ? ' sejr' : ' sejre') + ' og ' + s.lost + ' nederlag (3v3 og 4v4)' }), om, jump];
     host.replaceChildren(...parts.filter(Boolean)); parts = [el('h2', { textContent: 'Avancerede tal' })];
     host = document.getElementById('pc-adv') || host;
   }
