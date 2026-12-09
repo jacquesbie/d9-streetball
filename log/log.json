@@ -1,6 +1,10 @@
 [
  {
   "d": "2026-12-09",
+  "t": "Nyt i filtrene øverst: Sæson og nemmere valg af spilledage. En sæson er et halvt år efter kampens dato (januar-juni er H1, juli-december er H2), så indtil nu er alt 2026 H2, og 2027 H1 kommer af sig selv med første spilledag i det nye år. Som udgangspunkt vises alle spilledage som før; vælger man en sæson, tæller hele siden kun den, og kortet med priser og rekorder viser den sæsons. Spilledage vælges nu med hurtigvalg (alle, seneste, seneste 3) eller i en liste, der er foldet sammen og grupperet pr. sæson, hvor sæsonens navn slår alle dens dage til eller fra. Ingen tal er ændret."
+ },
+ {
+  "d": "2026-12-09",
   "t": "Nyt, når man trykker på en spiller i box scoren på forsiden: øverst står nu en kort beskrivelse i ord af, hvem han er som spiller (rolle, hvordan og hvorfra han scorer, hvad han ellers giver holdet, og hvad han sjældent gør). Teksten dannes af de samme tal som scouting-rapporten og følger selv med, når tallene ændrer sig. Spillere med få kampe får en kortere tekst. Ingen tal er ændret."
  },
  {

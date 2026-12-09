@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-09T19:43|44775bec07a95751">
+<meta name="d9-opdateret" content="2026-12-09T20:00|8c3226bd5a34ac4f">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -299,6 +299,14 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 .d9-graf g.pt:hover .dot, .d9-graf g.pt.on .dot { stroke: var(--color-fg); }
 .d9-graf-tip { position: absolute; z-index: 2; max-width: 15rem; background: var(--color-bg); color: var(--color-fg); border: 1px solid var(--color-border-line); border-radius: 8px; padding: 8px 10px; font-size: var(--cds-font-size-caption); box-shadow: 0 4px 14px rgba(0,0,0,.18); pointer-events: none; }
 .d9-graf-tip b { display: block; font-size: var(--cds-font-size-body); }
+/* seasons and the day picker (10 Dec 2026): quick choices on one row, the days themselves folded away and grouped under their season */
+.d9-dayfield { flex: 1 1 100%; min-width: 0; }
+.d9-daylist { display: grid; gap: 12px; margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--color-border-line); }
+.d9-daylist[hidden] { display: none; }
+.d9-dayrow { display: grid; gap: 6px; justify-items: start; }
+.d9-chip.d9-sgroup { font-weight: 600; border-radius: 8px; }   /* the season's name: turns all its days on or off */
+.d9-chip[aria-pressed=mixed] { border-color: var(--color-fg); border-style: dashed; }
+.d9-chip.d9-daypick::after { content: " ▾"; } .d9-chip.d9-daypick[aria-expanded=true]::after { content: " ▴"; }
 /* ---- phone (2 Dec 2026, user: "optimere sitet til mobilbrug. Det er nok det brugerne gør mest") ---- */
 @media (max-width: 640px) {
   .d9-nem-more .d9-reset { min-height: 44px; }                            /* nemesis tables: show/hide the pairs under 3 sequences */
@@ -329,7 +337,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-09T19:43">9. dec. 2026 kl. 19:43</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-09T20:00">9. dec. 2026 kl. 20:00</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -338,7 +346,9 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 
   <section class="d9-filters" id="filters" aria-label="Filtre" data-source="games">
     <div class="d9-field">Format<div class="d9-chips" id="d9-formats"></div></div>
-    <div class="d9-field">Spilledage<div class="d9-chips" id="d9-days"></div></div>
+    <div class="d9-field">Sæson<div class="d9-chips" id="d9-seasons"></div></div>
+    <div class="d9-field d9-dayfield">Spilledage<div class="d9-chips" id="d9-dayquick"></div>
+      <div class="d9-daylist" id="d9-days" hidden></div></div>
     <label class="d9-check" for="d9-complete"><input id="d9-complete" type="checkbox"> Kun komplette kampe</label>
     <div class="d9-adv" id="d9-adv">
       <h3>Avanceret filter</h3>
@@ -457,7 +467,8 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 
   <section class="d9-card" id="season-card" aria-labelledby="season-h">
     <div><h2 id="season-h">Sæsonens priser og rekorder</h2>
-      <p class="d9-note">Regnet på alle 3v3- og 4v4-kampe; filtrene øverst gælder ikke her, så tallene følger selv med, når nye kampe kommer ind. Alle priser gives pr. kamp, så det ikke afgør, hvem der var med flest gange. De bruger de samme tal som scouting-rapporten og kræver mindst 4 kampe med fuld box score. Hvordan hver pris findes, står under "Sådan tælles det". Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo og PER regnes ikke om; WPA i alt og de enkelte kurves WPA er heller ikke regnet om, men WPA pr. kamp er).</p></div>
+      <p class="d9-note">Regnet på alle 3v3- og 4v4-kampe, så tallene følger selv med, når nye kampe kommer ind. Af filtrene øverst gælder kun Sæson her: vælger man en sæson, er det den sæsons priser, rekorder og stimer. Alle priser gives pr. kamp, så det ikke afgør, hvem der var med flest gange. De bruger de samme tal som scouting-rapporten og kræver mindst 4 kampe med fuld box score. Hvordan hver pris findes, står under "Sådan tælles det". Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo og PER regnes ikke om; WPA i alt og de enkelte kurves WPA er heller ikke regnet om, men WPA pr. kamp er).</p></div>
+    <p class="d9-note" id="season-valgt" hidden></p>
     <div class="d9-fun-tiles" id="awards" data-source="player_games plays"></div>
     <div class="d9-grid2" style="min-width:0">
       <div style="min-width:0"><h3 class="d9-sub3">Rekordbog</h3><div class="d9-scroll" id="records-table" data-source="player_games plays"></div></div>
@@ -814,7 +825,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 </div>
 
 
-<p class="d9-foot">Opdateret 9. dec. 2026 kl. 19:43 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 9. dec. 2026 kl. 20:00 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -929,9 +940,11 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
     const navn = (b) => [...b.childNodes].filter((n) => n.nodeType === 3 || !n.classList.contains('cnt')).map((n) => n.textContent).join('').trim();
     const opsum = () => {
       const f = [...filt.querySelectorAll('#d9-formats .d9-chip[aria-pressed=true]')].map(navn);
-      const dage = [...filt.querySelectorAll('#d9-days .d9-chip')], on = dage.filter((b) => b.getAttribute('aria-pressed') === 'true');
-      const dele = [f.length ? f.join(' + ') : 'alle formater',
-        !dage.length ? '' : on.length === dage.length || !on.length ? 'alle spilledage' : on.length === 1 ? navn(on[0]) : on.length + ' af ' + dage.length + ' spilledage'];
+      const dage = [...filt.querySelectorAll('#d9-days .d9-chip[data-day]')], on = dage.filter((b) => b.getAttribute('aria-pressed') === 'true');
+      // 10 Dec 2026: a chosen season is named; its days are only mentioned when some of them are switched off
+      const sn = filt.querySelector('#d9-seasons .d9-chip[aria-pressed=true]'), ssn = sn && sn.dataset.season ? 'sæson ' + navn(sn) : '';
+      const dele = [f.length ? f.join(' + ') : 'alle formater', ssn,
+        !dage.length ? '' : on.length === dage.length || !on.length ? (ssn ? '' : 'alle spilledage') : on.length === 1 ? navn(on[0]) : on.length + ' af ' + dage.length + ' spilledage'];
       const c = filt.querySelector('#d9-complete'); if (c && c.checked) dele.push('kun komplette kampe');
       // 2 Dec 2026: the advanced filter lives in the same section; its own summary line (by the box score) names what is chosen
       const am = filt.querySelector('#d9-adv-me'), ar = filt.querySelector('#d9-adv-reset'), ab = document.querySelector('#d9-adv-sum b');
@@ -1128,7 +1141,7 @@ const PRESETS = {
   format: { rows: 'player', cols: 'format', metric: 'PTS', agg: 'fmt' },
 };
 const FORMATS = ['2v2', '3v3', '4v4'];
-const DEFAULTS = { rows: 'player', cols: 'none', metric: 'PTS', agg: 'fmt', minGames: 1, formats: ['3v3', '4v4'], hideDays: [], completeOnly: false, boxScope: 'all', boxMode: 'fmt', advMe: '', advWith: [], advVs: [], advRes: '', advNo: [], advClose: false, grafX: 'FGA', grafY: 'FGP', grafMin: 3, grafTrend: true, grafAvg: true,
+const DEFAULTS = { rows: 'player', cols: 'none', metric: 'PTS', agg: 'fmt', minGames: 1, formats: ['3v3', '4v4'], hideDays: [], season: '', saesonSide: '', completeOnly: false, boxScope: 'all', boxMode: 'fmt', advMe: '', advWith: [], advVs: [], advRes: '', advNo: [], advClose: false, grafX: 'FGA', grafY: 'FGP', grafMin: 3, grafTrend: true, grafAvg: true,
   heatMetric: 'pts', heatPlayer: 'all', heatGame: 'all', heatView: 'hex', heatDots: false, nemPlayer: '', nemView: 'nem', stylePlayer: 'all' };
 // Nicknames for duos that have earned one (shown wherever the pair appears).
 const PAIR_NAMES = { 'Daniel + Faber': 'Rim brothers' };
@@ -1237,17 +1250,48 @@ function withPer(R) {
   return rows;
 }
 
+// ---------- seasons (10 Dec 2026) ----------
+// User, 9 Dec 2026: "Gør klar til at der er sæsoner og man kan opsummere de sæsoner. Så f.eks nu har vi haft sæson 2026 H2,
+// næste år så hedder det 2027 H1 og så fremdeles." A season is a half year taken from the game's date: January-June is H1,
+// July-December is H2. Nothing is stored anywhere: a new season appears by itself with its first game day. Ids look like
+// '2026H2', names like '2026 H2'.
+const seasonOf = (d) => { const m = /^(\d{4})-(\d{2})/.exec(String(d || '')); return m ? m[1] + (Number(m[2]) <= 6 ? 'H1' : 'H2') : ''; };
+const seasonName = (id) => id.slice(0, 4) + ' ' + id.slice(4);
+const seasonNext = (id) => (id.slice(4) === 'H1' ? id.slice(0, 4) + 'H2' : (Number(id.slice(0, 4)) + 1) + 'H1');
+const seasonEnd = (id) => id.slice(0, 4) + (id.slice(4) === 'H1' ? '-06-30' : '-12-31');
+const seasonValid = (id, games) => (id && games.some((g) => seasonOf(g.date) === id) ? id : '');
+// the seasons in the data, newest first: { id, navn, games, days: [{ day, date, n }] oldest first }
+function seasonList(games) {
+  const by = new Map();
+  for (const g of games) {
+    const id = seasonOf(g.date); if (!id) continue;
+    if (!by.has(id)) by.set(id, { id, navn: seasonName(id), games: 0, days: new Map() });
+    const s = by.get(id), d = s.days.get(g.date) || { day: g.session, date: g.date, n: 0 };
+    s.games += 1; d.n += 1; s.days.set(g.date, d);
+  }
+  return [...by.values()].map((s) => ({ ...s, days: [...s.days.values()].sort((a, b) => a.date.localeCompare(b.date)) })).sort((a, b) => b.id.localeCompare(a.id));
+}
+// the scope of the cards that count every 3v3 and 4v4 game (scoutScope), narrowed to one season; sk keys the caches
+function seasonScope(id) {
+  const sc = scoutScope(); if (!sc || !id) return sc;
+  const games = sc.games.filter((g) => seasonOf(g.date) === id), ids = new Set(games.map((g) => g.game_id));
+  return { ...sc, games, ids, rows: sc.rows.filter((r) => ids.has(r.game_id)), sk: id };
+}
+
 function selection() {
   const p = P(), G = dset('games'), R = dset('player_games');
   if (G.status !== 'ok' || R.status !== 'ok') return null;
   const fm = new Set(p.formats || []), hide = new Set(p.hideDays || []);
-  const games = G.data.filter((g) => fm.has(g.format) && !hide.has(g.session) && (!p.completeOnly || g.complete === 'Ja'));
+  // the season choice (user: "Stats på forsiden skal stadigvæk kunne tælle med sæsoner, men som udgangspunkt være alle
+  // spilledage"): '' is every game day, the default; a season id with no games in the data counts as ''
+  const ssn = seasonValid(p.season, G.data);
+  const games = G.data.filter((g) => fm.has(g.format) && !hide.has(g.session) && (!ssn || seasonOf(g.date) === ssn) && (!p.completeOnly || g.complete === 'Ja'));
   // 2 Dec 2026 (user: "avanceret filtrering ... mine stats når jeg spiller med forskellige spiller(e) og imod"): the
   // advanced filter narrows the games further; baseGames / baseRows are the same selection without it (the "normal")
   const adv = advState(p), pred = advPred(adv);
   const all = withPer(R.data), ids0 = new Set(games.map((g) => g.game_id));
   const g2 = pred ? games.filter(pred) : games, ids = new Set(g2.map((g) => g.game_id));
-  return { p, games: g2, rows: all.filter((r) => ids.has(r.game_id)), allGames: G.data, adv, advOn: !!pred, baseGames: games, baseRows: all.filter((r) => ids0.has(r.game_id)) };
+  return { p, games: g2, rows: all.filter((r) => ids.has(r.game_id)), allGames: G.data, season: ssn, adv, advOn: !!pred, baseGames: games, baseRows: all.filter((r) => ids0.has(r.game_id)) };
 }
 
 function advState(p) {
@@ -1347,17 +1391,35 @@ function setK(vals) {
 }
 
 // ---------- filters ----------
-const fmtBox = $('#d9-formats'), daysBox = $('#d9-days'), inComplete = $('#d9-complete');
+const fmtBox = $('#d9-formats'), daysBox = $('#d9-days'), dayQuick = $('#d9-dayquick'), seasonBox = $('#d9-seasons'), inComplete = $('#d9-complete');
 fmtBox.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-format]'); if (!b) return;
   const on = new Set(P().formats || []);
   if (on.has(b.dataset.format)) on.delete(b.dataset.format); else on.add(b.dataset.format);
   dash.setParams({ formats: FORMATS.filter((f) => on.has(f)) });
 });
+// 10 Dec 2026 (user: "Tænk også ind hvordan man gør det nemmere at man kan filtrere på hvilke dage man vil se på"): the days
+// are still kept as hideDays (the hidden days' labels, so choices saved before keep working), but they are chosen through
+// quick choices (all, the latest, the latest three) or in a list that is folded away until asked for, grouped under the
+// seasons, where a season's name turns all its days on or off. dayState is what the last drawFilters showed.
+let dayState = null, dayOpen = null;
+seasonBox.addEventListener('click', (e) => { const b = e.target.closest('button[data-season]'); if (b) dash.setParams({ season: b.dataset.season }); });
+dayQuick.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-q]'); if (!b || !dayState) return;
+  const q = b.dataset.q;
+  if (q === 'pick') { dayOpen = !dayOpen; daysBox.hidden = !dayOpen; b.setAttribute('aria-expanded', String(dayOpen)); return; }
+  const scope = dayState.days.map((d) => d.day), keep = new Set(q === 'all' ? scope : dayState.elig.slice(-Number(q)).map((d) => d.day));
+  const hide = new Set((P().hideDays || []).filter((d) => !scope.includes(d)));
+  for (const d of scope) if (!keep.has(d)) hide.add(d);
+  dash.setParams({ hideDays: [...hide] });
+});
 daysBox.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-day]'); if (!b) return;
+  const g = e.target.closest('button[data-sgroup]'), b = e.target.closest('button[data-day]'); if (!g && !b) return;
   const hide = new Set(P().hideDays || []);
-  if (hide.has(b.dataset.day)) hide.delete(b.dataset.day); else hide.add(b.dataset.day);
+  if (g) {
+    const ds = (dayState ? dayState.days : []).filter((d) => d.ssn === g.dataset.sgroup).map((d) => d.day), allOn = ds.every((d) => !hide.has(d));
+    for (const d of ds) { if (allOn) hide.add(d); else hide.delete(d); }
+  } else if (hide.has(b.dataset.day)) hide.delete(b.dataset.day); else hide.add(b.dataset.day);
   dash.setParams({ hideDays: [...hide] });
 });
 inComplete.addEventListener('change', () => dash.setParams({ completeOnly: inComplete.checked }));
@@ -1373,9 +1435,36 @@ function drawFilters(sel) {
   const p = sel.p;
   const nByFormat = {}; for (const g of sel.allGames) nByFormat[g.format] = (nByFormat[g.format] || 0) + 1;
   fmtBox.replaceChildren(...FORMATS.map((f) => chip(f, (p.formats || []).includes(f), { format: f }, nByFormat[f] || 0)));
-  const days = [...new Map(sel.allGames.map((g) => [g.session, g.date])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
-  const hide = new Set(p.hideDays || []);
-  daysBox.replaceChildren(...days.map(([d]) => chip(d, !hide.has(d), { day: d })));
+  // season: every game day unless one season is chosen
+  const dage = (n) => n + (n === 1 ? ' dag' : ' dage');
+  seasonBox.replaceChildren(chip('Alle sæsoner', !sel.season, { season: '' }), ...seasonList(sel.allGames).map((s) => chip(s.navn, sel.season === s.id, { season: s.id }, dage(s.days.length))));
+  // game days: those of the chosen season (or all), oldest first; elig = the ones with a game in the chosen formats, which
+  // is what "the latest" means (a 2v2 day is not the latest day while 2v2 is switched off)
+  const fm = new Set(p.formats || []), byDay = new Map();
+  for (const g of sel.allGames) {
+    if (sel.season && seasonOf(g.date) !== sel.season) continue;
+    const d = byDay.get(g.session) || { day: g.session, date: g.date, ssn: seasonOf(g.date), fm: false };
+    if (!fm.size || fm.has(g.format)) d.fm = true; byDay.set(g.session, d);
+  }
+  const days = [...byDay.values()].sort((a, b) => a.date.localeCompare(b.date)), elig = days.filter((d) => d.fm), hide = new Set(p.hideDays || []);
+  dayState = { days, elig };
+  const on = days.filter((d) => !hide.has(d.day)), same = (xs) => xs.length === on.length && xs.every((d) => on.includes(d));
+  const allOn = on.length === days.length, last1 = elig.length > 1 && same(elig.slice(-1)), last3 = elig.length > 3 && same(elig.slice(-3)), own = !allOn && !last1 && !last3;
+  if (dayOpen === null) dayOpen = own;
+  const quick = [chip('Alle', allOn, { q: 'all' }, days.length)];
+  if (elig.length > 1) quick.push(chip('Seneste: ' + elig[elig.length - 1].day, last1, { q: '1' }));
+  if (elig.length > 3) quick.push(chip('Seneste 3', last3, { q: '3' }));
+  const pick = chip(own ? 'Vælg dage: ' + on.length + ' af ' + days.length + ' valgt' : 'Vælg dage', own, { q: 'pick' });
+  pick.classList.add('d9-daypick'); pick.setAttribute('aria-expanded', String(!!dayOpen)); pick.setAttribute('aria-controls', 'd9-days');
+  dayQuick.replaceChildren(...quick, pick);
+  const bySsn = new Map(); for (const d of days) { if (!bySsn.has(d.ssn)) bySsn.set(d.ssn, []); bySsn.get(d.ssn).push(d); }
+  daysBox.replaceChildren(...[...bySsn].sort((a, b) => b[0].localeCompare(a[0])).map(([id, ds]) => {
+    const nOn = ds.filter((d) => !hide.has(d.day)).length, head = chip(seasonName(id), nOn === ds.length, { sgroup: id }, nOn + ' af ' + ds.length);
+    head.classList.add('d9-sgroup'); if (nOn && nOn < ds.length) head.setAttribute('aria-pressed', 'mixed');
+    head.title = nOn === ds.length ? 'Slå alle sæsonens spilledage fra' : 'Slå alle sæsonens spilledage til';
+    return el('div', { className: 'd9-dayrow' }, head, el('div', { className: 'd9-chips' }, ...ds.slice().reverse().map((d) => chip(d.day, !hide.has(d.day), { day: d.day }))));
+  }));
+  daysBox.hidden = !dayOpen;
   inComplete.checked = !!p.completeOnly;
 }
 
@@ -3286,9 +3375,11 @@ function scoutScope() {
   return { p: P(), games, ids, rows: withPer(R.data).filter((r) => ids.has(r.game_id)), allGames: G.data };
 }
 let scoutKey = null, scoutRes = null;
+const scoutSsn = new Map(), seasonSsn = new Map();     // per season (scope.sk, see seasonScope): { src, res }
 function scoutAll(scope) {
   const src = ['player_games', 'games', 'plays', 'events', 'matchups'].map((id) => dset(id).data);
-  if (scoutKey && src.every((d, i) => d === scoutKey[i])) return scoutRes;
+  if (scope.sk) { const c = scoutSsn.get(scope.sk); if (c && src.every((d, i) => d === c.src[i])) return c.res; }
+  else if (scoutKey && src.every((d, i) => d === scoutKey[i])) return scoutRes;
   const rows = scope.rows, team = new Map();
   for (const r of rows) { const k = r.game_id + '|' + r.team; if (!team.has(k)) team.set(k, []); team.get(k).push(r); }
   const imp = new Map(impactRows(scope).map((x) => [x.player, x]));
@@ -3440,7 +3531,9 @@ function scoutAll(scope) {
       near: sims.filter((q) => q.s === o.s).slice(0, 3).map((q) => ({ n: NBA[q.i].n, d: 1 - q.v })),
       shared: NBA_F.map((f, j) => ({ f, c: z[j] * W[o.i][j], up: z[j] > 0 })).filter((q) => q.c > 0.3).sort((a, b) => b.c - a.c).slice(0, 3).map((q) => TRAIT[q.f][q.up ? 0 : 1]) };
   }
-  scoutKey = src; scoutRes = { list, Q, byP: new Map(list.map((s) => [s.p, s])), give };
+  const res = { list, Q, byP: new Map(list.map((s) => [s.p, s])), give };
+  if (scope.sk) { scoutSsn.set(scope.sk, { src, res }); return res; }
+  scoutKey = src; scoutRes = res;
   return scoutRes;
 }
 // how to defend the player: the strongest patterns first, at most three
@@ -3942,7 +4035,8 @@ function eloRun(scope) {
 let seasonKey = null, seasonRes = null;
 function seasonAll(scope) {
   const src = ['player_games', 'games', 'plays'].map((id) => dset(id).data);
-  if (seasonKey && src.every((d, i) => d === seasonKey[i])) return seasonRes;
+  if (scope.sk) { const c = seasonSsn.get(scope.sk); if (c && src.every((d, i) => d === c.src[i])) return c.res; }
+  else if (seasonKey && src.every((d, i) => d === seasonKey[i])) return seasonRes;
   const plays = playsIn(scope) || [], bs = wpaOf(plays), wpa = new Map(), wpaF = new Map(), gK = new Map(scope.games.map((g) => [g.game_id, fmtK(g)])), potg = new Map(), xf = new Map(), fx = xfgModel();
   for (const b of bs) { wpa.set(b.r.player, (wpa.get(b.r.player) || 0) + b.d); wpaF.set(b.r.player, (wpaF.get(b.r.player) || 0) + b.d * (gK.get(b.gid) || 1)); }
   const pgs = potgOf(scope.rows), pgIds = new Set(pgs.map((o) => o.gid)), potgG = new Map();
@@ -3950,7 +4044,9 @@ function seasonAll(scope) {
   for (const r of scope.rows) if (pgIds.has(r.game_id)) potgG.set(r.player, (potgG.get(r.player) || 0) + 1);
   if (fx) for (const r of plays) if (r.type === 'shot' && r.d != null) { const s = xf.get(r.player) || { n: 0, m: 0, x: 0 }; s.n += 1; s.m += Number(r.made); s.x += fx(r.d); xf.set(r.player, s); }
   const elo = eloRun(scope), rank = [...elo.R].sort((a, b) => b[1] - a[1]).map(([p]) => p);
-  seasonKey = src; seasonRes = { bs, wpa, wpaF, potg, potgG, xf, elo, rank, book: recordBook(scope, plays) };
+  const res = { bs, wpa, wpaF, potg, potgG, xf, elo, rank, book: recordBook(scope, plays) };
+  if (scope.sk) { seasonSsn.set(scope.sk, { src, res }); return res; }
+  seasonKey = src; seasonRes = res;
   return seasonRes;
 }
 function recordBook(scope, plays) {
@@ -4121,7 +4217,11 @@ function shotCourt(box, shots, who) {
 function drawSeasonCards() {
   const scope = scoutScope(); if (!scope) return;
   if (!scoutAll(scope).list.length) return;
-  drawSeason(scope); drawElo(scope);
+  // 10 Dec 2026: with a season chosen in the top filter the awards, records and streaks are that season's; Elo runs on
+  // through every game and is not reset between seasons
+  const ssn = seasonValid(P().season, scope.allGames), note = $('#season-valgt');
+  drawSeason(ssn ? seasonScope(ssn) : scope); drawElo(scope);
+  if (note) { note.hidden = !ssn; note.textContent = ssn ? 'Viser sæson ' + seasonName(ssn) + ' (valgt i filteret øverst). Vælg "Alle sæsoner" for priser og rekorder over alle kampe.' : ''; }
 }
 
 // "Hvornår er tallene pålidelige?" (user, 13 Nov 2026): where each player stands now. Games with shot stats, shots and
