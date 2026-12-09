@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-09T20:00|8c3226bd5a34ac4f">
+<meta name="d9-opdateret" content="2026-12-09T20:05|7644a5989e62917d">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -307,6 +307,16 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 .d9-chip.d9-sgroup { font-weight: 600; border-radius: 8px; }   /* the season's name: turns all its days on or off */
 .d9-chip[aria-pressed=mixed] { border-color: var(--color-fg); border-style: dashed; }
 .d9-chip.d9-daypick::after { content: " ▾"; } .d9-chip.d9-daypick[aria-expanded=true]::after { content: " ▴"; }
+/* the season page (10 Dec 2026): one season from top to bottom; the top filters do not apply there, so their fold is hidden */
+.d9-ssn { display: grid; gap: var(--cds-gap-lg); min-width: 0; }
+.d9-ssn > div { display: grid; gap: 8px; min-width: 0; }
+.d9-ssn .d9-grid2 > div { display: grid; gap: 8px; align-content: start; }
+.d9-ssn .d9-sub3, .d9-ssn-lead { margin: 0; } .d9-ssn-lead { max-width: 80ch; }
+.d9-ssn .d9-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) { .d9-ssn .d9-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.d9-ssn .d9-tile { background: var(--color-bg); min-width: 0; }
+.d9-ssn .d9-scroll { max-height: none; }
+html[data-side=saeson] .d9-fwrap { display: none; }
 /* ---- phone (2 Dec 2026, user: "optimere sitet til mobilbrug. Det er nok det brugerne gør mest") ---- */
 @media (max-width: 640px) {
   .d9-nem-more .d9-reset { min-height: 44px; }                            /* nemesis tables: show/hide the pairs under 3 sequences */
@@ -337,7 +347,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-09T20:00">9. dec. 2026 kl. 20:00</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-09T20:05">9. dec. 2026 kl. 20:05</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -474,6 +484,13 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
       <div style="min-width:0"><h3 class="d9-sub3">Rekordbog</h3><div class="d9-scroll" id="records-table" data-source="player_games plays"></div></div>
       <div style="min-width:0"><h3 class="d9-sub3">Stimer</h3><div class="d9-scroll" id="streaks-table" data-source="player_games plays"></div></div>
     </div>
+  </section>
+
+  <section class="d9-card" id="saeson-card" aria-labelledby="saeson-h">
+    <div><h2 id="saeson-h">Sæsoner</h2>
+      <p class="d9-note">En sæson er et halvt år efter kampens dato: januar-juni er H1, juli-december er H2 (2026 H2, 2027 H1 og så videre), og en ny sæson kommer af sig selv med sin første spilledag. Her tælles alle sæsonens 3v3- og 4v4-kampe; filtrene øverst gælder ikke. Tal pr. kamp er formatjusteret som i box scoren (regnet om til 3 mod 3), og ranglister og priser gives pr. kamp med et mindste antal kampe, aldrig på totaler. Elo nulstilles ikke mellem sæsoner: man starter en ny sæson, hvor man sluttede den forrige.</p></div>
+    <div class="d9-chips" id="ssn-chips" role="group" aria-label="Sæson"></div>
+    <div class="d9-ssn" id="ssn-body" data-source="player_games games plays"></div>
   </section>
 
   <section class="d9-card" id="elo-card" aria-labelledby="elo-h">
@@ -825,7 +842,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 </div>
 
 
-<p class="d9-foot">Opdateret 9. dec. 2026 kl. 20:00 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 9. dec. 2026 kl. 20:05 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -846,6 +863,8 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
       kort: ['pc-page', 'scout-card', 'heat-card', 'elo-card', 'pc-adv', 'style-card', 'nemesis-card', 'boxscore'] },
     { id: 'spillere', navn: 'Spillere', om: 'Scouting report med video og spillestil', kort: ['scout-card', 'style-card'] },
     { href: 'kampe/', navn: 'Kampene', om: 'Hver kamp kurv for kurv, videogennemgang af hver kamp fra alle spilledage og rekorder' },
+    // 10 Dec 2026 (user: "sæsoner ... Der skal være en side man kan gå ind og se på som opsummerer"): ?side=saeson&saeson=2026H2
+    { id: 'saeson', navn: 'Sæsoner', om: 'Hver sæson samlet: spilledage, hvem spillede, bedst pr. kamp, priser, rekorder, Elo og sæsonen før', kort: ['saeson-card'] },
     { id: 'hold', navn: 'Hold og dueller', om: 'Elo, nemesis, makkerpar, trioer og on/off', kort: ['elo-card', 'nemesis-card', 'duos-card', 'trio-card'] },
     { id: 'grafer', navn: 'Grafer', om: 'Hvor ligger du? 2x2-grafer med snit og tendenslinje, og byg din egen', kort: ['graf-card'] },
     { id: 'banen', navn: 'Banen', om: 'Hvor på banen skud, assists og rebounds falder', kort: ['heat-card'] },
@@ -898,6 +917,9 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
     const foer = store.get('d9-boxmode-foer'); params((o) => { o.boxMode = foer; });
     try { sessionStorage.removeItem('d9-boxmode-foer'); } catch (e) {}
   }
+
+  // the season page: the season in the link (?saeson=2026H2); without one the page shows the newest season
+  if (side.id === 'saeson') { const s = new URLSearchParams(location.search).get('saeson') || ''; params((o) => { o.saesonSide = /^\d{4}H[12]$/.test(s) ? s : ''; }); }
 
   // only this page's cards
   const root = document.querySelector('.d9');
@@ -4096,7 +4118,7 @@ function recordBook(scope, plays) {
   if (fire.n >= 2) streaks.push(['Flest kurve i træk (on fire)', nOf(fire.n, 'kurv', 'kurve'), [...new Set(fire.who.map((r) => r.player + ' (' + lbl(r.game_id) + ')'))].join(' · ')]);
   return { recs, streaks };
 }
-function drawSeason(scope) {
+function drawSeason(scope, to) {      // to: { awards, recs, streaks, ended } for the season page; otherwise the awards card's own boxes
   const S = scoutAll(scope), X = seasonAll(scope), Q = S.Q, z = (s, f) => s.z[f] || 0;
   const rankBy = (score, ok = () => true) => Q.filter(ok).map((s) => ({ s, v: score(s) })).sort((a, b) => b.v - a.v || a.s.p.localeCompare(b.s.p, 'da'));
   const tiles = [];
@@ -4128,9 +4150,11 @@ function drawSeason(scope) {
   const tied = duo.filter((q, i) => i && q.winpct === duo[0].winpct && q.games === duo[0].games);
   if (duo.length) tile('Årets makkerpar', duo[0].pair, duo[0].wins + ' sejre i ' + duo[0].games + ' kampe sammen',
     tied.length ? 'Delt med ' + og(tied.map((q) => q.pair)) : duo[1] ? 'Nr. 2: ' + duo[1].pair + ' (' + duo[1].wins + ' af ' + duo[1].games + ')' : '');
-  $('#awards').replaceChildren(...tiles);
-  plainTable($('#records-table'), ['Rekord', 'Værdi', 'Hvem og hvornår'], X.book.recs);
-  plainTable($('#streaks-table'), ['Stime', 'Længde', 'Hvem og hvornår'], X.book.streaks);
+  const T = to || { awards: $('#awards'), recs: $('#records-table'), streaks: $('#streaks-table') };
+  T.awards.replaceChildren(...tiles);
+  plainTable(T.recs, ['Rekord', 'Værdi', 'Hvem og hvornår'], X.book.recs);
+  plainTable(T.streaks, ['Stime', 'Længde', 'Hvem og hvornår'], T.ended ? X.book.streaks.filter((r) => !/^Aktiv/.test(r[0])) : X.book.streaks);   // a finished season has no active streak
+  return tiles.length;
 }
 const eloSel = $('#d9-elo-player'), eloChart = $('#elo-chart'), eloTip = makeTip(eloChart);
 eloSel.addEventListener('change', () => dash.setParams({ eloPlayer: eloSel.value }));
@@ -4214,6 +4238,176 @@ function shotCourt(box, shots, who) {
       .append('title').text((e.made ? (Number(e.value) === 2 ? "2'er" : 'Kurv') : 'Bom') + ' · ' + e.game);
   }
 }
+// ---------- the season page (10 Dec 2026) ----------
+// User, 9 Dec 2026: "Der skal være en side man kan gå ind og se på som opsummerer." One season from top to bottom: game days
+// and games, who played, the best per game, awards, records and streaks, Elo through the season, the best games and the
+// season before. It counts every 3v3 and 4v4 game of the season whatever the top filters say (as the scouting report, the
+// awards and Elo do) and uses the page's own numbers narrowed to the season (seasonScope), so they agree with the cards:
+// boxLine for the per-game numbers (format-adjusted), scoutAll / seasonAll / drawSeason for awards, records and streaks,
+// the all-games Elo series for Elo (Elo is not reset between seasons), gmsc for the best games.
+const ssnBox = $('#ssn-body'), ssnChips = $('#ssn-chips');
+if (ssnChips) ssnChips.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-ssn]'); if (!b) return;
+  if (document.documentElement.dataset.side === 'saeson') { try { history.replaceState(null, '', './?side=saeson&saeson=' + b.dataset.ssn); } catch (err) {} }
+  dash.setParams({ saesonSide: b.dataset.ssn });
+});
+// rankings need a minimum number of games: the scouting report's 4, or half of the most anybody has while the season is young
+const ssnMin = (rows) => { const gp = new Map(); for (const r of rows) gp.set(r.player, (gp.get(r.player) || 0) + 1); return Math.max(1, Math.min(SCOUT_MIN, Math.round(Math.max(0, ...gp.values()) / 2))); };
+function ssnFacts(sc) {
+  const dates = [...new Set(sc.games.map((g) => g.date))].sort(), players = new Set(sc.rows.map((r) => r.player));
+  let fgm = 0, fga = 0, p2a = 0, fgaL = 0;
+  for (const r of sc.rows) { const a = num(r.FGA), m = num(r.FGM), l = num(r.P2A); if (a !== null && m !== null) { fga += a; fgm += m; } if (a !== null && l !== null) { fgaL += a; p2a += l; } }
+  const scored = sc.games.filter((g) => g.score_w != null && g.score_l != null), close = scored.filter((g) => Number(g.score_w) - Number(g.score_l) <= 3);
+  const perDay = dates.length ? dates.reduce((t, d) => t + new Set(sc.rows.filter((r) => r.date === d).map((r) => r.player)).size, 0) / dates.length : null;
+  const len = sc.games.map((g) => num(g.length_min)).filter((x) => x !== null);
+  return { dates, days: dates.length, games: sc.games.length, players: players.size, perDay, fg: fga ? fgm / fga : null, p2: fgaL ? p2a / fgaL : null,
+    scored: scored.length, close: close.length, len: len.length ? len.reduce((a, b) => a + b, 0) / len.length : null };
+}
+// the best per game: the box score's own format-adjusted line (boxLine) for players with at least `min` games where the
+// number is counted; the percentages also need a number of shots
+const SSN_LEAD = [['PTS', 'Point'], ['REB', 'Rebounds'], ['AST', 'Assists'], ['STL', 'Steals'], ['BLK', 'Blocks'], ['P2', "2'ere"], ['FGP', 'Skud-%'], ['TS', 'TS%'], ['PM', '+/-'], ['PER', 'PER']];
+function ssnLeaders(rows, min, minShots) {
+  const by = new Map(); for (const r of rows) { if (!by.has(r.player)) by.set(r.player, []); by.get(r.player).push(r); }
+  const lines = [...by].map(([p, rs]) => ({ p, rs, b: boxLine(rs, 'fmt'), fga: rs.reduce((t, r) => t + (num(r.FGA) || 0), 0) }));
+  return SSN_LEAD.map(([id, navn]) => {
+    const c = BOX_COLS.find((x) => x.id === id), fs = c.pair ? [c.pair[0]] : c.pct ? c.pct : [id], shots = id === 'FGP' || id === 'TS';
+    const v = (o) => sortVal(c, o.b[id]), n = (o) => o.rs.filter((r) => fs.every((f) => num(r[f]) !== null)).length;
+    const top = lines.filter((o) => v(o) != null && n(o) >= min && (!shots || o.fga >= minShots) && (id === 'PM' || v(o) > 0))
+      .sort((a, b) => v(b) - v(a) || a.p.localeCompare(b.p, 'da')).slice(0, 3);
+    const txt = (o) => o.p + ' ' + (c.pair ? v(o).toFixed(1) : boxFmt(c, o.b[id], 'fmt')).replace('.', ',');     // the box score's number, with a Danish comma as in the awards
+    return [navn, top[0] ? txt(top[0]) : '–', top[1] ? txt(top[1]) : '–', top[2] ? txt(top[2]) : '–'];
+  });
+}
+function drawSaeson() {
+  const card = $('#saeson-card'); if (!card || !ssnBox || card.classList.contains('d9-off')) return;
+  const all = scoutScope(); if (!all) return;
+  const SS = seasonList(all.allGames); if (!SS.length) return;
+  const id = seasonValid(P().saesonSide, all.allGames) || SS[0].id, me = SS.find((s) => s.id === id), prev = SS[SS.indexOf(me) + 1] || null;
+  const sc = seasonScope(id), F = ssnFacts(sc), site = document.documentElement.dataset.side ? '' : 'https://jacquesbie.github.io/d9-streetball/';
+  const dage = (n) => n + (n === 1 ? ' spilledag' : ' spilledage');
+  ssnChips.replaceChildren(...SS.map((s) => chip(s.navn, s.id === id, { ssn: s.id }, dage(s.days.length))));
+  $('#saeson-h').textContent = 'Sæson ' + seasonName(id);
+  const blok = (titel, ...kids) => el('div', null, el('h3', { className: 'd9-sub3', textContent: titel }), ...kids);
+  const scroll = () => el('div', { className: 'd9-scroll' }), note = (t) => el('p', { className: 'd9-note', textContent: t });
+  const pc = (a, b) => (b ? Math.round((100 * a) / b) + ' %' : '–'), pr = (x) => (x == null ? '–' : Math.round(100 * x) + ' %');
+  const now = new Date(), iso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0'), live = iso <= seasonEnd(id);
+  const sessOf = (d) => (sc.games.find((g) => g.date === d) || {}).session || d;
+  const allSsn = all.allGames.filter((g) => seasonOf(g.date) === id).slice().sort(byDate), other = me.days.length - F.days;
+  const out = [];
+
+  // 1. what the season is, and its size
+  const gaa = el('a', { className: 'd9-link', href: site + './', textContent: 'Se box scoren og resten af siden for kun ' + seasonName(id) });
+  gaa.addEventListener('click', () => dash.setParams({ season: id }));
+  out.push(el('p', { className: 'd9-ssn-lead' }, seasonName(id) + ' er ' + (id.slice(4) === 'H1' ? 'januar til juni ' : 'juli til december ') + id.slice(0, 4) + '. '
+    + (live ? 'Sæsonen er i gang, så tallene her flytter sig med hver ny spilledag. ' : 'Sæsonen er slut. ')
+    + (F.days ? 'Første spilledag var ' + sessOf(F.dates[0]) + (F.days > 1 ? ', seneste ' + sessOf(F.dates[F.days - 1]) : '') + '. ' : ''), gaa, '.'));
+  if (!F.games) { out.push(note('Sæsonen har endnu ingen 3v3- eller 4v4-kampe, så der er ikke noget at opsummere.')); ssnBox.replaceChildren(...out); return; }
+  const tile = (lbl, big, sub) => el('div', { className: 'd9-tile' }, el('span', { className: 'lbl', textContent: lbl }), el('span', { className: 'big', textContent: big }), el('span', { className: 'sub', textContent: sub }));
+  const nF = SCOUT_FORMATS.map((f) => [f, sc.games.filter((g) => g.format === f).length]).filter(([, n]) => n);
+  out.push(el('div', { className: 'd9-tiles' },
+    tile('Spilledage', String(F.days), sessOf(F.dates[0]) + (F.days > 1 ? ' – ' + sessOf(F.dates[F.days - 1]) : '') + (other > 0 ? ' · plus ' + nOf(other, 'dag', 'dage') + ' med kun 2v2' : '')),
+    tile('Kampe', String(F.games), nF.map(([f, n]) => n + ' × ' + f).join(' · ')),
+    tile('Spillere', String(F.players), dk(F.perDay) + ' pr. spilledag i snit'),
+    tile('Tætte kampe', F.close + ' af ' + F.scored, 'afgjort med højst 3 point (' + pc(F.close, F.scored) + ')')));
+
+  // 2. game days and games (every format, so a 2v2 day is listed too; it is not in the numbers below)
+  const dayBox = scroll(), dt = el('table'), dh = dt.createTHead().insertRow(), db = dt.createTBody();
+  ['Spilledag', 'Format', 'Kampe', 'Spillere', 'Resultater'].forEach((t, i) => { const th = el('th', { scope: 'col', textContent: t }); if (i === 1 || i === 4) th.style.textAlign = 'left'; dh.append(th); });
+  for (const d of [...new Set(allSsn.map((g) => g.date))]) {
+    const gs = allSsn.filter((g) => g.date === d), med = gs.some((g) => SCOUT_FORMATS.includes(g.format)), ps = new Set(gs.flatMap((g) => [...(g.winners || []), ...(g.losers || [])]));
+    const tr = db.insertRow(); tr.append(el('th', { scope: 'row' }, el('a', { className: 'd9-link', href: site + 'kampe/#' + gs[0].game_id, textContent: gs[0].session })));
+    [[...new Set(gs.map((g) => g.format))].join(' + ') + (med ? '' : ' (tæller ikke med her)'), String(gs.length), String(ps.size), gs.map((g) => (g.score_w != null && g.score_l != null ? g.score_w + '–' + g.score_l : '?')).join(' · ')]
+      .forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i === 0 || i === 3) td.style.textAlign = 'left'; if (i === 3) td.style.whiteSpace = 'normal'; });
+  }
+  dayBox.append(dt);
+  out.push(blok('Spilledage og kampe', dayBox, note('Tryk på en spilledag for at se kampene kurv for kurv.')));
+
+  // 3. who played
+  const whoBox = scroll(), who = [...new Set(sc.rows.map((r) => r.player))].map((p) => {
+    const rs = sc.rows.filter((r) => r.player === p), w = rs.reduce((t, r) => t + (Number(r.won) || 0), 0);
+    return { p, d: new Set(rs.map((r) => r.date)).size, gp: rs.length, w, l: rs.length - w };
+  });
+  sortTable(whoBox, 'ssnwho', who, [
+    { id: 'p', label: 'Spiller', v: (o) => o.p, f: (o) => o.p },
+    { id: 'd', label: 'Spilledage', v: (o) => o.d, f: (o) => o.d + ' af ' + F.days },
+    { id: 'gp', label: 'Kampe', v: (o) => o.gp, f: (o) => String(o.gp) },
+    { id: 'w', label: 'Sejre–nederlag', v: (o) => o.w, f: (o) => o.w + '–' + o.l },
+    { id: 'wp', label: 'Sejrs-%', v: (o) => o.w / o.gp, f: (o) => pc(o.w, o.gp) },
+  ], { col: 'gp', dir: -1 });
+  out.push(blok('Hvem spillede', whoBox));
+
+  // 4. the best per game
+  const min = ssnMin(sc.rows), minShots = Math.min(15, 4 * min), leadBox = scroll();
+  plainTable(leadBox, ['Pr. kamp', 'Nr. 1', 'Nr. 2', 'Nr. 3'], ssnLeaders(sc.rows, min, minShots));
+  out.push(blok('Bedst pr. kamp', leadBox, note('Samme tal som box scoren på forsiden, formatjusteret (regnet om til 3 mod 3). Kun spillere med mindst ' + nOf(min, 'kamp', 'kampe')
+    + ' i sæsonen, hvor tallet er talt, er med; skud-% og TS% kræver også mindst ' + minShots + ' skud. +/-, procenter og PER regnes ikke om.')));
+
+  // 5. awards, records and streaks: the awards card's own code on the season's games
+  const awards = el('div', { className: 'd9-fun-tiles' }), recs = scroll(), streaks = scroll();
+  const nA = drawSeason(sc, { awards, recs, streaks, ended: !live });
+  out.push(blok('Sæsonens priser', nA ? awards : note('Priserne kræver mindst ' + SCOUT_MIN + ' kampe med fuld box score, og det har ingen i denne sæson endnu.'),
+    note('Fundet som i kortet "Sæsonens priser og rekorder", men kun på denne sæsons kampe: pr. kamp og med mindst ' + SCOUT_MIN + ' kampe med fuld box score.')));
+  const g2 = el('div', { className: 'd9-grid2' }, blok('Rekordbog', recs), blok('Stimer', streaks)); g2.style.minWidth = '0'; for (const k of g2.children) k.style.minWidth = '0';
+  out.push(g2);
+
+  // 6. Elo through the season, from the rating that runs over every game: where each player stood before his first game of
+  // the season and after his last
+  const E = seasonAll(all).elo, elo = [], eloBox = scroll();
+  for (const [p, ser] of E.series) {
+    const ix = []; ser.forEach((o, i) => { if (!o.start && seasonOf(o.g.date) === id) ix.push(i); }); if (!ix.length) continue;
+    const a = ser[ix[0] - 1], b = ser[ix[ix.length - 1]];
+    elo.push({ p, a: a.r, ny: !!a.start, b: b.r, d: Math.round(b.r) - Math.round(a.r), n: ix.length, w: ix.filter((i) => ser[i].won).length });
+  }
+  const sg = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x);
+  sortTable(eloBox, 'ssnelo', elo, [
+    { id: 'p', label: 'Spiller', v: (o) => o.p, f: (o) => o.p },
+    { id: 'a', label: 'Start', v: (o) => o.a, f: (o) => Math.round(o.a) + (o.ny ? ' (ny)' : '') },
+    { id: 'b', label: 'Slut', v: (o) => o.b, f: (o) => String(Math.round(o.b)) },
+    { id: 'd', label: 'Ændring', v: (o) => o.d, f: (o) => sg(o.d) },
+    { id: 'n', label: 'Kampe (sejre)', v: (o) => o.n, f: (o) => o.n + ' (' + o.w + ')' },
+  ], { col: 'b', dir: -1 });
+  out.push(blok(live ? 'Elo gennem sæsonen (indtil nu)' : 'Elo gennem sæsonen', eloBox, note('Elo pr. kamp som i Elo-kortet under Hold og dueller. Ratingen nulstilles ikke mellem sæsoner: Start er, hvor spilleren stod før sin første kamp i sæsonen (1500 for en ny spiller), Slut er efter den seneste.')));
+
+  // 7. the best single games (Game Score, as counted: one game's numbers are never format-adjusted)
+  const bestBox = scroll(), best = sc.rows.filter(fullBox).map((r) => ({ r, g: gmsc(r) })).sort((a, b) => b.g - a.g || num(b.r.PTS) - num(a.r.PTS) || a.r.player.localeCompare(b.r.player, 'da')).slice(0, 5);
+  plainTable(bestBox, ['Spiller', 'Game Score', 'Kamp', 'Linje'], best.map((o) => [o.r.player, dk(o.g), o.r.game, statLine(o.r) + (Number(o.r.won) ? ' · sejr' : ' · nederlag')]));
+  if (best.length) out.push(blok('Sæsonens bedste kampe', bestBox, note('De fem højeste Game Scores i sæsonen (samme formel som Kampens spiller under Avanceret), som talt i den enkelte kamp.')));
+
+  // 8. against the season before
+  if (prev) {
+    const ps = seasonScope(prev.id), Fp = ssnFacts(ps), cmpBox = scroll(), plBox = scroll(), nm = [seasonName(prev.id), seasonName(id)];
+    plainTable(cmpBox, ['', nm[1], nm[0]], [
+      ['Spilledage', String(F.days), String(Fp.days)], ['Kampe', String(F.games), String(Fp.games)], ['Spillere', String(F.players), String(Fp.players)],
+      ['Spillere pr. spilledag', F.perDay == null ? '–' : dk(F.perDay), Fp.perDay == null ? '–' : dk(Fp.perDay)],
+      ['Skud-% (alle)', pr(F.fg), pr(Fp.fg)], ["Skud bag 2'er-linjen", pr(F.p2), pr(Fp.p2)],
+      ['Tætte kampe (højst 3)', pc(F.close, F.scored), pc(Fp.close, Fp.scored)],
+      ['Kamplængde i snit', F.len == null ? '–' : dk(F.len) + ' min', Fp.len == null ? '–' : dk(Fp.len) + ' min'],
+    ]);
+    const mN = SCOUT_MIN, mP = SCOUT_MIN, perC = BOX_COLS.find((c) => c.id === 'PER'), both = [];
+    for (const p of new Set(sc.rows.map((r) => r.player))) {
+      const a = ps.rows.filter((r) => r.player === p), b = sc.rows.filter((r) => r.player === p); if (a.length < mP || b.length < mN) continue;
+      const la = boxLine(a, 'fmt'), lb = boxLine(b, 'fmt');
+      both.push({ p, pa: la.PER, pb: lb.PER, d: la.PER == null || lb.PER == null ? null : (lb.PER - la.PER) * 0.15, ta: la.PTS, tb: lb.PTS, ga: a.length, gb: b.length });
+    }
+    const one = (x) => (x == null ? '–' : dk(x));
+    sortTable(plBox, 'ssncmp', both, [
+      { id: 'p', label: 'Spiller', v: (o) => o.p, f: (o) => o.p },
+      { id: 'pa', label: 'PER ' + nm[0], v: (o) => o.pa, f: (o) => boxFmt(perC, o.pa, 'fmt').replace('.', ',') },
+      { id: 'pb', label: 'PER ' + nm[1], v: (o) => o.pb, f: (o) => boxFmt(perC, o.pb, 'fmt').replace('.', ',') },
+      { id: 'd', label: 'Ændring', v: (o) => o.d, f: (o) => (o.d == null ? '–' : (o.d > 0.05 ? '+' : o.d < -0.05 ? '−' : '') + dk(Math.abs(o.d))) },
+      { id: 'ta', label: 'PTS ' + nm[0], v: (o) => o.ta, f: (o) => one(o.ta) },
+      { id: 'tb', label: 'PTS ' + nm[1], v: (o) => o.tb, f: (o) => one(o.tb) },
+      { id: 'g', label: 'Kampe', v: (o) => o.gb, f: (o) => o.ga + ' → ' + o.gb },
+    ], { col: 'd', dir: -1 });
+    out.push(blok('Mod sæsonen før (' + nm[0] + ')', cmpBox));
+    out.push(blok('Spillerne i begge sæsoner', both.length ? plBox : note('Ingen spillere har kampe nok i begge sæsoner endnu.'),
+      note('PER og point pr. kamp (formatjusteret) for spillere med mindst ' + nOf(mP, 'kamp', 'kampe') + ' i ' + nm[0] + ' og ' + nOf(mN, 'kamp', 'kampe') + ' i ' + nm[1] + '. Størst fremgang i PER står øverst.')));
+  } else {
+    out.push(blok('Mod sæsonen før', note(seasonName(id) + ' er den første sæson med kampe på siden, så der er ingen sæson før at sammenligne med.'
+      + (SS[0].id === id ? ' Sammenligningen kommer af sig selv, når næste sæson (' + seasonName(seasonNext(id)) + ') har sin første spilledag.' : ''))));
+  }
+  ssnBox.replaceChildren(...out);
+}
 function drawSeasonCards() {
   const scope = scoutScope(); if (!scope) return;
   if (!scoutAll(scope).list.length) return;
@@ -4286,6 +4480,7 @@ function drawAll() {
   safe(styleBars, () => drawStyle(sel)); safe(nemBox, () => drawNemesis(sel)); safe($('#nem-mak-table'), () => drawMak(sel)); safe(impChart, () => drawImpact(sel)); safe(advChart, () => drawAdv(sel));
   safe($('#trio-table'), () => drawTrios(sel)); safe(tableBox, () => drawPivot(sel)); safe($('#duos'), () => drawDuos(du)); safe(null, () => drawGames(sel));
   safe($('#rel-now'), drawReliab); safe(document.getElementById('pc-page'), drawPcPage);
+  safe(document.getElementById('ssn-body'), drawSaeson);
 }
 dash.onData(drawAll);
 </script>
