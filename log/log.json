@@ -1,6 +1,10 @@
 [
  {
   "d": "2026-12-09",
+  "t": "Sæsonsiden: noten i box scoren om med- og modspillere henviser nu til forsiden, fordi filtrene ikke vises på sæsonsiden. Ingen tal er ændret."
+ },
+ {
+  "d": "2026-12-09",
   "t": "Sæsonsiden har nu alt det, resten af siden har, men kun med den valgte sæsons kampe: box scoren med alle visninger (også Udvikling, som her kun tegner sæsonens spilledage), Hold og dueller (nemesis, makkerpar og trioer), Grafer, Banen, Spillestil, Avanceret og Sjove tal. Man skifter mellem dem med knapperne under sæsonvalget, og hvert kort skriver sæsonen i sin overskrift. Oversigten \"Bedst pr. kamp\" er taget ud af sæsonsiden, fordi box scoren lige under viser de samme tal. Elo, scouting-rapporten, holdgeneratoren og Mr. Vertical regner stadig på alle spillede kampe. Ingen tal er ændret."
  },
  {
