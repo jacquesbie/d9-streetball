@@ -84,6 +84,12 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
 .km-g .w, .km-g .l { font-size: var(--fs-caption); line-height: 1.25; overflow-wrap: anywhere; }
 .km-g { align-content: start; }
 .km-g .w { font-weight: 600; } .km-g .l { color: var(--color-fg-muted); }
+.km-g .p { font-size: var(--fs-caption); line-height: 1.25; color: var(--color-fg-muted); overflow-wrap: anywhere; margin-top: 2px; }
+.km-g .p b { color: var(--color-fg); font-weight: 600; }
+.km-potg { margin-left: 5px; font-size: var(--fs-caption); }
+.km-t tr.potg td { font-weight: 600; }
+.km-potg-line { margin: 0 0 6px; font-size: var(--fs-body); }
+.km-potg-line b { font-weight: 600; }
 
 /* the chosen game */
 .km-score { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--gap-md); align-items: center; }
@@ -250,7 +256,8 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     </div>
     <div class="km-two">
       <div><h3 class="d9-sub">Hold mod hold</h3><div class="km-cmp" id="game-cmp"></div></div>
-      <div><h3 class="d9-sub">Hvem scorede</h3><div class="km-scroll" id="game-scorers"></div></div>
+      <div><h3 class="d9-sub">Spillerne og Game Score</h3><p class="km-potg-line" id="game-potg"></p><div class="km-scroll" id="game-scorers"></div>
+        <p class="d9-note" id="game-gs-note">Game Score samler en spillers kamp i ét tal: point + 0,4 × kurve − 0,7 × skud + 0,7 × offensive rebounds + 0,3 × defensive rebounds + steals + 0,7 × assists + 0,7 × blokke − boldtab. Kampens spiller er den med kampens højeste Game Score; står to lige, går den til vinderholdet.</p></div>
     </div>
     <div id="court-block" style="display:grid; gap: var(--gap-sm)">
       <h3 class="d9-sub">Hvor på banen</h3>
@@ -320,6 +327,17 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
   const pct = (m, a) => (a ? Math.round((100 * m) / a) + ' %' : '–');
   const clock = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   const names = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' og ' + a[a.length - 1]);
+  // Game Score (John Hollinger) without free throws and fouls; Kampens spiller = the game's highest, in games where every
+  // player has a full box score (ties: the winners, then points). The same formula and rule as gmsc / potgOf on the stats page.
+  const nz = (v) => (v === null || v === undefined || v === '' || !isFinite(Number(v)) ? null : Number(v));
+  const gmsc = (r) => {
+    const n = (k) => nz(r[k]) || 0, dreb = r.DREB != null ? n('DREB') : n('REB') - n('OREB');
+    return n('PTS') + 0.4 * n('FGM') - 0.7 * n('FGA') + 0.7 * n('OREB') + 0.3 * dreb + n('STL') + 0.7 * n('AST') + 0.7 * n('BLK') - n('TOV');
+  };
+  const fullBox = (r) => ['PTS', 'FGA', 'FGM', 'REB', 'AST'].every((k) => nz(r[k]) !== null);
+  const gsOrder = (a, b) => Math.round(gmsc(b) * 10) - Math.round(gmsc(a) * 10) || Number(b.won) - Number(a.won) || (nz(b.PTS) || 0) - (nz(a.PTS) || 0);
+  const potg = (rows) => (rows.length && rows.every(fullBox) ? rows.slice().sort(gsOrder)[0] : null);
+  const gsTxt = (r) => dk(Math.round(gmsc(r) * 10) / 10, 1).replace('-', '−');
   const MONTHS = ['jan.', 'feb.', 'mar.', 'apr.', 'maj', 'jun.', 'jul.', 'aug.', 'sep.', 'okt.', 'nov.', 'dec.'];
   const dayName = (d) => Number(d.slice(8, 10)) + '. ' + MONTHS[Number(d.slice(5, 7)) - 1] + ' ' + d.slice(0, 4);
   const FORMAT_DEFAULT = ['3v3', '4v4'];
@@ -530,7 +548,8 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
             el('span', { className: 'sc', textContent: m.off.w != null ? m.off.w + '–' + m.off.l : '–' })),
           spark(m),
           el('span', { className: 'w', textContent: (m.g.winners || []).join(', ') }),
-          el('span', { className: 'l', textContent: (m.g.losers || []).join(', ') }));
+          el('span', { className: 'l', textContent: (m.g.losers || []).join(', ') }),
+          (() => { const p = potg(m.rows); return p ? el('span', { className: 'p' }, 'Kampens spiller: ', el('b', { textContent: p.player }), ' ' + gsTxt(p)) : null; })());
         b.dataset.id = m.id; b.setAttribute('aria-pressed', 'false');
         b.setAttribute('aria-label', m.g.game + ': ' + names(m.g.winners || []) + ' vandt ' + m.off.w + '–' + m.off.l + ' over ' + names(m.g.losers || []));
         b.onclick = () => pick(m.id, true);
@@ -631,11 +650,19 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     cnt('Rebounds', 'REB'); cnt('Offensive reb.', 'OREB'); cnt('Assists', 'AST'); cnt('Steals', 'STL'); cnt('Blokke', 'BLK'); cnt('Boldtab', 'TOV', true);
     $('#game-cmp').replaceChildren(el('div', { className: 'km-cmp-r km-cmp-h' }, el('span', { className: 'v w', textContent: 'Vindere' }), el('span'), el('span'), el('span'), el('span', { className: 'v l', textContent: 'Tabere' })),
       ...(rowsC.length ? rowsC : [el('span', { className: 'd9-fail', textContent: 'Ingen box score for denne kamp.' })]));
-    const pr = m.rows.slice().sort((a, c) => (c.PTS ?? -1) - (a.PTS ?? -1));
+    const mvp = potg(m.rows), gsOk = !!mvp;
+    const pr = m.rows.slice().sort((a, c) => (gsOk ? gsOrder(a, c) : 0) || (c.PTS ?? -1) - (a.PTS ?? -1));
+    const tal = (v, en, fl) => v + ' ' + (v === 1 ? en : fl);
+    $('#game-potg').replaceChildren(...(mvp
+      ? ['Kampens spiller: ', el('b', { textContent: mvp.player }), ' · Game Score ' + gsTxt(mvp) + ' · ' + [tal(nz(mvp.PTS), 'point', 'point'), tal(nz(mvp.REB), 'rebound', 'rebounds'),
+          tal(nz(mvp.AST), 'assist', 'assists')].join(', ') + (Number(mvp.won) === 1 ? '' : ' (tabte kampen)')]
+      : [m.rows.length ? 'Game Score og kampens spiller kræver fuld box score for alle spillere i kampen.' : '']));
+    $('#game-gs-note').hidden = !gsOk;
     const cell = (v) => el('td', { className: 'num', textContent: v == null ? '–' : String(v) });
     $('#game-scorers').replaceChildren(el('table', { className: 'km-t' },
-      el('thead', {}, el('tr', {}, el('th', { textContent: 'Spiller' }), ...['Point', 'Skud', 'Reb', 'Ast', '+/-'].map((h) => el('th', { className: 'num', textContent: h })))),
-      el('tbody', {}, ...pr.map((r) => el('tr', {}, el('td', {}, el('span', { className: 'km-dot ' + m.side(r) }), r.player), cell(r.PTS),
+      el('thead', {}, el('tr', {}, el('th', { textContent: 'Spiller' }), ...['GmSc', 'Point', 'Skud', 'Reb', 'Ast', '+/-'].map((h) => el('th', { className: 'num', textContent: h, title: h === 'GmSc' ? 'Game Score' : '' })))),
+      el('tbody', {}, ...pr.map((r) => el('tr', { className: r === mvp ? 'potg' : '' }, el('td', {}, el('span', { className: 'km-dot ' + m.side(r) }), r.player,
+        r === mvp ? el('span', { className: 'km-potg', textContent: '★', title: 'Kampens spiller', ariaLabel: 'Kampens spiller' }) : null), cell(gsOk ? gsTxt(r) : null), cell(r.PTS),
         cell(r.FGA != null ? r.FGM + '/' + r.FGA : null), cell(r.REB), cell(r.AST), cell(r.PM == null ? null : (r.PM > 0 ? '+' : '') + r.PM))))));
     COURT.only = null; drawCourt(m);
   }
