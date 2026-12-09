@@ -1,6 +1,10 @@
 [
  {
   "d": "2026-12-09",
+  "t": "Mr. Vertical: teksten siger nu, at hoppet er målt over alle spillede kampe, uanset hvilken sæson der er valgt. Sådan er det også med Elo, scouting-rapporten og holdgeneratoren: de regner altid på alle kampe. Ingen tal er ændret."
+ },
+ {
+  "d": "2026-12-09",
   "t": "Ny side: Sæsoner (i menuen og blandt siderne nederst på forsiden). Den samler én sæson fra top til bund: spilledage og kampe, hvem der spillede, bedst pr. kamp (formatjusteret og med et mindste antal kampe), sæsonens priser, rekordbog og stimer, Elo fra sæsonens start til nu, sæsonens bedste kampe og en sammenligning med sæsonen før, når der er en. Alle sæsoner kan vælges øverst på siden, og et link kan pege på én sæson (?side=saeson&saeson=2026H2). Siden bruger de samme beregninger som box scoren og kortene, bare på sæsonens kampe, og filtrene øverst gælder ikke på den. Elo nulstilles ikke mellem sæsoner. Ingen tal er ændret."
  },
  {
