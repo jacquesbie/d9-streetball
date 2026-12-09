@@ -39,6 +39,13 @@
 
   var spillere = Array.from(new Set(PG.map(function (r) { return r.player; }))).sort(function (a, b) { return a.localeCompare(b, 'da'); });
   var valgt = spillere.indexOf(gem.get('d9-udv-spiller')) >= 0 ? gem.get('d9-udv-spiller') : spillere[0];
+  // 10 Dec 2026 (user: "Sæsongennemgsng skal have alt det vi har ellers med udvikling, tabeller osv"): on the season page
+  // (?side=saeson) the page script names the page's season in window.D9_SAESON, and only that season's game days count
+  // here: the player list, the dots, form, snit hidtil and "seneste 2 mod før" are all within the season. oensket is the
+  // player the visitor chose; a season he did not play in shows the first player instead without forgetting the choice.
+  var oensket = valgt;
+  var saeson = function () { var S = window.D9_SAESON; return document.documentElement.dataset.side === 'saeson' && S && typeof S.har === 'function' ? S : null; };
+  var raekker = function () { var S = saeson(); return S ? PG.filter(function (r) { return S.har(r.date); }) : PG; };
   var stat = STATS.filter(function (s) { return s.id === gem.get('d9-udv-stat'); })[0] || STATS[0];
 
   var css = document.createElement('style');
@@ -61,11 +68,12 @@
   STATS.forEach(function (s) { var b = el('button', { className: 'd9-chip', textContent: s.navn, type: 'button' }); b.dataset.stat = s.id; chips.append(b); });
   var dom = el('p', { className: 'd9-udv-dom' }), fig = el('div', { className: 'd9-udv-fig' }), tip = el('div', { className: 'd9-tip', hidden: true });
   var forkl = el('p', { className: 'd9-udv-forkl' }), tw = el('div', { className: 'd9-udv-tw' });
-  var note = el('p', { className: 'd9-note', textContent: 'Alle tal i grafen og tabellen er formatjusteret: ét punkt pr. spilledag med snittet pr. kamp, regnet om til 3 mod 3 (tal fra 4 mod 4 ganges med 4/3), så dage med 3 mod 3 og 4 mod 4 kan sammenlignes. Procenter er alle dagens skud lagt sammen, og +/- regnes ikke om. ' +
+  var noteTekst = 'Alle tal i grafen og tabellen er formatjusteret: ét punkt pr. spilledag med snittet pr. kamp, regnet om til 3 mod 3 (tal fra 4 mod 4 ganges med 4/3), så dage med 3 mod 3 og 4 mod 4 kan sammenlignes. Procenter er alle dagens skud lagt sammen, og +/- regnes ikke om. ' +
     'Alle 3v3- og 4v4-kampe er med, uanset filtrene. En spilledag er kun 2–5 korte kampe, så et enkelt punkt kan svinge meget: se på de to linjer i stedet. Form er snittet af de seneste ' + FORM_DAGE + ' spilledage (alle kampene lagt sammen), og snit hidtil er alle kampe til og med den dag. ' +
-    'Ligger form på den gode side af snittet, er feltet imellem grønt, og så går det den rigtige vej; rødt er den forkerte. De første ' + FORM_DAGE + ' spilledage er de to linjer ens. Klik på en række i tabellen for at se den i grafen.' });
+    'Ligger form på den gode side af snittet, er feltet imellem grønt, og så går det den rigtige vej; rødt er den forkerte. De første ' + FORM_DAGE + ' spilledage er de to linjer ens. Klik på en række i tabellen for at se den i grafen.';
+  var note = el('p', { className: 'd9-note', textContent: noteTekst });
   rod.append(el('div', { className: 'd9-udv-top' }, el('label', { className: 'd9-field', htmlFor: 'd9-udv-sp', textContent: 'Spiller' }, selSp), el('div', { className: 'd9-field', textContent: 'Tal' }, chips)), dom, fig, forkl, tw, note);
-  selSp.addEventListener('change', function () { valgt = selSp.value; gem.set('d9-udv-spiller', valgt); tegn(); });
+  selSp.addEventListener('change', function () { valgt = selSp.value; oensket = valgt; gem.set('d9-udv-spiller', valgt); tegn(); });
   chips.addEventListener('click', function (e) { var b = e.target.closest('button[data-stat]'); if (b) vaelg(b.dataset.stat); });
   tw.addEventListener('click', function (e) { var b = e.target.closest('button[data-stat]'); if (b) vaelg(b.dataset.stat); });
   function vaelg(id) { stat = STATS.filter(function (s) { return s.id === id; })[0] || stat; gem.set('d9-udv-stat', stat.id); tegn(); }
@@ -73,7 +81,7 @@
   // the player's game days, oldest first, with his rows and everybody's rows on each
   function dage() {
     var m = new Map();
-    PG.forEach(function (r) { if (!m.has(r.date)) m.set(r.date, { date: r.date, navn: r.session, mine: [], alle: [] }); var d = m.get(r.date); d.alle.push(r); if (r.player === valgt) d.mine.push(r); });
+    raekker().forEach(function (r) { if (!m.has(r.date)) m.set(r.date, { date: r.date, navn: r.session, mine: [], alle: [] }); var d = m.get(r.date); d.alle.push(r); if (r.player === valgt) d.mine.push(r); });
     return Array.from(m.values()).filter(function (d) { return d.mine.length; }).sort(function (a, b) { return a.date.localeCompare(b.date); });
   }
   // last two game days with the number against all earlier ones (games pooled, not day averages)
@@ -87,6 +95,11 @@
   }
 
   function tegn() {
+    var S = saeson(), med = S ? new Set(raekker().map(function (r) { return r.player; })) : null, sp = med ? spillere.filter(function (p) { return med.has(p); }) : spillere;
+    if (selSp.options.length !== sp.length || sp.some(function (p, i) { return selSp.options[i].value !== p; })) { selSp.replaceChildren(); sp.forEach(function (p) { selSp.append(new Option(p, p)); }); }
+    valgt = sp.indexOf(oensket) >= 0 ? oensket : sp[0];
+    note.textContent = !S ? noteTekst : noteTekst.replace('Alle 3v3- og 4v4-kampe er med, uanset filtrene.', 'Her på sæsonsiden er kun kampene i ' + S.navn + ' med (3v3 og 4v4).').replace('snit hidtil er alle kampe til og med den dag', 'snit hidtil er alle sæsonens kampe til og med den dag');
+    if (!sp.length) { dom.textContent = 'Sæsonen har ingen 3v3- eller 4v4-kampe endnu.'; fig.replaceChildren(); forkl.replaceChildren(); tw.replaceChildren(); return; }
     selSp.value = valgt;
     chips.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.stat === stat.id)); });
     var ds = dage(), s = stat;
