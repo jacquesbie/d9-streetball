@@ -220,6 +220,13 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
         <p class="d9-note" id="day-hl-note"></p>
       </div>
     </details>
+    <details id="day-x" class="km-more" hidden>
+      <summary id="day-x-h"></summary>
+      <div class="km-video" style="margin-top: var(--gap-sm)">
+        <video id="day-xvid" controls playsinline preload="none"></video>
+        <p class="d9-note" id="day-x-note"></p>
+      </div>
+    </details>
     <p class="d9-note">Vælg en spilledag og tryk på en kamp for at se den herunder. Kurven i hvert kort er føringen kurv for kurv: orange over stregen, når vinderne var foran, blå under, når taberne var.</p>
   </section>
 
@@ -317,7 +324,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
   const dayName = (d) => Number(d.slice(8, 10)) + '. ' + MONTHS[Number(d.slice(5, 7)) - 1] + ' ' + d.slice(0, 4);
   const FORMAT_DEFAULT = ['3v3', '4v4'];
 
-  let GAMES = [], Q = 0.2, CUR = null, FMT = new Set(), VID = null, DAY = null, HL = {};
+  let GAMES = [], Q = 0.2, CUR = null, FMT = new Set(), VID = null, DAY = null, HL = {}, EX = {};
   let EV = new Map();
 
   function fail(msg) { $('#take').replaceChildren(el('span', { className: 'd9-fail', textContent: msg })); }
@@ -429,6 +436,8 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     for (const n of ['seneste', 'forrige']) {
       try { const r = await fetch('../highlight/' + n + '.json', { cache: 'no-cache' }); if (r.ok) { const h = await r.json(); HL[h.dato] = Object.assign(h, { navn: n }); } } catch (e) {}
     }
+    // 9 Dec 2026: videos of a game day that are not games (the 2v2 highlight reel of 7 Dec): ekstra/ekstra.json, one per day
+    try { const r = await fetch('ekstra/ekstra.json', { cache: 'no-cache' }); if (r.ok) for (const x of await r.json()) EX[x.dato] = x; } catch (e) {}
     colourPlayers(data.games || [], data.events || []);
     GAMES = (data.games || []).slice().sort((a, b) => (a.date + String(a.game_no).padStart(2, '0')).localeCompare(b.date + String(b.game_no).padStart(2, '0')))
       .map((g) => build(g, pg.get(g.game_id) || [], sg.get(g.game_id) || []));
@@ -504,6 +513,15 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
       if (vid.getAttribute('src') !== src) { vid.pause(); vid.poster = '../highlight/' + hl.navn + '.jpg?v=' + hl.v; vid.src = src; vid.load(); }
       $('#day-hl-h').textContent = hl.titel + ' (' + Math.floor(hl.sek / 60) + ':' + String(hl.sek % 60).padStart(2, '0') + ' min)';
       $('#day-hl-note').textContent = 'Dagens samlede highlight-video, ' + Math.floor(hl.sek / 60) + ':' + String(hl.sek % 60).padStart(2, '0') + ' min. Hver kamp har også sin egen gennemgang: tryk på kampen. Der ligger video for de to seneste spilledage.';
+    }
+    const ex = EX[DAY], xbox = $('#day-x'), xvid = $('#day-xvid');
+    xbox.hidden = !ex;
+    if (!ex) { xbox.open = false; xvid.pause(); xvid.removeAttribute('src'); xvid.removeAttribute('poster'); xvid.load(); }
+    else {
+      const xsrc = 'ekstra/' + ex.fil + '?v=' + ex.v;
+      if (xvid.getAttribute('src') !== xsrc) { xvid.pause(); xvid.poster = 'ekstra/' + ex.poster + '?v=' + ex.v; xvid.src = xsrc; xvid.load(); }
+      $('#day-x-h').textContent = ex.titel + ' (' + Math.floor(ex.sek / 60) + ':' + String(ex.sek % 60).padStart(2, '0') + ' min)';
+      $('#day-x-note').textContent = ex.note || '';
     }
     $('#all').replaceChildren(...[...days].filter(([d]) => d === DAY).map(([d, ms]) => el('div', { className: 'km-day' },
       el('div', { className: 'km-grid' }, ...ms.map((m) => {
