@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-09T23:35|4c3762b39e1fd09a">
+<meta name="d9-opdateret" content="2026-12-10T06:14|725d835985bc88b9">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -313,6 +313,7 @@ dialog.d9-pc::backdrop { background: rgba(10, 16, 24, .55); }
 .d9-ssn .d9-grid2 > div { display: grid; gap: 8px; align-content: start; }
 .d9-ssn .d9-sub3, .d9-ssn-lead { margin: 0; } .d9-ssn-lead { max-width: 80ch; }
 .d9-ssn .d9-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.d9-tiles > .d9-lead-note { grid-column: 1 / -1; margin: 0; }
 @media (min-width: 760px) { .d9-ssn .d9-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .d9-ssn .d9-tile { background: var(--color-bg); min-width: 0; }
 .d9-ssn .d9-scroll { max-height: none; }
@@ -349,7 +350,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-09T23:35">9. dec. 2026 kl. 23:35</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-10T06:14">10. dec. 2026 kl. 06:14</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -380,6 +381,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
   </section>
 
   <section class="d9-tiles" id="leaders" aria-label="Rekorder" data-source="player_games">
+    <p class="d9-note d9-lead-note" id="leaders-note" hidden></p>
     <div class="d9-tile"><span class="lbl">Flest point pr. kamp, formatjusteret (min. 2 kampe)</span>
       <span class="big" data-k="ppg.player">—</span>
       <span class="sub"><span data-k="ppg.value">—</span> point i snit over <span data-k="ppg.gp">—</span> kampe</span></div>
@@ -850,7 +852,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 </div>
 
 
-<p class="d9-foot">Opdateret 9. dec. 2026 kl. 23:35 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 10. dec. 2026 kl. 06:14 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -936,7 +938,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
   // cards are not here; the season's own card shows Elo at the season's start and end. The awards, records and streaks are
   // in the summary on the first part, so the awards card is not repeated.
   const DELE = [
-    { id: 'overblik', navn: 'Overblik og box score', kort: ['saeson-card', 'boxscore', 'saeson-mere'] },
+    { id: 'overblik', navn: 'Overblik og box score', kort: ['saeson-card', 'leaders', 'boxscore', 'saeson-mere'] },
     { id: 'hold', navn: 'Hold og dueller', kort: ['saeson-card', 'nemesis-card', 'duos-card', 'trio-card'] },
     { id: 'grafer', navn: 'Grafer', kort: ['saeson-card', 'graf-card'] },
     { id: 'banen', navn: 'Banen', kort: ['saeson-card', 'heat-card'] },
@@ -4528,6 +4530,11 @@ function drawAll() {
   // the season page's season, for the Udvikling view in the box score (site/udvikling.js), which keeps its own rows
   window.D9_SAESON = ssnPage() && sel.season ? { id: sel.season, navn: seasonName(sel.season), har: (d) => seasonOf(d) === sel.season } : null;
   const vals = records(sel.rows);
+  // 10 Dec 2026 (user: "På forsiden skal priserne, dem med bedste fg være for de sidste 3 spilledage. På sæsonsiden skal det
+  // være for hele sæsonen"): the six tiles in #leaders count the latest 3 game days among the games shown; on the season page,
+  // where sel is the whole season, they count the season. Every other [data-k] user keeps the full selection.
+  const leadDates = [...new Set(sel.games.map((g) => g.date))].sort(), leadLast = new Set(leadDates.slice(-3));
+  const leadVals = ssnPage() ? vals : records(sel.rows.filter((r) => leadLast.has(r.date)));
   vals['ov.games'] = sel.games.length;
   vals['ov.days'] = new Set(sel.games.map((g) => g.date)).size;
   vals['ov.players'] = new Set(sel.rows.map((r) => r.player)).size;
@@ -4543,6 +4550,19 @@ function drawAll() {
   const safe = (box, f) => { try { f(); } catch (e) { console.error(e); if (box) failLine(box, 'Kunne ikke vises: ' + ((e && e.message) || e)); } };
   safe(funTable, () => Object.assign(vals, drawFun(sel)));
   setK(vals);
+  const leadBox = $('#leaders'), leadNote = $('#leaders-note');
+  if (leadBox && !ssnPage()) leadBox.querySelectorAll('[data-k]').forEach((x) => { const v = leadVals[x.dataset.k]; x.textContent = v === undefined || v === null || v === '' ? '–' : String(v); });
+  if (leadNote) {
+    const navn = new Map(sel.games.map((g) => [g.date, g.session])), dage = [...leadLast].sort().map((d) => navn.get(d) || d);
+    const liste = dage.length > 1 ? dage.slice(0, -1).join(', ') + ' og ' + dage[dage.length - 1] : dage[0] || '';
+    if (ssnPage()) leadNote.replaceChildren('Priserne herunder gælder hele sæsonen ' + seasonName(sel.season) + '.');
+    else if (!dage.length) leadNote.replaceChildren();
+    else {
+      const a = document.createElement('a'); a.href = ssnHref(seasonOf([...leadLast].sort().pop())); a.textContent = 'sæsonsiden';
+      leadNote.replaceChildren(leadDates.length > 3 ? 'Priserne herunder gælder de seneste 3 spilledage: ' + liste + '. Hele sæsonen står på ' : 'Priserne herunder gælder ' + (dage.length === 1 ? 'spilledagen ' : 'spilledagene ') + liste + '. Hele sæsonen står på ', a, '.');
+    }
+    leadNote.hidden = !leadNote.childNodes.length;
+  }
   $('#ins-wl').hidden = !wl; $('#ins-duo').hidden = !du[0]; $('#ins-twos').hidden = !vals['twos.player'];
   safe(boxTable, () => drawBox(sel)); safe(grafPlot, () => drawGraf(sel)); safe($('#scout-keys'), drawScout); safe($('#awards'), drawSeasonCards); safe(heatBox, () => drawHeat(sel));
   safe(styleBars, () => drawStyle(sel)); safe(nemBox, () => drawNemesis(sel)); safe($('#nem-mak-table'), () => drawMak(sel)); safe(impChart, () => drawImpact(sel)); safe(advChart, () => drawAdv(sel));

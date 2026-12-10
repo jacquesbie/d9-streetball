@@ -1,5 +1,9 @@
 [
  {
+  "d": "2026-12-10",
+  "t": "Priserne øverst på forsiden (flest point pr. kamp, bedste FG%, flest rebounds, bedste pointforskel, bedste sejrsprocent og bedste enkeltkamp) gælder nu de seneste 3 spilledage, og feltet skriver hvilke dage det er. De samme priser for hele sæsonen står nu på sæsonsiden, lige over box scoren. Resten af siden er uændret."
+ },
+ {
   "d": "2026-12-09",
   "t": "Sæsonsiden: noten i box scoren om med- og modspillere henviser nu til forsiden, fordi filtrene ikke vises på sæsonsiden. Ingen tal er ændret."
  },
