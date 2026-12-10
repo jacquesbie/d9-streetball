@@ -1,6 +1,14 @@
 [
  {
   "d": "2026-12-10",
+  "t": "Nyt kort Curiosum på siden Avanceret (og under Avanceret på sæsonsiden): ni mønstre, der ikke kan læses i tabeller og grafer, fx hvem der tager flere skud efter dagens første kamp, sejre med og uden en bestemt medspiller, hold med udskifter, først til 5, stimer og hvem der lægger op til hvem. De regnes ud på siden og følger filtrene og nye spilledage. Ingen tal er ændret."
+ },
+ {
+  "d": "2026-12-10",
+  "t": "Box scoren på forsiden har fået kolonnen Meter: meter løbet pr. kamp i hele kampen, også med død bold (efter bom, op til check ball osv.). Tallet kommer fra sporingen; den tid, sporingen ikke ser en spiller (typisk 5–15 % af kampen), er regnet med i hans eget tempo i den kamp. Kolonnen findes også i Udvikling som Meter løbet. Ingen andre tal er ændret."
+ },
+ {
+  "d": "2026-12-10",
   "t": "Priserne øverst på forsiden (flest point pr. kamp, bedste FG%, flest rebounds, bedste pointforskel, bedste sejrsprocent og bedste enkeltkamp) gælder nu de seneste 3 spilledage, og feltet skriver hvilke dage det er. De samme priser for hele sæsonen står nu på sæsonsiden, lige over box scoren. Resten af siden er uændret."
  },
  {

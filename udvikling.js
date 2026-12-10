@@ -18,6 +18,7 @@
     { id: 'REB', navn: 'Rebounds' }, { id: 'OREB', navn: 'Offensive rebounds' }, { id: 'DREB', navn: 'Defensive rebounds' },
     { id: 'AST', navn: 'Assists' }, { id: 'STL', navn: 'Steals' }, { id: 'BLK', navn: 'Blocks' },
     { id: 'TOV', navn: 'Boldtab', lavGod: true }, { id: 'PM', navn: '+/-', raa: true, fortegn: true },
+    { id: 'DIST', navn: 'Meter løbet', raa: true, hel: true },
   ];
   var num = function (x) { return x === null || x === undefined || x === '' || isNaN(Number(x)) ? null : Number(x); };
   var str = function (r) { var m = /^(\d)v\d$/.exec(r.format || ''); return m ? Number(m[1]) : 3; };
@@ -30,6 +31,7 @@
   var tal = function (v, s) {
     if (v === null || v === undefined) return '–';
     if (s.pct) return Math.round(v) + ' %';
+    if (s.hel) return Math.round(v).toLocaleString('da-DK');
     var t = Math.abs(v).toFixed(1).replace('.', ',');
     return s.fortegn ? (v > 0.04 ? '+' : v < -0.04 ? '−' : '') + t : (v < 0 ? '−' : '') + t;
   };
