@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-12T15:27|389cda6e48f0b68d">
+<meta name="d9-opdateret" content="2026-12-12T16:00|cea6db0eed828cbb">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -350,7 +350,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-12T15:27">12. dec. 2026 kl. 15:27</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-12T16:00">12. dec. 2026 kl. 16:00</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -481,9 +481,10 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 
   <section class="d9-card" id="season-card" aria-labelledby="season-h">
     <div><h2 id="season-h">Sæsonens priser og rekorder</h2>
-      <p class="d9-note">Regnet på alle 3v3- og 4v4-kampe, så tallene følger selv med, når nye kampe kommer ind. Af filtrene øverst gælder kun Sæson her: vælger man en sæson, er det den sæsons priser, rekorder og stimer. Alle priser gives pr. kamp, så det ikke afgør, hvem der var med flest gange. De bruger de samme tal som scouting-rapporten og kræver mindst 4 kampe med fuld box score. Hvordan hver pris findes, står under "Sådan tælles det". Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo og PER regnes ikke om; WPA i alt og de enkelte kurves WPA er heller ikke regnet om, men WPA pr. kamp er).</p></div>
+      <p class="d9-note">Regnet på alle 3v3- og 4v4-kampe, så tallene følger selv med, når nye kampe kommer ind. Af filtrene øverst gælder kun Sæson her: vælger man en sæson, er det den sæsons priser, rekorder og stimer. Alle priser gives pr. kamp, så det ikke afgør, hvem der var med flest gange. De bruger de samme tal som scouting-rapporten, og en pris kræver mindst 10 kampe (årets makkerpar: mindst 5 kampe sammen). Hvordan hver pris findes, står under "Sådan tælles det". Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo og PER regnes ikke om; WPA i alt og de enkelte kurves WPA er heller ikke regnet om, men WPA pr. kamp er).</p></div>
     <p class="d9-note" id="season-valgt" hidden></p>
     <div class="d9-fun-tiles" id="awards" data-source="player_games plays"></div>
+    <p class="d9-note" id="awards-none" hidden>Ingen priser endnu: en pris kræver mindst 10 kampe, og årets makkerpar mindst 5 kampe sammen.</p>
     <div class="d9-grid2" style="min-width:0">
       <div style="min-width:0"><h3 class="d9-sub3">Rekordbog</h3><div class="d9-scroll" id="records-table" data-source="player_games plays"></div></div>
       <div style="min-width:0"><h3 class="d9-sub3">Stimer</h3><div class="d9-scroll" id="streaks-table" data-source="player_games plays"></div></div>
@@ -556,7 +557,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 
   <section class="d9-card" id="nemesis-card" aria-labelledby="nem-h">
     <div><h2 id="nem-h">Nemesis og bedste makker</h2>
-      <p class="d9-note">Hvem dækker hvem, og hvem vinder duellen? Den, der står over for dig ved check ball, er din direkte modstander resten af sekvensen, indtil bolden er død igen. Point er regnet pr. 10 minutter med bolden i spil, mens I dækkede hinanden. I kolonnen "± ift. andre" er plus altid godt for den valgte spiller. Kun sekvenser, hvor det er sikkert, hvem der dækkede hvem, tæller (tjekket på video eller bekræftet af to uafhængige kig). Vælg 2v2 under Format for at få 12. okt. med. Par under 8 sekvenser er grå, og par under 3 sekvenser er skjult, indtil man trykker på knappen under tabellen.</p></div>
+      <p class="d9-note">Hvem dækker hvem, og hvem vinder duellen? Den, der står over for dig ved check ball, er din direkte modstander resten af sekvensen, indtil bolden er død igen. Point er regnet pr. 10 minutter med bolden i spil, mens I dækkede hinanden. I kolonnen "± ift. andre" er plus altid godt for den valgte spiller. "Skud pr. 10 min" viser, hvor tit angriberen kommer til afslutning mod netop den forsvarer (formatjusteret: 4 mod 4 regnet om til 3 mod 3), og "± skud" er forskellen til angriberens eget snit mod alle: plus = flere afslutninger end han plejer, minus = færre. I oversigten står den modstander, spilleren skyder mest og mindst imod (mindst 15 sekvenser mod hinanden). Kun sekvenser, hvor det er sikkert, hvem der dækkede hvem, tæller (tjekket på video eller bekræftet af to uafhængige kig). Vælg 2v2 under Format for at få 12. okt. med. Par under 8 sekvenser er grå, og par under 3 sekvenser er skjult, indtil man trykker på knappen under tabellen.</p></div>
     <div class="d9-scroll" id="nem-overview" data-source="matchups"></div>
     <div class="d9-controls" id="nem-controls">
       <label class="d9-field" for="d9-nem-player">Spiller<select id="d9-nem-player"></select></label>
@@ -811,7 +812,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
       </ul></div>
       <div class="d9-rule"><h3>Elo, priser og rekorder</h3><ul>
         <li>Elo pr. kamp: hver kamp giver hver spiller et Elo-skridt på 32 × M × (resultat − forventet) × andel af spilletiden. Forventet = 1 / (1 + 10^((modstandernes snit − holdets snit) / 400)) ud fra holdenes Elo pr. kamp før kampen, og M = ln(margin + 1) / ln 3 (1, når stillingen mangler). Elo pr. kamp = 1500 + 10 × summen af skridtene / antal kampe (mindst 3), så antallet af kampe hverken trækker op eller ned. Alle starter på 1500.</li>
-        <li>Alle priser og titler gives pr. kamp, ikke i alt, fordi ikke alle er med hver gang. MVP: PER, impact (justeret +/- og PIE) og sejrsprocent. Årets forsvarsspiller: steals og blocks pr. kamp plus, hvor få point de direkte modstandere scorede i Nemesis-tabellen i forhold til deres snit. Clutch Player: flest clutch-point pr. kamp med kendt stilling (mindst 3 kampe, få kampe trækkes mod snittet; ved lighed vinderkurve pr. kamp). Most Improved: størst stigning i PER fra første til anden halvdel af kampene (mindst 6 med fuld box score). Årets makkerpar: bedste sejrsprocent med mindst 4 kampe sammen.</li>
+        <li>Alle priser og titler gives pr. kamp, ikke i alt, fordi ikke alle er med hver gang. MVP: PER, impact (justeret +/- og PIE) og sejrsprocent. Årets forsvarsspiller: steals og blocks pr. kamp plus, hvor få point de direkte modstandere scorede i Nemesis-tabellen i forhold til deres snit. Clutch Player: flest clutch-point pr. kamp med kendt stilling (mindst 3 kampe, få kampe trækkes mod snittet; ved lighed vinderkurve pr. kamp). Most Improved: størst stigning i PER fra første til anden halvdel af kampene (mindst 6 med fuld box score). Årets makkerpar: bedste sejrsprocent med mindst 5 kampe sammen. For at få en pris skal man have spillet mindst 10 af de kampe, prisen gælder (på sæsonsiden: sæsonens kampe); det gælder også pristavlerne øverst på sæsonsiden. Makkerparret skal kun have de 5 kampe sammen.</li>
         <li>Rekorder og stimer går over alle 3v3- og 4v4-kampe; sejrsstimer går på tværs af spilledage. Kurve i træk tæller inden for én kamp.</li>
       </ul></div>
       <div class="d9-rule"><h3>Trioer og on/off</h3><ul>
@@ -860,7 +861,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 </div>
 
 
-<p class="d9-foot">Opdateret 12. dec. 2026 kl. 15:27 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 12. dec. 2026 kl. 16:00 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -869,6 +870,10 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 // flashes. Filters follow along between pages (site_shim.js keeps them in sessionStorage). Old links such as
 // /#elo-card still work: a hash that belongs to another page opens that page.
 (function () {
+  // 12 Dec 2026 (user: "tag hele fanen med sæsoner væk men gem lokalt så vi kan lægge om når sæsonen er færdig"): the season
+  // page is in the menu only when build_site.py finds the file dashboard/SAESON_FANE_TIL; without it ?side=saeson opens the
+  // front page. Everything else about the page stays in the code.
+  const SAESON_FANE = false; window.D9_SAESON_FANE = SAESON_FANE;
   const SIDER = [
     { id: 'forside', navn: 'Forside', kort: ['leaders', 'hl-card', 'boxscore'] },
     // 1 Dec 2026 (user: "klikke på sin spiller og der skal alt være med ... overordnede video, profil, heatmaps, ELO og al den
@@ -880,7 +885,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
     { id: 'spiller', skjult: true, navn: 'Min spiller', om: 'Alt om én spiller samlet: profil, video, avancerede tal, heatmaps, Elo, spillestil, nemesis og udvikling',
       kort: ['pc-page', 'scout-card', 'heat-card', 'elo-card', 'pc-adv', 'style-card', 'nemesis-card', 'boxscore'] },
     { id: 'spillere', navn: 'Spillere', om: 'Scouting report med video og spillestil', kort: ['scout-card', 'style-card'] },
-    { href: 'kampe/', navn: 'Kampene', om: 'Hver kamp kurv for kurv, videogennemgang af hver kamp fra alle spilledage og rekorder' },
+    { href: 'kampe/', navn: 'Kampene', om: 'Hver kamp kurv for kurv, videogennemgang af kampene fra de seneste 2 spilledage og rekorder' },
     // 10 Dec 2026 (user: "sæsoner ... Der skal være en side man kan gå ind og se på som opsummerer"): ?side=saeson&saeson=2026H2
     // 10 Dec 2026, later (user: "Sæsongennemgsng skal have alt det vi har ellers med udvikling, tabeller osv"): the season page
     // is the whole site for one season, in parts (DELE below). kort here is only the page's own two cards, so links to
@@ -894,7 +899,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
     { id: 'om', navn: 'Om tallene', om: 'Sådan tælles det, pålidelighed og datakvalitet', kort: ['rules-card', 'rel-card', 'games-card'] },
     { href: 'hold/', navn: 'Holdgenerator', om: 'Lav to lige hold af dem, der er mødt op' },
     { href: 'fantasy/', navn: 'Fantasy', om: 'Roto 8-cat og player rater' },
-  ];
+  ].filter((s) => SAESON_FANE || s.id !== 'saeson');
   const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props || {}); e.append(...kids); return e; };
   const store = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
   const egen = SIDER.filter((s) => s.id);
@@ -1404,7 +1409,7 @@ function advLine(rows, games, me) {
 // game, team size / 3 (4v4 x 4/3, 2v2 x 2/3). Every per-game counting number on the page is multiplied by it before
 // the average (WPA per game too); totals, single-game records, percentages, shares, minutes, +/-, Elo, PER and PIE are left alone.
 function fmtK(r) { const m = /^(\d)v\d$/.exec((r && r.format) || ''); return m ? Number(m[1]) / 3 : 1; }
-function records(rows) {
+function records(rows, min = 0) {      // min: games a player needs (the season page's awards, AW_MIN)
   const by = {};
   for (const r of rows) {
     const s = by[r.player] || (by[r.player] = { gp: 0, pts: 0, ptsF: 0, rebF: 0, ptsn: 0, won: 0, fgm: 0, fga: 0, p2m: 0, p2F: 0, p2n: 0, reb: 0, rebn: 0, mar: 0, marn: 0 });
@@ -1420,12 +1425,12 @@ function records(rows) {
   const top = (xs) => xs.sort((a, b) => b.v - a.v)[0] || null;
   const best = rows.filter((r) => r.PTS != null).sort((a, b) => Number(b.PTS) - Number(a.PTS))[0];
   const out = {
-    ppg: top(list.filter((s) => s.ptsn >= 2).map((s) => ({ ...s, gp: s.ptsn, v: s.ptsF / s.ptsn }))),
-    fg: top(list.filter((s) => s.fga >= 15).map((s) => ({ ...s, v: s.fgm / s.fga }))),
-    rpg: top(list.filter((s) => s.rebn >= 2).map((s) => ({ ...s, v: s.rebF / s.rebn }))),
-    margin: top(list.filter((s) => s.marn >= 3).map((s) => ({ ...s, gp: s.marn, v: s.mar / s.marn }))),
-    winpct: top(list.filter((s) => s.gp >= 3).map((s) => ({ ...s, v: s.won / s.gp }))),
-    twos: top(list.filter((s) => s.p2n >= 3).map((s) => ({ ...s, v: s.p2F / s.p2n }))),          // per game (user, 6 Nov)
+    ppg: top(list.filter((s) => s.ptsn >= Math.max(2, min)).map((s) => ({ ...s, gp: s.ptsn, v: s.ptsF / s.ptsn }))),
+    fg: top(list.filter((s) => s.fga >= 15 && s.gp >= min).map((s) => ({ ...s, v: s.fgm / s.fga }))),
+    rpg: top(list.filter((s) => s.rebn >= Math.max(2, min)).map((s) => ({ ...s, v: s.rebF / s.rebn }))),
+    margin: top(list.filter((s) => s.marn >= Math.max(3, min)).map((s) => ({ ...s, gp: s.marn, v: s.mar / s.marn }))),
+    winpct: top(list.filter((s) => s.gp >= Math.max(3, min)).map((s) => ({ ...s, v: s.won / s.gp }))),
+    twos: top(list.filter((s) => s.p2n >= Math.max(3, min)).map((s) => ({ ...s, v: s.p2F / s.p2n }))),          // per game (user, 6 Nov)
   };
   const vals = {};
   if (out.ppg) Object.assign(vals, { 'ppg.player': out.ppg.player, 'ppg.value': r1(out.ppg.v), 'ppg.gp': out.ppg.gp });
@@ -2689,12 +2694,13 @@ nemSel.addEventListener('change', () => dash.setParams({ nemPlayer: nemSel.value
 nemBox.addEventListener('click', (e) => { const b = e.target.closest('button[data-player]'); if (b) dash.setParams({ nemPlayer: b.dataset.player }); });
 const per10 = (pts, sec) => (sec > 0 ? (pts / sec) * 600 : null);
 const sgn = (x) => (x === null ? '–' : (Math.round(x * 10) > 0 ? '+' : Math.round(x * 10) < 0 ? '−' : '') + Math.abs(x).toFixed(1));
-function nemPairs(rows) {
+function nemPairs(rows, gK) {      // gK: game_id -> format factor, for the format-adjusted shots (fgaF)
   const by = new Map();
   for (const r of rows) {
     const k = r.player + '|' + r.defender;
-    const q = by.get(k) || { att: r.player, def: r.defender, sec: 0, seqs: 0, pts: 0, fgm: 0, fga: 0 };
+    const q = by.get(k) || { att: r.player, def: r.defender, sec: 0, seqs: 0, pts: 0, fgm: 0, fga: 0, fgaF: 0 };
     q.sec += Number(r.sec) || 0; q.seqs += Number(r.seqs) || 0; q.pts += Number(r.pts) || 0; q.fgm += Number(r.fgm) || 0; q.fga += Number(r.fga) || 0;
+    q.fgaF += (Number(r.fga) || 0) * ((gK && gK.get(r.game_id)) || 1);
     by.set(k, q);
   }
   return [...by.values()];
@@ -2778,7 +2784,12 @@ function drawNemesis(sel) {
   const M = dset('matchups');
   if (M.status !== 'ok') { if (M.status === 'error') [nemBox, nemOff, nemDef].forEach((el) => failLine(el, 'Failed to load')); return; }
   const ids = new Set(sel.games.map((g) => g.game_id));
-  const pairs = nemPairs(M.data.filter((r) => ids.has(r.game_id)));
+  const pairs = nemPairs(M.data.filter((r) => ids.has(r.game_id)), new Map(sel.games.map((g) => [g.game_id, fmtK(g)])));
+  // 12 Dec 2026 (user: "I nemesis tabellen skal man også kunne se om man kommer til flere eller færre afslutninger alt efter
+  // hvem man står overfor"): shots per 10 min against each direct opponent, format-adjusted, and the difference to the
+  // attacker's own rate against everybody. The sign is literal: plus = more shots than his usual, minus = fewer.
+  const shotOwn = (p) => { const t = pairs.filter((o) => o.att === p).reduce((a, o) => ({ sec: a.sec + o.sec, f: a.f + o.fgaF }), { sec: 0, f: 0 }); return per10(t.f, t.sec); };
+  const shotVs = (p) => { const own = shotOwn(p); return pairs.filter((o) => o.att === p && o.seqs >= NEM_SEQ && own !== null).map((o) => ({ opp: o.def, r: per10(o.fgaF, o.sec), d: per10(o.fgaF, o.sec) - own })).sort((a, b) => b.d - a.d); };
   const mins = {}; for (const q of pairs) mins[q.att] = (mins[q.att] || 0) + q.sec;
   const players = Object.keys(mins).sort((a, b) => mins[b] - mins[a] || a.localeCompare(b, 'da'));
   $('#nem-controls').hidden = $('#nem-detail').hidden = nemHead.hidden = !players.length;
@@ -2786,7 +2797,7 @@ function drawNemesis(sel) {
   const want = sel.p.nemPlayer, x = players.includes(want) ? want : players[0];
   // overview: everybody's nemesis and favourite opponent
   const ov = document.createElement('table'); const hr = ov.createTHead().insertRow();
-  ['Spiller', 'Min', 'Nemesis', 'Yndlingsmodstander', 'Bedste makker'].forEach((l, i) => { const t = document.createElement('th'); t.scope = 'col'; t.textContent = l; if (i > 1) t.style.textAlign = 'left'; hr.append(t); });
+  ['Spiller', 'Min', 'Nemesis', 'Yndlingsmodstander', 'Flest / færrest skud mod', 'Bedste makker'].forEach((l, i) => { const t = document.createElement('th'); t.scope = 'col'; t.textContent = l; if (i > 1) t.style.textAlign = 'left'; hr.append(t); });
   const tb = ov.createTBody();
   for (const p of players.slice().sort((a, b) => a.localeCompare(b, 'da'))) {
     const n = nemesisOf(headToHead(pairs, p));
@@ -2797,6 +2808,8 @@ function drawNemesis(sel) {
     t0.append(b); tr.append(t0);
     tr.insertCell().textContent = (mins[p] / 60).toFixed(1);
     for (const o of [n.nem, n.fav]) { const td = tr.insertCell(); td.style.textAlign = 'left'; td.classList.add('nem-txt'); td.textContent = o ? duel(o) : '–'; if (!o) td.classList.add('na'); }
+    { const sv = shotVs(p), td = tr.insertCell(); td.style.textAlign = 'left'; td.classList.add('nem-txt');
+      if (sv.length >= 2) td.textContent = sv[0].opp + ' (' + sgn(sv[0].d) + ') / ' + sv[sv.length - 1].opp + ' (' + sgn(sv[sv.length - 1].d) + ')'; else { td.textContent = '–'; td.classList.add('na'); } }
     { const mb = makBest(makRows(sel, p)), td = tr.insertCell(); td.style.textAlign = 'left'; td.textContent = mb && mb.d > 0 ? mb.n + ' (PER ' + makDa(mb.a.per) + ' mod ' + makDa(mb.o.per) + ', ' + mb.a.n + ' k.)' : '–'; if (!(mb && mb.d > 0)) td.className = 'na'; }
   }
   nemBox.replaceChildren(ov);
@@ -2808,23 +2821,27 @@ function drawNemesis(sel) {
   const say = (label, o) => { const s = document.createElement('span'); s.append(label + ': '); const bb = document.createElement('b'); bb.textContent = o.opp; s.append(bb, ' – ' + x + ' ' + o.mine + ' point, ' + o.opp + ' ' + o.his + ' på ' + o.seqs + ' sekvenser (' + (o.sec / 60).toFixed(1) + ' min) mod hinanden. '); return s; };
   if (n.nem) parts.push(say('Nemesis', n.nem)); else parts.push(document.createTextNode('Ingen nemesis endnu (mindst ' + NEM_SEQ + ' sekvenser mod hinanden og mindst ' + NEM_PTS + ' point bagud). '));
   if (n.fav) parts.push(say('Yndlingsmodstander', n.fav));
+  { const sv = shotVs(x), own = shotOwn(x);
+    if (sv.length >= 2) { const a = sv[0], b = sv[sv.length - 1], s = document.createElement('span'), b1 = document.createElement('b'), b2 = document.createElement('b'); b1.textContent = a.opp; b2.textContent = b.opp;
+      s.append('Afslutninger: ' + x + ' skyder ' + own.toFixed(1) + ' gange pr. 10 min i snit; flest mod ', b1, ' (' + a.r.toFixed(1) + ') og færrest mod ', b2, ' (' + b.r.toFixed(1) + '). '); parts.push(s); } }
   nemHead.replaceChildren(...parts);
   // offence: x attacks; delta = x's rate against him minus what he allows others
   const sum = (xs) => xs.reduce((t, q) => ({ sec: t.sec + q.sec, pts: t.pts + q.pts }), { sec: 0, pts: 0 });
   const line = (opp, q, base, flip) => {
     const rate = per10(q.pts, q.sec), b = base.sec > 0 ? per10(base.pts, base.sec) : null;
     const d = rate === null || b === null ? null : flip ? b - rate : rate - b;
-    return { sec: q.sec, seqs: q.seqs, cells: [opp, String(q.seqs), (q.sec / 60).toFixed(1), String(q.pts), q.fgm + '–' + q.fga, rate === null ? '–' : rate.toFixed(1), sgn(d)] };
+    const sr = per10(q.fgaF, q.sec), own = shotOwn(q.att), sd = sr === null || own === null ? null : sr - own;      // the attacker's shots here against his own usual
+    return { sec: q.sec, seqs: q.seqs, cells: [opp, String(q.seqs), (q.sec / 60).toFixed(1), String(q.pts), q.fgm + '–' + q.fga, rate === null ? '–' : rate.toFixed(1), sgn(d), sr === null ? '–' : sr.toFixed(1), sgn(sd)] };
   };
   const byMin = (a, b) => b.seqs - a.seqs || b.sec - a.sec;
   const off = pairs.filter((q) => q.att === x).map((q) => line(q.def, q, sum(pairs.filter((o) => o.def === q.def && o.att !== x)), false)).sort(byMin);
   const def = pairs.filter((q) => q.def === x).map((q) => line(q.att, q, sum(pairs.filter((o) => o.att === q.att && o.def !== x)), true)).sort(byMin);
-  const tot = (qs) => { const t = qs.reduce((a, q) => ({ sec: a.sec + q.sec, seqs: a.seqs + q.seqs, pts: a.pts + q.pts, fgm: a.fgm + q.fgm, fga: a.fga + q.fga }), { sec: 0, seqs: 0, pts: 0, fgm: 0, fga: 0 });
-    const r = per10(t.pts, t.sec); return ['I alt', String(t.seqs), (t.sec / 60).toFixed(1), String(t.pts), t.fgm + '–' + t.fga, r === null ? '–' : r.toFixed(1), '']; };
+  const tot = (qs) => { const t = qs.reduce((a, q) => ({ sec: a.sec + q.sec, seqs: a.seqs + q.seqs, pts: a.pts + q.pts, fgm: a.fgm + q.fgm, fga: a.fga + q.fga, f: a.f + q.fgaF }), { sec: 0, seqs: 0, pts: 0, fgm: 0, fga: 0, f: 0 });
+    const r = per10(t.pts, t.sec), sr = per10(t.f, t.sec); return ['I alt', String(t.seqs), (t.sec / 60).toFixed(1), String(t.pts), t.fgm + '–' + t.fga, r === null ? '–' : r.toFixed(1), '', sr === null ? '–' : sr.toFixed(1), '']; };
   $('#nem-off-h').textContent = 'Når ' + x + ' angriber';
   $('#nem-def-h').textContent = 'Når ' + x + ' forsvarer';
-  nemOff.replaceChildren(nemTable(off, ['Forsvarer', 'Sekv.', 'Min', 'Point', 'FGM–FGA', 'Pr. 10 min', '± ift. andre'], tot(pairs.filter((q) => q.att === x)), 'off', $('#nem-off-more')));
-  nemDef.replaceChildren(nemTable(def, ['Angriber', 'Sekv.', 'Min', 'Point imod', 'FGM–FGA', 'Pr. 10 min', '± ift. andre'], tot(pairs.filter((q) => q.def === x)), 'def', $('#nem-def-more')));
+  nemOff.replaceChildren(nemTable(off, ['Forsvarer', 'Sekv.', 'Min', 'Point', 'FGM–FGA', 'Point pr. 10 min', '± ift. andre', 'Skud pr. 10 min', '± skud'], tot(pairs.filter((q) => q.att === x)), 'off', $('#nem-off-more')));
+  nemDef.replaceChildren(nemTable(def, ['Angriber', 'Sekv.', 'Min', 'Point imod', 'FGM–FGA', 'Point pr. 10 min', '± ift. andre', 'Skud pr. 10 min', '± skud'], tot(pairs.filter((q) => q.def === x)), 'def', $('#nem-def-more')));
 }
 
 // ---------- play types and tendencies (dataset 'plays') ----------
@@ -3179,6 +3196,9 @@ function drawFun(sel) {
 // comparison is the active player whose traits point the same way as the player's z-scores (cosine similarity); the
 // best fits are placed first and each NBA player is used once.
 const SCOUT_FORMATS = ['3v3', '4v4'], SCOUT_MIN = 4;
+// 12 Dec 2026 (user: "Man skal desuden have spillet mindst 10 kampe for at kvalificere sig til en sæson pris. Makkerpar er
+// okay med 5 sammen"): an award needs 10 games among the games it covers; the pair of the year needs 5 games together.
+const AW_MIN = 10, DUO_MIN = 5;
 const dk = (x, d = 1) => x.toFixed(d).replace('.', ',');
 const nOf = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 const sgnDk = (x) => sgn(x).replace('.', ','), duelDk = (o) => o.opp + ' (' + o.mine + '–' + o.his + ', ' + o.seqs + ' sekv.)';
@@ -4345,7 +4365,7 @@ function recordBook(scope, plays) {
   return { recs, streaks };
 }
 function drawSeason(scope, to) {      // to: { awards, recs, streaks, ended } for the season page; otherwise the awards card's own boxes
-  const S = scoutAll(scope), X = seasonAll(scope), Q = S.Q, z = (s, f) => s.z[f] || 0;
+  const S = scoutAll(scope), X = seasonAll(scope), Q = S.Q.filter((s) => s.gp >= AW_MIN), z = (s, f) => s.z[f] || 0;
   const rankBy = (score, ok = () => true) => Q.filter(ok).map((s) => ({ s, v: score(s) })).sort((a, b) => b.v - a.v || a.s.p.localeCompare(b.s.p, 'da'));
   const tiles = [];
   const tile = (lbl, big, sub, more) => tiles.push(el('div', { className: 'd9-tile' }, el('span', { className: 'lbl', textContent: lbl }), el('span', { className: 'big', textContent: big }),
@@ -4372,7 +4392,7 @@ function drawSeason(scope, to) {      // to: { awards, recs, streaks, ended } fo
   }
   mip.sort((x, y) => y.v - x.v);
   if (mip.length && mip[0].v > 0) tile('Most Improved', mip[0].s.p, 'PER fra ' + dk(mip[0].a) + ' til ' + dk(mip[0].b) + ' (første og anden halvdel af kampene)', next(mip));
-  const duo = duos(scope.rows).filter((q) => q.games >= 4).sort((a, b) => b.winpct - a.winpct || b.games - a.games || a.pair.localeCompare(b.pair, 'da'));
+  const duo = duos(scope.rows).filter((q) => q.games >= DUO_MIN).sort((a, b) => b.winpct - a.winpct || b.games - a.games || a.pair.localeCompare(b.pair, 'da'));
   const tied = duo.filter((q, i) => i && q.winpct === duo[0].winpct && q.games === duo[0].games);
   if (duo.length) tile('Årets makkerpar', duo[0].pair, duo[0].wins + ' sejre i ' + duo[0].games + ' kampe sammen',
     tied.length ? 'Delt med ' + og(tied.map((q) => q.pair)) : duo[1] ? 'Nr. 2: ' + duo[1].pair + ' (' + duo[1].wins + ' af ' + duo[1].games + ')' : '');
@@ -4477,8 +4497,8 @@ if (ssnChips) ssnChips.addEventListener('click', (e) => {
   if (document.documentElement.dataset.side === 'saeson') { try { history.replaceState(null, '', ssnHref(b.dataset.ssn, document.documentElement.dataset.del)); } catch (err) {} }
   dash.setParams({ saesonSide: b.dataset.ssn });
 });
-// rankings need a minimum number of games: the scouting report's 4, or half of the most anybody has while the season is young
-const ssnMin = (rows) => { const gp = new Map(); for (const r of rows) gp.set(r.player, (gp.get(r.player) || 0) + 1); return Math.max(1, Math.min(SCOUT_MIN, Math.round(Math.max(0, ...gp.values()) / 2))); };
+// rankings need a minimum number of games: the awards' 10 (AW_MIN, 12 Dec 2026), or half of the most anybody has while the season is young
+const ssnMin = (rows) => { const gp = new Map(); for (const r of rows) gp.set(r.player, (gp.get(r.player) || 0) + 1); return Math.max(1, Math.min(AW_MIN, Math.round(Math.max(0, ...gp.values()) / 2))); };
 function ssnFacts(sc) {
   const dates = [...new Set(sc.games.map((g) => g.date))].sort(), players = new Set(sc.rows.map((r) => r.player));
   let fgm = 0, fga = 0, p2a = 0, fgaL = 0;
@@ -4588,8 +4608,8 @@ function drawSaeson() {
   // 5. awards, records and streaks: the awards card's own code on the season's games
   const awards = el('div', { className: 'd9-fun-tiles' }), recs = scroll(), streaks = scroll();
   const nA = drawSeason(sc, { awards, recs, streaks, ended: !live });
-  out2.push(blok('Sæsonens priser', nA ? awards : note('Priserne kræver mindst ' + SCOUT_MIN + ' kampe med fuld box score, og det har ingen i denne sæson endnu.'),
-    note('Fundet som i kortet "Sæsonens priser og rekorder", men kun på denne sæsons kampe: pr. kamp og med mindst ' + SCOUT_MIN + ' kampe med fuld box score.')));
+  out2.push(blok('Sæsonens priser', nA ? awards : note('En pris kræver mindst ' + AW_MIN + ' kampe i sæsonen (årets makkerpar: ' + DUO_MIN + ' kampe sammen), og det har ingen i denne sæson endnu.'),
+    note('Fundet som i kortet "Sæsonens priser og rekorder", men kun på denne sæsons kampe: pr. kamp, og kun spillere med mindst ' + AW_MIN + ' kampe i sæsonen kan få en pris. Årets makkerpar kræver ' + DUO_MIN + ' kampe sammen.')));
   const g2 = el('div', { className: 'd9-grid2' }, blok('Rekordbog', recs), blok('Stimer', streaks)); g2.style.minWidth = '0'; for (const k of g2.children) k.style.minWidth = '0';
   out2.push(g2);
 
@@ -4657,7 +4677,8 @@ function drawSeasonCards() {
   // 10 Dec 2026: with a season chosen in the top filter the awards, records and streaks are that season's; Elo runs on
   // through every game and is not reset between seasons
   const ssn = seasonValid(P().season, scope.allGames), note = $('#season-valgt');
-  drawSeason(ssn ? seasonScope(ssn) : scope); drawElo(scope);
+  const nAw = drawSeason(ssn ? seasonScope(ssn) : scope), ingen = $('#awards-none'); drawElo(scope);
+  if (ingen) ingen.hidden = nAw > 0;
   if (note) { note.hidden = !ssn; note.textContent = ssn ? 'Viser sæson ' + seasonName(ssn) + ' (valgt i filteret øverst). Vælg "Alle sæsoner" for priser og rekorder over alle kampe.' : ''; }
 }
 
@@ -4709,7 +4730,7 @@ function drawAll() {
   // være for hele sæsonen"): the six tiles in #leaders count the latest 3 game days among the games shown; on the season page,
   // where sel is the whole season, they count the season. Every other [data-k] user keeps the full selection.
   const leadDates = [...new Set(sel.games.map((g) => g.date))].sort(), leadLast = new Set(leadDates.slice(-3));
-  const leadVals = ssnPage() ? vals : records(sel.rows.filter((r) => leadLast.has(r.date)));
+  const leadVals = ssnPage() ? records(sel.rows, AW_MIN) : records(sel.rows.filter((r) => leadLast.has(r.date)));      // 12 Dec: a season award needs AW_MIN games
   vals['ov.games'] = sel.games.length;
   vals['ov.days'] = new Set(sel.games.map((g) => g.date)).size;
   vals['ov.players'] = new Set(sel.rows.map((r) => r.player)).size;
@@ -4726,15 +4747,18 @@ function drawAll() {
   safe(funTable, () => Object.assign(vals, drawFun(sel)));
   setK(vals);
   const leadBox = $('#leaders'), leadNote = $('#leaders-note');
-  if (leadBox && !ssnPage()) leadBox.querySelectorAll('[data-k]').forEach((x) => { const v = leadVals[x.dataset.k]; x.textContent = v === undefined || v === null || v === '' ? '–' : String(v); });
+  if (leadBox) leadBox.querySelectorAll('[data-k]').forEach((x) => { const v = leadVals[x.dataset.k]; x.textContent = v === undefined || v === null || v === '' ? '–' : String(v); });
+  if (leadBox) leadBox.querySelectorAll('.lbl').forEach((x) => { if (!x.dataset.std) x.dataset.std = x.textContent;      // the season page's tiles say their own minimum (AW_MIN games)
+    x.textContent = ssnPage() ? x.dataset.std.replace(/min\. \d+ kampe/, 'min. ' + AW_MIN + ' kampe').replace(/(min\. \d+ forsøg)/, '$1 og ' + AW_MIN + ' kampe') : x.dataset.std; });
   if (leadNote) {
     const navn = new Map(sel.games.map((g) => [g.date, g.session])), dage = [...leadLast].sort().map((d) => navn.get(d) || d);
     const liste = dage.length > 1 ? dage.slice(0, -1).join(', ') + ' og ' + dage[dage.length - 1] : dage[0] || '';
-    if (ssnPage()) leadNote.replaceChildren('Priserne herunder gælder hele sæsonen ' + seasonName(sel.season) + '.');
+    if (ssnPage()) leadNote.replaceChildren('Priserne herunder gælder hele sæsonen ' + seasonName(sel.season) + ' og kræver mindst ' + AW_MIN + ' kampe i sæsonen.');
     else if (!dage.length) leadNote.replaceChildren();
     else {
       const a = document.createElement('a'); a.href = ssnHref(seasonOf([...leadLast].sort().pop())); a.textContent = 'sæsonsiden';
-      leadNote.replaceChildren(leadDates.length > 3 ? 'Priserne herunder gælder de seneste 3 spilledage: ' + liste + '. Hele sæsonen står på ' : 'Priserne herunder gælder ' + (dage.length === 1 ? 'spilledagen ' : 'spilledagene ') + liste + '. Hele sæsonen står på ', a, '.');
+      const tekst = leadDates.length > 3 ? 'Priserne herunder gælder de seneste 3 spilledage: ' + liste + '.' : 'Priserne herunder gælder ' + (dage.length === 1 ? 'spilledagen ' : 'spilledagene ') + liste + '.';
+      leadNote.replaceChildren(...(window.D9_SAESON_FANE === false ? [tekst] : [tekst + ' Hele sæsonen står på ', a, '.']));      // 12 Dec 2026: no link while the season page is off the site
     }
     leadNote.hidden = !leadNote.childNodes.length;
   }
@@ -4944,6 +4968,6 @@ dash.onData(drawAll);
   synk();
 })();
 </script>
-<script src="forside.js?v=20261212"></script>
+<script src="forside.js?v=20261212b"></script>
 </body>
 </html>
