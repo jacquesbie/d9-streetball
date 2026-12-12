@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>D9 Fantasy</title>
+<title>Fantasy · D9 Streetball Stats</title>
 <meta name="description" content="Roto 8-cat og player rater med z-scores, regnet ud fra D9 Streetball-stats.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,14 +118,14 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     <label class="d9-field">Fra<select id="from"></select></label>
     <label class="d9-field">Til<select id="to"></select></label>
     <div class="d9-field">Periode<div class="d9-chips" id="presets">
-      <button class="d9-chip" data-preset="all">Hele sæsonen</button>
+      <button class="d9-chip" data-preset="all">Alle spilledage</button>
       <button class="d9-chip" data-preset="last3">Seneste 3 spilledage</button>
       <button class="d9-chip" data-preset="last">Seneste spilledag</button>
     </div></div>
     <div class="d9-field">Format<div class="d9-chips" id="formats"></div></div>
     <div class="d9-field">Tal<div class="d9-chips" id="basis">
       <button class="d9-chip" data-basis="total">I alt</button>
-      <button class="d9-chip" data-basis="kamp">Pr. kamp</button>
+      <button class="d9-chip" data-basis="kamp">Pr. kamp, formatjusteret</button>
     </div></div>
     <label class="d9-field">Min. kampe<input id="min" type="number" min="1" step="1" value="1"></label>
     <div class="d9-field">Kategorier<div class="d9-chips" id="cats"></div></div>
@@ -152,19 +152,16 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     <summary>Sådan regnes det</summary>
     <ul>
       <li><b>Roto:</b> Hver spiller er sit eget hold. I hver kategori får den bedste lige så mange point, som der er spillere, og den dårligste får 1.
-        Ved lige stilling deles pointene. I TO er færrest turnovers bedst. Summen af kategorierne er stillingen.</li>
+        Ved lige stilling deles pointene. I TO (turnovers) er færrest bedst. Summen af kategorierne er stillingen.</li>
       <li><b>Player rater:</b> z-score = (spillerens tal − gennemsnittet) ÷ spredningen blandt spillerne i perioden.
         0 er gennemsnitligt, +1 er en hel spredning bedre end snittet. Turnovers vendes, så få turnovers giver plus.
         Total er summen af kategorierne.</li>
       <li><b>FG% vægtes med antal skud:</b> værdien er scoringer − (alles FG% × spillerens skudforsøg). En spiller, der rammer
         5 af 5, slår derfor ikke en, der rammer 30 af 60 i en bedre procent end snittet.</li>
-      <li><b>I alt / Pr. kamp:</b> "I alt" lægger alle kampene i perioden sammen og belønner også at møde op. "Pr. kamp" er
-        snittet over de kampe, hvor tallet blev målt.</li>
+      <li><b>I alt / Pr. kamp:</b> "I alt" lægger alle kampene i perioden sammen og belønner også at møde op. "Pr. kamp" er snittet over de kampe, hvor tallet blev målt, og er formatjusteret som på forsiden: tal fra 4v4 ganges med 4/3 (2v2 med 2/3), så alle kampe tæller som 3v3. "I alt" er de rå tal.</li>
       <li><b>Manglende tal</b> vises som –. Er en kategori ikke målt i en spillers kampe (fx steals og blocks i en kamp, der ikke er gennemgået), tæller
         den som gennemsnit: 0 i z-score og midt i feltet i roto. Kategorier, som ingen har tal for i perioden, er slået fra.</li>
-      <li><b>Automatisk:</b> Siden henter tallene fra forsiden, hver gang den åbnes, så nye kampe kommer med efter
-        <code>./deploy.sh</code>. Steals, blocks og turnovers kommer med af sig selv, når stats-siden får felterne
-        <code>STL</code>, <code>BLK</code> og <code>TOV</code>.</li>
+      <li><b>Automatisk:</b> Siden henter tallene fra forsiden, hver gang den åbnes, så nye kampe kommer med af sig selv.</li>
     </ul>
   </details>
 
@@ -363,20 +360,24 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
 
   // ---------- numbers ----------
 
+  // Same factor as the front page's fmtK: numbers from 4v4 count × 4/3, from 2v2 × 2/3 (as if every game were 3v3).
+  const fmtK = (r) => { const m = /^(\d)v\d$/.exec(r.format || ''); return m ? Number(m[1]) / 3 : 1; };
+
   function aggregate(rows) {
     const by = new Map();
     for (const r of rows) {
       let p = by.get(r.player);
-      if (!p) by.set(r.player, (p = { name: r.player, gp: 0, t: Object.fromEntries(CATS.map((c) => [c.id, { sum: 0, n: 0, m: 0, a: 0 }])) }));
+      if (!p) by.set(r.player, (p = { name: r.player, gp: 0, t: Object.fromEntries(CATS.map((c) => [c.id, { sum: 0, fs: 0, n: 0, m: 0, a: 0, fm: 0, fa: 0 }])) }));
       if (measured(r)) p.gp += 1;
+      const fk = fmtK(r);
       for (const c of CATS) {
         const t = p.t[c.id];
         if (c.ratio) {
           const fm = num(r.FGM), fa = num(r.FGA);
-          if (fm != null && fa != null) { t.m += fm; t.a += fa; t.n += 1; }
+          if (fm != null && fa != null) { t.m += fm; t.a += fa; t.fm += fm * fk; t.fa += fa * fk; t.n += 1; }
         } else {
           const v = catValue(r, c);
-          if (v != null) { t.sum += v; t.n += 1; }
+          if (v != null) { t.sum += v; t.fs += v * fk; t.n += 1; }
         }
       }
     }
@@ -387,9 +388,9 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
   // One player's number in a category for the chosen basis; null when it was never measured in their games.
   function scaled(t, c) {
     if (!t.n) return null;
-    const k = S.basis === 'kamp' ? 1 / t.n : 1;
-    if (c.ratio) return t.a > 0 ? { v: t.m / t.a, m: t.m * k, a: t.a * k, rm: t.m, ra: t.a } : null;
-    return { v: t.sum * k, sum: t.sum, n: t.n };
+    const kamp = S.basis === 'kamp';   // per game = format-adjusted, as on the front page (12 Dec 2026)
+    if (c.ratio) return t.a > 0 ? { v: t.m / t.a, m: kamp ? t.fm / t.n : t.m, a: kamp ? t.fa / t.n : t.a, rm: t.m, ra: t.a } : null;
+    return { v: kamp ? t.fs / t.n : t.sum, sum: t.sum, n: t.n };
   }
 
   // Roto points: best gets N, worst 1, ties share. A player without a number counts as the median, so it lands
@@ -578,8 +579,8 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     $('#rater-note').textContent = `z-score pr. kategori øverst og tallet nederst. Blå er bedre end snittet, rød dårligere. Sammenlignet med de ${pool.length} spillere med mindst ${S.min} ${S.min === 1 ? 'kamp' : 'kampe'} i perioden.` + offNote;
     const out = players.filter((pl) => pl.gp < S.min).map((pl) => `${pl.name} (${pl.gp})`);
     $('#rater-out').textContent = out.length ? `Under ${S.min} kampe: ${out.join(', ')}.` : '';
-    $('#foot').textContent = [UPDATED && `Stats opdateret ${UPDATED}`, `hentet fra forsiden kl. ${LOADED}`,
-      'spillerpoint og rebounds er automatisk bedste bud fra kameraet'].filter(Boolean).join(' · ');
+    $('#foot').textContent = [UPDATED && `Tal opdateret ${UPDATED}`, `hentet fra forsiden kl. ${LOADED}`,
+      'alle kurve er tjekket i videoen'].filter(Boolean).join(' · ');
 
     drawRoto(entries, shown, active);
     drawRater(pool, shown, active);

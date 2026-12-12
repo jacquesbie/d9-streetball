@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>D9 Kampene</title>
+<title>Kampene · D9 Streetball Stats</title>
 <meta name="description" content="Kampene i D9 Streetball: stillingen undervejs kurv for kurv, vinderchance, føringsskift, runs og comebacks, holdenes tal mod hinanden og hvad der afgør kampene.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -257,7 +257,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     <div class="km-two">
       <div><h3 class="d9-sub">Hold mod hold</h3><div class="km-cmp" id="game-cmp"></div></div>
       <div><h3 class="d9-sub">Spillerne og Game Score</h3><p class="km-potg-line" id="game-potg"></p><div class="km-scroll" id="game-scorers"></div>
-        <p class="d9-note" id="game-gs-note">Game Score samler en spillers kamp i ét tal: point + 0,4 × kurve − 0,7 × skud + 0,7 × offensive rebounds + 0,3 × defensive rebounds + steals + 0,7 × assists + 0,7 × blokke − boldtab. Kampens spiller er den med kampens højeste Game Score; står to lige, går den til vinderholdet.</p></div>
+        <p class="d9-note" id="game-gs-note">Game Score samler en spillers kamp i ét tal: point + 0,4 × kurve − 0,7 × skud + 0,7 × offensive rebounds + 0,3 × defensive rebounds + steals + 0,7 × assists + 0,7 × blocks − turnovers. Kampens spiller er den med kampens højeste Game Score; står to lige, går den til vinderholdet.</p></div>
     </div>
     <div id="court-block" style="display:grid; gap: var(--gap-sm)">
       <h3 class="d9-sub">Hvor på banen</h3>
@@ -299,13 +299,13 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
   <details class="d9-card d9-how" id="how" hidden>
     <summary>Sådan er tallene regnet</summary>
     <ul>
-      <li>Hvor på banen: hvert skud, hver assist og hver rebound er tegnet, hvor sporingen placerede det (de samme rækker som "Hvor på banen" på stats-siden). Steals, blokke og boldtab er de samme, som tæller i box score, tegnet dér hvor sporingen havde spilleren på det tidspunkt, videogennemgangen angiver; de få uden tidspunkt eller spor er ikke tegnet. 1 eller 2 point følger den sorte linje, så et mærke kan stå lidt på den forkerte side af buen. Hver spiller har samme farve i alle kampe og to bogstaver i mærket.</li>
+      <li>Hvor på banen: hvert skud, hver assist og hver rebound er tegnet, hvor sporingen placerede det (de samme rækker som "Hvor på banen" på stats-siden). Steals, blocks og turnovers er de samme, som tæller i box score, tegnet dér hvor sporingen havde spilleren på det tidspunkt, videogennemgangen angiver; de få uden tidspunkt eller spor er ikke tegnet. 1 eller 2 point følger den sorte linje, så et mærke kan stå lidt på den forkerte side af buen. Hver spiller har samme farve i alle kampe og to bogstaver i mærket.</li>
       <li>Siden læser de samme tal som forsiden, hver gang den åbnes. Stillingen undervejs bygger på de kurve, der er tjekket i videoen, i den rækkefølge de faldt.</li>
       <li>Enkelte kampe har en anden slutstilling i videoen end den, I selv talte (2'ere er målt mod den sorte linje, og et par kurve kan ikke ses). Resultatet øverst er jeres; grafen følger videoen, og det står under kampen, når de to afviger.</li>
       <li>Føringsskift: føringen går fra det ene hold til det andet. Lige: stillingen bliver uafgjort efter 0–0. Run: point i træk uden kurv imod. Comeback: det største antal point, vinderne var bagud. Tørke: længste tid, et hold gik uden at score.</li>
       <li>Vinderchance: næste kurv går til hvert hold med lige stor chance og er en 2'er med sæsonens andel af 2'ere, indtil et hold når slutscoren. Det er samme model som WPA på forsiden og kender hverken spillere eller form.</li>
       <li>Hold mod hold er summen af spillernes box score. Skud og rebounds bygger på sporingen og videogennemgangen og er mindre sikre end kurvene.</li>
-      <li>Hvad afgør kampene: få kampe giver store udsving, så læs tallene som en retning og ikke som en regel. Skud-% og assists følger næsten af sig selv med flest kurve; rebounds, steals, boldtab og hvem der scorer først siger mere om, hvad der kommer før sejren.</li>
+      <li>Hvad afgør kampene: få kampe giver store udsving, så læs tallene som en retning og ikke som en regel. Skud-% og assists følger næsten af sig selv med flest kurve; rebounds, steals, turnovers og hvem der scorer først siger mere om, hvad der kommer før sejren.</li>
     </ul>
   </details>
 
@@ -463,8 +463,9 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     const fmts = [...new Set(GAMES.map((m) => m.g.format))].sort();
     FMT = new Set(fmts.filter((f) => FORMAT_DEFAULT.includes(f))); if (!FMT.size) FMT = new Set(fmts);
     const days = new Set(GAMES.map((m) => m.g.date)).size;
-    $('#take').textContent = GAMES.length + ' kampe på ' + days + ' spilledage. Se, hvordan hver kamp udviklede sig kurv for kurv, og hvad der går igen i de kampe, der bliver vundet.';
-    $('#foot').textContent = (up ? 'Tal opdateret ' + up[1] + ' · ' : '') + 'Alle kurve er tjekket i videoen; skud, rebounds og tider bygger på sporingen og kan afvige lidt.';
+    const n2 = GAMES.filter((m) => m.g.format === '2v2').length;   // 12 Dec 2026: the front page counts 3v3 + 4v4 by default, so say what the difference is
+    $('#take').textContent = GAMES.length + ' kampe på ' + days + ' spilledage' + (n2 ? ' (heraf ' + n2 + ' i 2v2, som forsiden ikke tæller med fra start)' : '') + '. Se, hvordan hver kamp udviklede sig kurv for kurv, og hvad der går igen i de kampe, der bliver vundet.';
+    $('#foot').textContent = (up ? 'Tal opdateret ' + up[1] + ' · ' : '') + 'Alle kurve er tjekket i videoen. Bom og rebounds er også set i videoen, men er sværere at se og kan afvige lidt; tider bygger på sporingen.';
     for (const id of ['#all-card', '#game-card', '#season-card', '#how']) $(id).hidden = false;
     drawAll();
     $('#formats').replaceChildren(...fmts.map((f) => {
@@ -530,7 +531,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
       const src = '../highlight/' + hl.navn + '.mp4?v=' + hl.v;
       if (vid.getAttribute('src') !== src) { vid.pause(); vid.poster = '../highlight/' + hl.navn + '.jpg?v=' + hl.v; vid.src = src; vid.load(); }
       $('#day-hl-h').textContent = hl.titel + ' (' + Math.floor(hl.sek / 60) + ':' + String(hl.sek % 60).padStart(2, '0') + ' min)';
-      $('#day-hl-note').textContent = 'Dagens samlede highlight-video, ' + Math.floor(hl.sek / 60) + ':' + String(hl.sek % 60).padStart(2, '0') + ' min. Hver kamp har også sin egen gennemgang: tryk på kampen. Der ligger video for de to seneste spilledage.';
+      $('#day-hl-note').textContent = 'Dagens samlede highlight-video, ' + Math.floor(hl.sek / 60) + ':' + String(hl.sek % 60).padStart(2, '0') + ' min. ' + (days.get(DAY).some((m) => VID && VID.kampe && VID.kampe[m.id]) ? 'Hver kamp har også sin egen gennemgang: tryk på kampen. ' : '') + 'Der ligger video for de to seneste spilledage.';
     }
     const ex = EX[DAY], xbox = $('#day-x'), xvid = $('#day-xvid');
     xbox.hidden = !ex;
@@ -589,7 +590,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     const tag = v.v || VID.v, src = 'video/' + v.fil + '?v=' + tag;
     if (vid.getAttribute('src') !== src) { vid.pause(); vid.poster = 'video/' + v.billede + '?v=' + tag; vid.src = src; vid.load(); }
     const min = Math.floor(v.sek / 60), sek = String(v.sek % 60).padStart(2, '0');
-    $('#game-vid-note').textContent = (v.alle === false ? 'Kampens ' + v.klip + ' bedste spil: den afgørende kurv, de store skud, steals og blokke, ' : 'Alle ' + v.kurve + ' kurve i rækkefølge med stillingen undervejs, ') + min + ':' + sek + ' min. Teksten om hver kurv er lavet automatisk ud fra tallene, og lyden er D9-sangen. Videoerne findes for de to seneste spilledage; den ældste bliver fjernet, næste gang der er spillet.';
+    $('#game-vid-note').textContent = (v.alle === false ? 'Kampens ' + v.klip + ' bedste spil: den afgørende kurv, de store skud, steals og blocks, ' : 'Alle ' + v.kurve + ' kurve i rækkefølge med stillingen undervejs, ') + min + ':' + sek + ' min. Teksten om hver kurv er lavet automatisk ud fra tallene, og lyden er D9-sangen. Videoerne findes for de to seneste spilledage; den ældste bliver fjernet, næste gang der er spillet.';
   }
 
   function drawGame(m) {
@@ -625,7 +626,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
         el('span', {}, el('i', { className: 'two' }), '2\'er'));
       $('#wp-h').textContent = 'Vinderchance for ' + teamName(m, 'w');
       drawCharts(m);
-      const t = el('table', { className: 'km-t' }, el('thead', {}, el('tr', {}, ...['Tid', 'Stilling', 'Kurv', 'Oplæg'].map((h, i) => el('th', { textContent: h, className: i < 2 ? 'num' : '' })))),
+      const t = el('table', { className: 'km-t' }, el('thead', {}, el('tr', {}, ...['Tid', 'Stilling', 'Kurv', 'Assist'].map((h, i) => el('th', { textContent: h, className: i < 2 ? 'num' : '' })))),
         el('tbody', {}, ...m.makes.map((x) => el('tr', {}, el('td', { className: 'num', textContent: clock(x.t) }), el('td', { className: 'num', textContent: scoreAt(x) }),
           el('td', {}, el('span', { className: 'km-dot ' + x.s }), x.player + (x.v === 2 ? ' · 2\'er' : '')), el('td', { textContent: x.ast || '' })))));
       $('#game-list').replaceChildren(t);
@@ -647,7 +648,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     if (b.w.FGA != null && b.l.FGA != null) add('Skud-%', pct(b.w.FGM, b.w.FGA), pct(b.l.FGM, b.l.FGA), rate('w', 'FGM', 'FGA'), rate('l', 'FGM', 'FGA'));
     cnt('Kurve', 'FGM'); cnt('Skudforsøg', 'FGA');
     if (b.w.P2A != null && b.l.P2A != null) add('2\'ere', b.w.P2M + '/' + b.w.P2A, b.l.P2M + '/' + b.l.P2A, b.w.P2M, b.l.P2M);
-    cnt('Rebounds', 'REB'); cnt('Offensive reb.', 'OREB'); cnt('Assists', 'AST'); cnt('Steals', 'STL'); cnt('Blokke', 'BLK'); cnt('Boldtab', 'TOV', true);
+    cnt('Rebounds', 'REB'); cnt('Offensive reb.', 'OREB'); cnt('Assists', 'AST'); cnt('Steals', 'STL'); cnt('Blocks', 'BLK'); cnt('Turnovers', 'TOV', true);
     $('#game-cmp').replaceChildren(el('div', { className: 'km-cmp-r km-cmp-h' }, el('span', { className: 'v w', textContent: 'Vindere' }), el('span'), el('span'), el('span'), el('span', { className: 'v l', textContent: 'Tabere' })),
       ...(rowsC.length ? rowsC : [el('span', { className: 'd9-fail', textContent: 'Ingen box score for denne kamp.' })]));
     const mvp = potg(m.rows), gsOk = !!mvp;
@@ -702,7 +703,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     const L = 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2], ink = L > 0.3 ? '#18212b' : '#ffffff';
     inkCache.set(hex, ink); return ink;
   }
-  const KINDS = [['make', 'Kurve'], ['miss', 'Afbrændere'], ['ast', 'Assists'], ['reb', 'Rebounds'], ['stl', 'Steals'], ['blk', 'Blokke'], ['tov', 'Boldtab']];
+  const KINDS = [['make', 'Kurve'], ['miss', 'Afbrændere'], ['ast', 'Assists'], ['reb', 'Rebounds'], ['stl', 'Steals'], ['blk', 'Blocks'], ['tov', 'Turnovers']];
   const COURT = { kinds: new Set(['make', 'miss', 'ast', 'stl', 'blk', 'tov']), only: null };
   const U_MAX = 7.5, V_MAX = 10.5, HOOP_V = 1.575, ARC_R = 6.75, R = 0.3;
   const kindOf = (e) => (e.type === 'shot' ? (Number(e.made) === 1 ? 'make' : 'miss') : e.type);
@@ -732,9 +733,9 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     const defs = all.filter(isDef), noDef = defs.length - placed.filter(isDef).length;
     $('#court-note').textContent = 'Hvert mærke er én hændelse, dér hvor den skete, i spillerens farve. Tryk på et mærke for at se hvad det var, og på en spiller for kun at se ham.' + ((EV.get(m.id) || []).some((e) => e.gp) ? ' Blege mærker er gæt: skuddet blev taget uden for kameraets billede eller uden sporing, og pladsen er sat ud fra, hvor spilleren sidst blev set.' : '')
       + (noSpot ? ' ' + noSpot + ' skud har ingen position og er ikke tegnet, men tæller i spillerlisten.' : '')
-      + (noDef ? ' Det samme gælder ' + noDef + (noDef === 1 ? ' steal, blok eller boldtab.' : ' steals, blokke eller boldtab.') : '')
+      + (noDef ? ' Det samme gælder ' + noDef + (noDef === 1 ? ' steal, block eller turnover.' : ' steals, blocks eller turnovers.') : '')
       + ' Kameraet står lavt, så steder langt fra kurven kan ligge 1–2 m forkert.'
-      + (defs.length ? '' : ' Steals, blokke og boldtab er ikke gennemgået i videoen for denne kamp.');
+      + (defs.length ? '' : ' Steals, blocks og turnovers er ikke gennemgået i videoen for denne kamp.');
     // what to show
     $('#court-types').replaceChildren(...KINDS.map(([k, lab]) => {
       const n = placed.filter((e) => kindOf(e) === k && (!COURT.only || e.player === COURT.only)).length;
@@ -746,11 +747,11 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     const key = (kind, lab, fill) => el('span', {}, sv('svg', { viewBox: '-0.5 -0.5 1 1', 'aria-hidden': 'true' }, shape(kind, 0, 0, kind === 'ast' ? 0.34 : 0.4,
       { fill: fill ? 'var(--color-fg-muted)' : 'none', stroke: 'var(--color-fg-muted)', 'stroke-width': 0.1 })), lab);
     $('#court-keys').replaceChildren(key('make', 'kurv (dobbelt ring: 2\'er)', true), key('miss', 'afbrænder', false), key('ast', 'assist, streg til skuddet', true), key('reb', 'rebound (hul: offensiv)', true),
-      key('stl', 'steal', true), key('tov', 'boldtab', false), key('blk', 'blok', true));
+      key('stl', 'steal', true), key('tov', 'turnover', false), key('blk', 'block', true));
     // court
     const host = $('#game-court'); hideCourtTip();
     const svg = sv('svg', { viewBox: (-U_MAX - 0.3) + ' -0.4 ' + (2 * U_MAX + 0.6) + ' ' + (V_MAX + 0.8), role: 'img',
-      'aria-label': 'Banekort for ' + g.game + ': skud, assists, rebounds, steals, blokke og boldtab pr. spiller. De samme tal står i listen ved siden af.' });
+      'aria-label': 'Banekort for ' + g.game + ': skud, assists, rebounds, steals, blocks og turnovers pr. spiller. De samme tal står i listen ved siden af.' });
     svg.append(sv('rect', { class: 'floor', x: -U_MAX, y: 0, width: 2 * U_MAX, height: V_MAX }));
     const ax = Math.sqrt(ARC_R * ARC_R - HOOP_V * HOOP_V);
     svg.append(sv('g', { class: 'line' },
@@ -764,12 +765,12 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     for (const e of shown) if (e.type === 'ast' && e.su != null) svg.append(sv('line', { class: 'pass', x1: e.u, y1: e.v, x2: e.su, y2: e.sv, stroke: pcol(e.player) }));
     const what = (e) => {
       const k = kindOf(e), d = dk(Math.hypot(e.u, e.v - HOOP_V), 1) + ' m fra kurven';
-      if (k === 'make') return [e.player + ' · kurv, ' + (Number(e.value) === 2 ? '2\'er' : '1\'er'), d, e.ast ? 'Oplæg: ' + e.ast : null];
+      if (k === 'make') return [e.player + ' · kurv, ' + (Number(e.value) === 2 ? '2\'er' : '1\'er'), d, e.ast ? 'Assist: ' + e.ast : null];
       if (k === 'miss') return [e.player + ' · afbrænder' + (Number(e.value) === 2 ? ', 2\'er-forsøg' : ''), d, null];
       if (k === 'ast') return [e.player + ' · assist', 'Til ' + e.to + (Number(e.value) === 2 ? ' (2\'er)' : ''), 'Afleveret ' + d];
       if (k === 'stl') return [e.player + ' · steal', e.mod ? 'Fra ' + e.mod : d, e.mod ? d : null];
-      if (k === 'tov') return [e.player + ' · boldtab', e.mod ? 'Stjålet af ' + e.mod : 'Uden steal', d];
-      if (k === 'blk') return [e.player + ' · blok', e.mod ? 'På ' + e.mod + 's skud' : d, e.mod ? d : null];
+      if (k === 'tov') return [e.player + ' · turnover', e.mod ? 'Stjålet af ' + e.mod : 'Uden steal', d];
+      if (k === 'blk') return [e.player + ' · block', e.mod ? 'På ' + e.mod + 's skud' : d, e.mod ? d : null];
       return [e.player + ' · ' + (Number(e.off) === 1 ? 'offensiv' : 'defensiv') + ' rebound', d, null];
     };
     for (const e of shown) {
@@ -818,7 +819,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
   function showTip(host, target, x) {
     hideTip();
     tip = el('div', { className: 'km-tip' }, el('b', { textContent: x.player + (x.v === 2 ? ' · 2\'er' : ' · 1\'er') }),
-      el('span', { textContent: clock(x.t) + ' · stilling ' + scoreAt(x) }), x.ast ? el('span', { textContent: 'Oplæg: ' + x.ast }) : null);
+      el('span', { textContent: clock(x.t) + ' · stilling ' + scoreAt(x) }), x.ast ? el('span', { textContent: 'Assist: ' + x.ast }) : null);
     host.append(tip);
     const hb = host.getBoundingClientRect(), tb = target.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     let left = tb.left + tb.width / 2 - hb.left - w / 2; left = Math.max(0, Math.min(left, hb.width - w));
@@ -857,7 +858,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     s.append(sv('text', { class: 'end w', x: x(m.tEnd) + 8, y: yw }, String(m.fin.w)), sv('text', { class: 'end l', x: x(m.tEnd) + 8, y: yl }, String(m.fin.l)));
     for (const k of m.makes) {
       const c = sv('circle', { class: 'km-hit', cx: x(k.t), cy: y(k[k.s]), r: 11, tabindex: 0, role: 'button',
-        'aria-label': clock(k.t) + ': ' + k.player + (k.v === 2 ? ', 2\'er' : '') + ', stilling ' + scoreAt(k) + (k.ast ? ', oplæg ' + k.ast : '') });
+        'aria-label': clock(k.t) + ': ' + k.player + (k.v === 2 ? ', 2\'er' : '') + ', stilling ' + scoreAt(k) + (k.ast ? ', assist ' + k.ast : '') });
       c.addEventListener('pointerenter', () => showTip(host, c, k)); c.addEventListener('pointerleave', hideTip);
       c.addEventListener('focus', () => showTip(host, c, k)); c.addEventListener('blur', hideTip);
       c.addEventListener('click', () => showTip(host, c, k));
@@ -913,7 +914,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
       ['Foran halvvejs', (m) => (m.has ? m.halfLead : null)],
       ['Bedste skud-%', fg], ['Flest skudforsøg', cmp('FGA')], ['Flest 2\'ere', cmp('P2M')],
       ['Flest rebounds', cmp('REB')], ['Flest offensive reb.', cmp('OREB')], ['Flest assists', cmp('AST')],
-      ['Flest steals', cmp('STL')], ['Færrest boldtab', cmp('TOV', true)],
+      ['Flest steals', cmp('STL')], ['Færrest turnovers', cmp('TOV', true)],
     ].map(([lab, f]) => { const r = ms.map(f).filter(Boolean); return { lab, n: r.length, w: r.filter((s) => s === 'w').length }; }).filter((f) => f.n >= 3);
     $('#season-fac').replaceChildren(...(facs.length ? facs.map((f) => el('div', { className: 'km-fac-r' }, el('span', { textContent: f.lab }),
       el('span', { className: 'bar' }, el('i', { style: 'width:' + (100 * f.w) / f.n + '%' })),
