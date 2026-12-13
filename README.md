@@ -102,3 +102,8 @@ Den er ikke låst. Hver udgivelse, der ændrer tal eller sider, får en linje ø
 
 Tidspunktet under titlen skal med ved hver ændring af sitet. `deploy.sh` kører `saet-tid.py`, hver gang der er noget at udgive.
 Udgiver du uden `deploy.sh` (fx fra en session i skyen), så kør `python3 saet-tid.py` før commit.
+
+Fra 13. dec. 2026 udgives sitet af GitHub Action'en `.github/workflows/udgiv.yml` ved hvert push til `main`. Den kører
+`saet-tid.py` på den kopi, der lægges på Pages, så "Sidst opdateret" altid er udgivelsestidspunktet, også efter et direkte
+commit uden `deploy.sh`. Tidspunktet committes ikke tilbage, så `index.html` i repoet kan vise et ældre tidspunkt end sitet.
+Pages skal bygge fra "GitHub Actions" (Settings > Pages > Source). Ændringer kun i `README.md` eller `.gitignore` udgiver ikke.
