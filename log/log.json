@@ -1,5 +1,9 @@
 [
  {
+  "d": "2026-12-15",
+  "t": "Ny spilledag: 14. dec. er lagt ind, 5 kampe. Resultater: kamp 1 hvid 11–6 (spillernes resultat), kamp 2: resultatet kendes ikke, kamp 3 sort 12–10 (spillernes resultat), kamp 4 sort 11–2 (spillernes resultat) og kamp 5: resultatet kendes ikke. 227 felter venter på Jacobs tvivlsside."
+ },
+ {
   "d": "2026-12-12",
   "t": "Grafer: \"Meter pr. kamp\" kan nu vælges på begge akser, og der er en ny færdig graf \"Løb: minutter og meter\". Siden er desuden gennemgået for ting, der ikke stemte overens. Tal: decimaler står nu med komma overalt (før punktum i box scoren, pristavlerne, Nemesis, Impact, Spillestil og pivottabellen), og procenter står med mellemrum. Ord: det hedder nu blocks, turnovers og screen assists alle steder (før også blokke og boldtab), også på Kampene. Forklaringer, der var forældede, er rettet: alle kampe har rebounds, assists, steals, blocks og turnovers fra videoen (teksterne stoppede ved 2. nov.), 28. sep. kamp 3 står med videoens 8–3 (stod som \"afventer\"), resultaterne for 2. nov. er 11–6, 11–8 og 12–7 (teksten sagde 12–11, 10–9 og 11–9), og Nemesis og banekortet nævner de rigtige dage. Fantasy: \"Pr. kamp\" er nu formatjusteret som på forsiden (4v4 × 4/3), så tallene er de samme de to steder; det ændrer Fantasy-tallene for dem, der har spillet 4v4. Mr. Vertical kræver nu 10 kampe som de andre priser (samme vinder). Pilene for PER med og mod en bestemt spiller i det avancerede filter kræver nu 3 kampe på hver side (før 2), som fanen Makkere. Kampene: toppen siger, hvor mange af kampene der er 2v2. Ingen kampe, kurve eller andre talte hændelser er ændret."
  },
