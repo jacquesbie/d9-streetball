@@ -31,6 +31,8 @@ main() {
   grep -q 'src="forside.js' index.html || perl -0pi -e 's#</body>#<script src="forside.js?v=20261212b"></script>\n</body>#' index.html
   # 6. jul. og 10. aug. holdes ude af dataene (se fjern-kampe.py), også efter en ny build.
   python3 fjern-kampe.py
+  # Philip staves med ét l på sitet (Jacob 15. dec. 2026); kildedataene bruger stadig "Phillip" (se ret-navne.py).
+  python3 ret-navne.py
   # "Udvikling" i box scoren: sidens egen kopi (udvikling.js) gælder, også når build_site.py har bagt en ældre ind.
   python3 saet-udvikling.py
   # "Sidst opdateret" under titlen sættes til nu, hver gang der er noget at udgive (Jacob 29. nov. 2026: "Det skal altid med").

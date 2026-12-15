@@ -1,6 +1,10 @@
 [
  {
   "d": "2026-12-15",
+  "t": "Philip staves nu med ét l overalt på siden: box score, scouting, priser, trænerrapporten (ny adresse traener/philip/, den gamle sender videre) og videoerne. Ingen tal er ændret."
+ },
+ {
+  "d": "2026-12-15",
   "t": "Kampe nævnt under Sjove tal, priserne, Rekordbog og Stimer er nu links: klik på fx \"17. okt · Kamp 2\" for at gå direkte til kampen på Kampene. Ingen tal er ændret."
  },
  {
@@ -13,7 +17,7 @@
  },
  {
   "d": "2026-12-12",
-  "t": "Nye regler for sæsonens priser: en pris kræver nu mindst 10 kampe, og årets makkerpar mindst 5 kampe sammen (før 4 kampe med fuld box score og 4 kampe sammen). Årets forsvarsspiller er derfor nu Faber (før Phillip), Clutch Player er Casper (før Phillip), og årets makkerpar er Casper + Faber, delt med Faber + Thomas (før Faber + Frederik); MVP (Faber) og Most Improved (Moltved) er uændrede. Nemesis-tabellen viser nu også, hvor tit man kommer til afslutning mod hver direkte modstander: skud pr. 10 min og forskellen til ens eget snit (formatjusteret), en linje i teksten over tabellen og en ny kolonne i oversigten med den modstander, man skyder mest og mindst imod. Fanen Sæsoner er taget af siden, indtil sæsonen er færdig, og de foreløbige sæsonvideoer (195 MB) er taget ned sammen med den; det hele ligger klar til den dag, nu med én video pr. pris, som åbnes fra prisens felt, spillervideoer i fuld størrelse og en afstemning om årets mål. Fremover ligger der kun kampvideoer for de seneste 2 spilledage. Ingen kamptal er ændret."
+  "t": "Nye regler for sæsonens priser: en pris kræver nu mindst 10 kampe, og årets makkerpar mindst 5 kampe sammen (før 4 kampe med fuld box score og 4 kampe sammen). Årets forsvarsspiller er derfor nu Faber (før Philip), Clutch Player er Casper (før Philip), og årets makkerpar er Casper + Faber, delt med Faber + Thomas (før Faber + Frederik); MVP (Faber) og Most Improved (Moltved) er uændrede. Nemesis-tabellen viser nu også, hvor tit man kommer til afslutning mod hver direkte modstander: skud pr. 10 min og forskellen til ens eget snit (formatjusteret), en linje i teksten over tabellen og en ny kolonne i oversigten med den modstander, man skyder mest og mindst imod. Fanen Sæsoner er taget af siden, indtil sæsonen er færdig, og de foreløbige sæsonvideoer (195 MB) er taget ned sammen med den; det hele ligger klar til den dag, nu med én video pr. pris, som åbnes fra prisens felt, spillervideoer i fuld størrelse og en afstemning om årets mål. Fremover ligger der kun kampvideoer for de seneste 2 spilledage. Ingen kamptal er ændret."
  },
  {
   "d": "2026-12-12",
@@ -145,15 +149,15 @@
  },
  {
   "d": "2026-12-02",
-  "t": "WPA pr. kamp er nu også formatjusteret (hver kurvs WPA fra 4 mod 4 ganges med 4/3 i snittet). Phillip +0,44 → +0,58, Faber +0,33 → +0,41, Casper +0,25 → +0,31, Moltved +0,25 → +0,30, Nicehair +0,24 → +0,28, Frederik +0,20 → +0,26, Thomas +0,21 → +0,25, Jacob +0,19 → +0,22, Benjamin +0,17 → +0,21, Nicklas +0,13 → +0,14, Lous +0,07 uændret, Daniel +0,05 → +0,06. Frederik går forbi Thomas; resten af rækkefølgen er den samme. WPA i alt og de enkelte kurves WPA er uændret."
+  "t": "WPA pr. kamp er nu også formatjusteret (hver kurvs WPA fra 4 mod 4 ganges med 4/3 i snittet). Philip +0,44 → +0,58, Faber +0,33 → +0,41, Casper +0,25 → +0,31, Moltved +0,25 → +0,30, Nicehair +0,24 → +0,28, Frederik +0,20 → +0,26, Thomas +0,21 → +0,25, Jacob +0,19 → +0,22, Benjamin +0,17 → +0,21, Nicklas +0,13 → +0,14, Lous +0,07 uændret, Daniel +0,05 → +0,06. Frederik går forbi Thomas; resten af rækkefølgen er den samme. WPA i alt og de enkelte kurves WPA er uændret."
  },
  {
   "d": "2026-12-02",
-  "t": "Trænerrapporterne for de otte spillere fra 30. november (Jacob, Faber, Thomas, Benjamin, Casper, Nicklas, Frederik, Phillip) har nu videoen fra 30. november med i den samlede vurdering: 242 sekvenser fra dagen er set (forsvar, spil uden bold, assists og boldtab), spilleren kunne ses i 220 af dem, og tallene er lagt sammen med de andre dage. Hver rapport har fået 3-4 nye klipdele fra 30. november; Phillip har fået sine første tre klip og afsnit om forsvar og spil uden bold. Hovedfundene er uændrede for de syv; hos Phillip står udspærring nu øverst. Ingen tal i statistikken er ændret."
+  "t": "Trænerrapporterne for de otte spillere fra 30. november (Jacob, Faber, Thomas, Benjamin, Casper, Nicklas, Frederik, Philip) har nu videoen fra 30. november med i den samlede vurdering: 242 sekvenser fra dagen er set (forsvar, spil uden bold, assists og boldtab), spilleren kunne ses i 220 af dem, og tallene er lagt sammen med de andre dage. Hver rapport har fået 3-4 nye klipdele fra 30. november; Philip har fået sine første tre klip og afsnit om forsvar og spil uden bold. Hovedfundene er uændrede for de syv; hos Philip står udspærring nu øverst. Ingen tal i statistikken er ændret."
  },
  {
   "d": "2026-12-02",
-  "t": "Formatjusteret er nu udgangspunktet overalt: alle tal pr. kamp i scouting-rapporten, priserne, sjove tal, avancerede tal (Game Score, point over forventet) og tabellen under Avanceret er regnet om til 3 mod 3 (tal fra 4 mod 4 ganges med 4/3). Følger: Årets forsvarsspiller Phillip vises med 2,00 steals og 0,33 blocks pr. kamp (før 1,50 og 0,25), Clutch Player Phillip med 1,33 clutch-point (før 1,00), flest vinderkurve pr. kamp er nu delt mellem Faber og Phillip (0,33), og NBA-ligheden er ændret for Nicehair (Kel'el Ware → Jabari Smith Jr.) og Casper (Kyrie Irving → Anthony Edwards). Prisvinderne er de samme. Ikke regnet om: totaler, rekorder i en enkelt kamp, procenter, andele, +/-, Elo, PER, PIE og WPA."
+  "t": "Formatjusteret er nu udgangspunktet overalt: alle tal pr. kamp i scouting-rapporten, priserne, sjove tal, avancerede tal (Game Score, point over forventet) og tabellen under Avanceret er regnet om til 3 mod 3 (tal fra 4 mod 4 ganges med 4/3). Følger: Årets forsvarsspiller Philip vises med 2,00 steals og 0,33 blocks pr. kamp (før 1,50 og 0,25), Clutch Player Philip med 1,33 clutch-point (før 1,00), flest vinderkurve pr. kamp er nu delt mellem Faber og Philip (0,33), og NBA-ligheden er ændret for Nicehair (Kel'el Ware → Jabari Smith Jr.) og Casper (Kyrie Irving → Anthony Edwards). Prisvinderne er de samme. Ikke regnet om: totaler, rekorder i en enkelt kamp, procenter, andele, +/-, Elo, PER, PIE og WPA."
  },
  {
   "d": "2026-12-02",
@@ -165,7 +169,7 @@
  },
  {
   "d": "2026-12-01",
-  "t": "Tre rettelser efter Jacobs gennemsyn af videoerne. 30. nov. kamp 4: Jacobs steal fra Benjamin ved 5170,8 er fjernet (Phillip havde bolden, der skete ingenting): Benjamin TOV 3 → 2. Samme kamp ved 4096,6: Fabers bom og Jacobs rebound var et steal af Jacob på Faber: Faber FGA 11 → 10 og TOV 3 → 4, Jacob REB 6 → 5; Jacobs steals i kampen er stadig 2 (ét ud, ét ind). 2. nov. kamp 2 ved 2103,7: stealet efter Nicehairs blok går til Daniel i stedet for Jacob, og boldtabet 2 sekunder efter (Thomas' steal) følger med til Daniel: Daniel STL 1 → 2 og TOV 0 → 1, Jacob STL 2 → 1 og TOV 2 → 1. Ingen resultater er ændret. Videoer og klip for Jacob, Daniel og Faber og kampgennemgangene fra 30. nov. er lavet om."
+  "t": "Tre rettelser efter Jacobs gennemsyn af videoerne. 30. nov. kamp 4: Jacobs steal fra Benjamin ved 5170,8 er fjernet (Philip havde bolden, der skete ingenting): Benjamin TOV 3 → 2. Samme kamp ved 4096,6: Fabers bom og Jacobs rebound var et steal af Jacob på Faber: Faber FGA 11 → 10 og TOV 3 → 4, Jacob REB 6 → 5; Jacobs steals i kampen er stadig 2 (ét ud, ét ind). 2. nov. kamp 2 ved 2103,7: stealet efter Nicehairs blok går til Daniel i stedet for Jacob, og boldtabet 2 sekunder efter (Thomas' steal) følger med til Daniel: Daniel STL 1 → 2 og TOV 0 → 1, Jacob STL 2 → 1 og TOV 2 → 1. Ingen resultater er ændret. Videoer og klip for Jacob, Daniel og Faber og kampgennemgangene fra 30. nov. er lavet om."
  },
  {
   "d": "2026-12-01",
@@ -173,7 +177,7 @@
  },
  {
   "d": "2026-12-01",
-  "t": "Tryk på en spiller i box scoren åbner igen et vindue oven på forsiden i stedet for en ny side, nu med alt om spilleren: scouting-profil med video, heatmaps, Elo, avancerede tal, spillestil, nemesis og udvikling. Spillernes samlede videoer er blevet længere: op til 5 minutter mod 3 før. Efter de første 80 sekunder, bedste kamp, afgørende kurve, forsvar og seneste spilledag kommer nu også spillerens øvrige kurve, assists og rebounds; højst 8 defensive rebounds vises under forsvar, resten til sidst. Stadig kun spil, hvor det er sikkert, hvem der er med, så spillere med få sikre spil har en kortere video (Daniel ca. 2 min, Phillip 1:38, Lous 13 s). Ingen tal er ændret."
+  "t": "Tryk på en spiller i box scoren åbner igen et vindue oven på forsiden i stedet for en ny side, nu med alt om spilleren: scouting-profil med video, heatmaps, Elo, avancerede tal, spillestil, nemesis og udvikling. Spillernes samlede videoer er blevet længere: op til 5 minutter mod 3 før. Efter de første 80 sekunder, bedste kamp, afgørende kurve, forsvar og seneste spilledag kommer nu også spillerens øvrige kurve, assists og rebounds; højst 8 defensive rebounds vises under forsvar, resten til sidst. Stadig kun spil, hvor det er sikkert, hvem der er med, så spillere med få sikre spil har en kortere video (Daniel ca. 2 min, Philip 1:38, Lous 13 s). Ingen tal er ændret."
  },
  {
   "d": "2026-12-01",
@@ -181,21 +185,21 @@
  },
  {
   "d": "2026-12-01",
-  "t": "Trænerrapporter: spilledagen 30. nov. er lagt ind i rapporterne for de otte, der spillede (Casper, Nicklas, Frederik, Jacob, Faber, Thomas, Benjamin), og Phillip har fået sin første rapport, som bygger på én spilledag. Hver rapport er stadig én samlet rapport. Kameraet 30. nov. var nyt og ikke vidvinkel: 32 af dagens 173 skud blev taget uden for billedet og tæller kun i statistikken, ikke i tallene for skudteknik; afstande fra den dag er ikke med i rapporternes tal for sted på banen; forsvar og spil uden bold er ikke set på video den dag. Hop (Mr. Vertical): 19 hop fra 30. nov. er målt og lagt til (Thomas 7, Faber 4, Nicklas 3, Jacob 3, Casper 1, Phillip 1). Ingen spillers max vertical er ændret, og rækkefølgen er den samme. Phillips tal er foreløbigt, fordi hans højde ikke er oplyst (regnet med 185 cm)."
+  "t": "Trænerrapporter: spilledagen 30. nov. er lagt ind i rapporterne for de otte, der spillede (Casper, Nicklas, Frederik, Jacob, Faber, Thomas, Benjamin), og Philip har fået sin første rapport, som bygger på én spilledag. Hver rapport er stadig én samlet rapport. Kameraet 30. nov. var nyt og ikke vidvinkel: 32 af dagens 173 skud blev taget uden for billedet og tæller kun i statistikken, ikke i tallene for skudteknik; afstande fra den dag er ikke med i rapporternes tal for sted på banen; forsvar og spil uden bold er ikke set på video den dag. Hop (Mr. Vertical): 19 hop fra 30. nov. er målt og lagt til (Thomas 7, Faber 4, Nicklas 3, Jacob 3, Casper 1, Philip 1). Ingen spillers max vertical er ændret, og rækkefølgen er den samme. Philips tal er foreløbigt, fordi hans højde ikke er oplyst (regnet med 185 cm)."
  },
  {
   "d": "2026-12-01",
-  "t": "Highlight-videoen fra 30. nov. er lavet om efter rettelserne og er blevet længere: 4:35 mod 3:19 før og 40 klip mod 29. Hver af de otte spillere har fem klip. Nyt i videoen: seks af dagens syv 2'ere (Frederiks to, Benjamins fra kamp 3, Caspers og Phillips to), de to blokke (Phillip på Jacob, Casper på Frederik), fem steals, de to screen-assists og Nicklas' returbolde og afleveringer. Kamp 2, 3 og 4 vises uden løbende stilling, kun med slutresultatet på kampkortet, og kamp 4 slutter med Phillips 2'er til 12–10."
+  "t": "Highlight-videoen fra 30. nov. er lavet om efter rettelserne og er blevet længere: 4:35 mod 3:19 før og 40 klip mod 29. Hver af de otte spillere har fem klip. Nyt i videoen: seks af dagens syv 2'ere (Frederiks to, Benjamins fra kamp 3, Caspers og Philips to), de to blokke (Philip på Jacob, Casper på Frederik), fem steals, de to screen-assists og Nicklas' returbolde og afleveringer. Kamp 2, 3 og 4 vises uden løbende stilling, kun med slutresultatet på kampkortet, og kamp 4 slutter med Philips 2'er til 12–10."
  },
  {
   "d": "2026-12-01",
-  "t": "30. nov.: rettet efter Jacobs gennemgang af klip (172 svar). Kamp 4 er stadig 12–10 til hvid. 2'ere: Phillips i kamp 2 er nu en 1'er; i stedet har Frederik en 2'er i kamp 2 og én i kamp 3, Benjamin én i kamp 2 (og sin fra kamp 3), Casper én i kamp 4, og Phillip har sine to i kamp 4. Resultaterne i kamp 2 og 3 står stadig som 11–6, selv om videoens kurve med de nye 2'ere giver 11–7. I kamp 4 talte en kurv af Faber efter en fejl ikke; med Caspers 2'er giver videoen stadig sort 12 point mod resultatets 10, så forløbet vises ikke for den kamp. Skud: 15 bom har fået ny eller navngiven skytte, 10 'skud' var afleveringer eller boldtab og er ude, og 6 nye bom er lagt ind. En kurv i kamp 3 er flyttet fra Thomas til Jacob (returkurv). 19 nye returer og 13 nye assists. Forsvar: 14 nye steals, 2 blokke (Phillip på Jacob, Casper på Frederik) og 2 screen-assists (Nicklas, Frederik); to boldtab er ude (en fejl og en check ball). Blokke er nu gennemgået i alle fire kampe. Jacobs blok på Faber i kamp 4 er taget ud, fordi ingen af klippene viste den. Ingen kurve eller skytter fra dagen står længere som gæt, så de kan bruges i videoklip. Kampvideoerne og spillernes klip er lavet om.",
+  "t": "30. nov.: rettet efter Jacobs gennemgang af klip (172 svar). Kamp 4 er stadig 12–10 til hvid. 2'ere: Philips i kamp 2 er nu en 1'er; i stedet har Frederik en 2'er i kamp 2 og én i kamp 3, Benjamin én i kamp 2 (og sin fra kamp 3), Casper én i kamp 4, og Philip har sine to i kamp 4. Resultaterne i kamp 2 og 3 står stadig som 11–6, selv om videoens kurve med de nye 2'ere giver 11–7. I kamp 4 talte en kurv af Faber efter en fejl ikke; med Caspers 2'er giver videoen stadig sort 12 point mod resultatets 10, så forløbet vises ikke for den kamp. Skud: 15 bom har fået ny eller navngiven skytte, 10 'skud' var afleveringer eller boldtab og er ude, og 6 nye bom er lagt ind. En kurv i kamp 3 er flyttet fra Thomas til Jacob (returkurv). 19 nye returer og 13 nye assists. Forsvar: 14 nye steals, 2 blokke (Philip på Jacob, Casper på Frederik) og 2 screen-assists (Nicklas, Frederik); to boldtab er ude (en fejl og en check ball). Blokke er nu gennemgået i alle fire kampe. Jacobs blok på Faber i kamp 4 er taget ud, fordi ingen af klippene viste den. Ingen kurve eller skytter fra dagen står længere som gæt, så de kan bruges i videoklip. Kampvideoerne og spillernes klip er lavet om.",
   "l": "2026-12-01-svar/",
   "lt": "Rettelserne og effekten på hver spillers tal"
  },
  {
   "d": "2026-12-01",
-  "t": "Ny spilledag: 30. nov. er lagt ind, fire kampe 4 mod 4, og Phillip er ny spiller. Resultater: kamp 1 sort 11–1, kamp 2 hvid 11–6, kamp 3 sort 11–6 (videoens stilling, spillerne huskede den ikke) og kamp 4 hvid 12–10. Kameraet var nyt og så ikke hele banen: nogle skytter stod uden for billedet og er derfor et gæt, og 2'er-buen kunne ikke ses, så alle fire 2'ere (Phillip tre, Benjamin én) er regnet ud fra slutresultaterne og også et gæt. Spillerne må meget gerne tjekke dem. Kamp 4 står som spillernes eget resultat, 12–10 til hvid, men videoen tæller 12 sorte kurve: de to, der ikke talte, er ikke fundet, så de sortes point står, som videoen viser dem. Steals og boldtab er gennemgået i alle fire kampe; blokke kun i kamp 4 (Jacobs blok på Faber), så blokke står tomt i kamp 1–3. Gættede kurve er ikke med i videoklippene.",
+  "t": "Ny spilledag: 30. nov. er lagt ind, fire kampe 4 mod 4, og Philip er ny spiller. Resultater: kamp 1 sort 11–1, kamp 2 hvid 11–6, kamp 3 sort 11–6 (videoens stilling, spillerne huskede den ikke) og kamp 4 hvid 12–10. Kameraet var nyt og så ikke hele banen: nogle skytter stod uden for billedet og er derfor et gæt, og 2'er-buen kunne ikke ses, så alle fire 2'ere (Philip tre, Benjamin én) er regnet ud fra slutresultaterne og også et gæt. Spillerne må meget gerne tjekke dem. Kamp 4 står som spillernes eget resultat, 12–10 til hvid, men videoen tæller 12 sorte kurve: de to, der ikke talte, er ikke fundet, så de sortes point står, som videoen viser dem. Steals og boldtab er gennemgået i alle fire kampe; blokke kun i kamp 4 (Jacobs blok på Faber), så blokke står tomt i kamp 1–3. Gættede kurve er ikke med i videoklippene.",
   "l": "2026-12-01/",
   "lt": "Spilledagen 30. nov. og effekten på hver spillers tal"
  },
