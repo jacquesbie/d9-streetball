@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-15T19:42|625288ec3c05fe5f">
+<meta name="d9-opdateret" content="2026-12-15T20:58|b6913f288671cff1">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -350,7 +350,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-15T19:42">15. dec. 2026 kl. 19:42</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-15T20:58">15. dec. 2026 kl. 20:58</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent i de valgte kampe: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -813,7 +813,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
       </ul></div>
       <div class="d9-rule"><h3>Elo, priser og rekorder</h3><ul>
         <li>Elo pr. kamp: hver kamp giver hver spiller et Elo-skridt på 32 × M × (resultat − forventet) × andel af spilletiden. Forventet = 1 / (1 + 10^((modstandernes snit − holdets snit) / 400)) ud fra holdenes Elo pr. kamp før kampen, og M = ln(margin + 1) / ln 3 (1, når stillingen mangler). Elo pr. kamp = 1500 + 10 × summen af skridtene / antal kampe (mindst 3), så antallet af kampe hverken trækker op eller ned. Alle starter på 1500.</li>
-        <li>Alle priser og titler gives pr. kamp, ikke i alt, fordi ikke alle er med hver gang. MVP: PER, impact (justeret +/- og PIE) og sejrsprocent. Årets forsvarsspiller: steals (25 %), blocks (20 %) og defensive rebounds (15 %) pr. kamp, plus hvor meget dårligere de direkte modstandere i Nemesis-tabellen skyder mod ham end mod andre (25 %), og hvor mange færre skud de tager (15 %). Hver del måles først som afstand til snittet, så store tal som rebounds ikke fylder mere end blocks. Clutch Player: flest clutch-point pr. kamp med kendt stilling (heraf mindst 3 med kendt stilling; få kampe trækkes mod snittet, og ved lighed afgør vinderkurve pr. kamp). Most Improved: størst stigning i PER fra første til anden halvdel af kampene (heraf mindst 6 med fuld box score). Årets makkerpar: bedste sejrsprocent med mindst 5 kampe sammen. For at få en pris skal man have spillet mindst 10 af de kampe, prisen gælder (er en sæson valgt: sæsonens kampe). Makkerparret skal kun have de 5 kampe sammen.</li>
+        <li>Alle priser og titler gives pr. kamp, ikke i alt, fordi ikke alle er med hver gang. MVP: PER, impact (justeret +/- og PIE) og sejrsprocent. Årets forsvarsspiller: steals og blocks lagt sammen (45 %; en steal tæller 1 og en block 0,75) og defensive rebounds (15 %) pr. kamp, plus hvor meget dårligere de direkte modstandere i Nemesis-tabellen skyder mod ham end mod andre (25 %), og hvor mange færre skud de tager (15 %). Hver del måles først som afstand til snittet, så store tal som rebounds ikke fylder mere end steals og blocks. Clutch Player: flest clutch-point pr. kamp med kendt stilling (heraf mindst 3 med kendt stilling; få kampe trækkes mod snittet, og ved lighed afgør vinderkurve pr. kamp). Most Improved: størst stigning i PER fra første til anden halvdel af kampene (heraf mindst 6 med fuld box score). Årets makkerpar: bedste sejrsprocent med mindst 5 kampe sammen. For at få en pris skal man have spillet mindst 10 af de kampe, prisen gælder (er en sæson valgt: sæsonens kampe). Makkerparret skal kun have de 5 kampe sammen.</li>
         <li>Rekorder og stimer går over alle 3v3- og 4v4-kampe (er en sæson valgt: sæsonens); sejrsstimer går på tværs af spilledage. Kurve i træk tæller inden for én kamp.</li>
       </ul></div>
       <div class="d9-rule"><h3>Trioer og on/off</h3><ul>
@@ -862,7 +862,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 </div>
 
 
-<p class="d9-foot">Opdateret 15. dec. 2026 kl. 19:42 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3), 14. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 15. dec. 2026 kl. 20:58 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3), 14. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -3214,7 +3214,7 @@ const dlRows = (dl, pairs) => dl.replaceChildren(...pairs.flatMap(([k, v]) => [e
 const SF = { usg: { k: 2 }, pts: { k: 2 }, reb: { k: 2 }, ast: { k: 2 }, eff: { k: 15, pool: 1 }, rimFG: { k: 4, pool: 1 },
   midFG: { k: 10, pool: 1 }, longShare: { k: 15, pool: 1 }, longFG: { k: 15, pool: 1 }, oreb: { k: 6, pool: 1 }, tov: { k: 20, pool: 1 },
   pullup: { k: 6, pool: 1 }, drive: { k: 6, pool: 1 }, catch: { k: 6, pool: 1 }, putback: { k: 6, pool: 1 }, assisted: { k: 6, pool: 1 },
-  stl: { k: 4 }, blk: { k: 4 }, sast: { k: 4 }, def: { k: 4 }, asto: { k: 0 }, clutch: { k: 3 }, win: { k: 4, mu: 0.5 }, motor: { k: 20 }, apm: { k: 0 }, pie: { k: 3 },
+  stl: { k: 4 }, blk: { k: 4 }, sast: { k: 4 }, def: { k: 4 }, stlblk: { k: 4 }, asto: { k: 0 }, clutch: { k: 3 }, win: { k: 4, mu: 0.5 }, motor: { k: 20 }, apm: { k: 0 }, pie: { k: 3 },
   per: { k: 2 }, dmatch: { k: 0 }, dfg: { k: 0 }, dshot: { k: 0 }, dreb: { k: 4 } };
 const NBA_F = ['usg', 'pts', 'eff', 'rimFG', 'midFG', 'longShare', 'longFG', 'pullup', 'drive', 'catch', 'putback', 'assisted',
   'reb', 'oreb', 'ast', 'tov', 'stl', 'blk', 'sast', 'clutch', 'impact', 'win', 'motor'];
@@ -3555,6 +3555,7 @@ function scoutAll(scope) {
     x.asto = { v: rs.some(tg) ? (astT + 2 * astoR) / (tov + 2) : null, n: tov };   // AST/TO, 2 turnovers at the group's ratio mixed in
     x.stl = perGame('STL'); x.blk = perGame('BLK'); x.sast = perGame('SAST');
     x.def = { v: x.stl.v == null ? null : x.stl.v + (x.blk.v || 0), n: x.stl.n };   // blocks aren't counted on every day
+    x.stlblk = { v: x.stl.v == null ? null : x.stl.v + 0.75 * (x.blk.v || 0), n: x.stl.n };   // DPOY (owner 15 Dec): steal 1, block 0.75
     const won = rs.reduce((t, r) => t + (Number(r.won) || 0), 0);
     x.win = rate(won, rs.length);
     const im = imp.get(p) || {};
@@ -4391,8 +4392,8 @@ function drawSeason(scope, to) {      // to: { awards, recs, streaks, ended } fo
   const next = (xs) => (xs.length > 1 ? 'Nr. 2: ' + xs[1].s.p + (xs[2] ? ' · nr. 3: ' + xs[2].s.p : '') : '');
   const mvp = rankBy((s) => z(s, 'impact') + z(s, 'per') + 0.5 * z(s, 'win'));
   if (mvp.length) { const s = mvp[0].s; tile('MVP', s.p, 'PER ' + dk(s.per) + ' · justeret +/- ' + sgnDk(s.apm) + ' pr. kamp · ' + pctTxt(s.won, s.gp) + ' sejre', next(mvp)); }
-  // 15 Dec (owner): steals 25 %, FG% against 25 %, blocks 20 %, fewer shots 15 %, defensive rebounds 15 % (each part as a z-score first)
-  const dpoy = rankBy((s) => 0.25 * z(s, 'stl') + 0.25 * z(s, 'dfg') + 0.2 * z(s, 'blk') + 0.15 * z(s, 'dshot') + 0.15 * z(s, 'dreb'), (s) => s.stlG > 0);
+  // 15 Dec (owner): steals + blocks as one part 45 % (steal 1, block 0.75), FG% against 25 %, fewer shots 15 %, defensive rebounds 15 % (each part as a z-score first)
+  const dpoy = rankBy((s) => 0.45 * z(s, 'stlblk') + 0.25 * z(s, 'dfg') + 0.15 * z(s, 'dshot') + 0.15 * z(s, 'dreb'), (s) => s.stlG > 0);
   if (dpoy.length) {
     const s = dpoy[0].s;
     tile('Årets forsvarsspiller', s.p, dk(s.x.stl.v, 2) + ' steals' + (s.blkG ? ', ' + dk(s.x.blk.v, 2) + ' blocks' : '') + (s.x.dreb.v != null ? ', ' + dk(s.x.dreb.v, 1) + ' def. rebounds' : '') + ' pr. kamp'
