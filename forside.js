@@ -86,13 +86,12 @@
     };
 
     let S = null, sidst = null;
-    // the award tiles (drawn again by the page on every change): the ones with a video become buttons. Since 12 Dec 2026
-    // the awards are in the season's first card (#ssn-body); the record book is still further down (#ssn-mere)
-    const mere = document.querySelector('#ssn-mere'), steder = [document.querySelector('#ssn-body'), mere].filter(Boolean);
+    // the award tiles further down (drawn again by the page on every change): the ones with a video become buttons
+    const mere = document.querySelector('#ssn-mere');
     const pynt = () => {
       if (!S || !mere) return;
       const P = new Map((Array.isArray(S.priser) ? S.priser : []).map((x) => [x.titel, x]));
-      for (const st of steder) st.querySelectorAll('.d9-tile').forEach((t) => {
+      mere.querySelectorAll('.d9-tile').forEach((t) => {
         const l = t.querySelector('.lbl'), x = l && P.get(l.textContent);
         if (!x || t.dataset.video) return;
         t.dataset.video = x.titel; t.classList.add('ssn-pris'); t.tabIndex = 0; t.setAttribute('role', 'button');
@@ -112,7 +111,8 @@
         const x = (S.priser || []).find((y) => y.titel === t.dataset.video);
         if (x) aabn(x.titel + ' · ' + x.vinder, x, 'De spil fra sæsonen, der viser prisen.');
       };
-      for (const st of steder) { st.addEventListener('click', tryk); st.addEventListener('keydown', tryk); new MutationObserver(pynt).observe(st, { childList: true, subtree: true }); }
+      mere.addEventListener('click', tryk); mere.addEventListener('keydown', tryk);
+      new MutationObserver(pynt).observe(mere, { childList: true, subtree: true });
     }
 
     // the vote: one counter per candidate at the counting service; the visitor's one vote is remembered in the browser
@@ -183,13 +183,13 @@
       if (!S) return;
       const valg = [];
       if (S.samlet) valg.push({ gruppe: 0, navn: 'Sæsonens highlights', v: S.samlet, om: 'De bedste spil fra hver spilledag, i rækkefølge, med stillingen i kampen.' });
-      Object.keys(S.spillere || {}).sort((a, b) => a.localeCompare(b, 'da')).forEach((p) => valg.push({ gruppe: 1, navn: p, v: S.spillere[p], om: p + (/[sxz]$/i.test(p) ? '’' : 's') + ' sæson på højst 3 minutter. Kun spil, hvor det er sikkert, hvem der er med.' }));
+      Object.keys(S.spillere || {}).sort((a, b) => a.localeCompare(b, 'da')).forEach((p) => valg.push({ gruppe: 1, navn: p, v: S.spillere[p], om: p + 's sæson på højst 3 minutter. Kun spil, hvor det er sikkert, hvem der er med.' }));
       if (!valg.length) { card.hidden = true; return; }
       const h = el('h2', { id: 'ssn-video-h', textContent: 'Sæsonens videoer · ' + S.navn }); h.dataset.navn = 'Sæsonens videoer';
       const pr = S.pr ? Number(S.pr.slice(8)) + '. ' + MD[Number(S.pr.slice(5, 7)) - 1] : '';
       const harPris = Array.isArray(S.priser) && S.priser.length;
       const note = el('p', { className: 'd9-note', textContent: (S.foreloebig ? 'Foreløbig udgave pr. ' + pr + ': sæsonen er ikke slut, så videoerne laves igen, når den er. ' : '')
-        + 'Vælg en video herunder. ' + (harPris ? 'Hver pris har sin egen video: tryk på prisen under "Sæsonens priser" øverst på siden. ' : '') + 'Lyden er D9-sangene.' });
+        + 'Vælg en video herunder. ' + (harPris ? 'Hver pris har sin egen video: tryk på prisen under "Sæsonens priser" længere nede. ' : '') + 'Lyden er D9-sangene.' });
       const video = el('video', { controls: true, preload: 'none', playsInline: true }), om = el('p', { className: 'ssnv-om' });
       const knapper = [];
       const vis = (x) => {
