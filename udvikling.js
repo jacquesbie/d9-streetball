@@ -14,7 +14,7 @@
   var chip = modes && modes.querySelector('button[data-mode=udv]');
   if (!box || !chip || !PG.length || !window.d3) return;
   var STATS = [
-    { id: 'PTS', navn: 'Point' }, { id: 'FGP', navn: 'Skud-%', pct: ['FGM', 'FGA'] }, { id: 'P2P', navn: "2'er-%", pct: ['P2M', 'P2A'] },
+    { id: 'PTS', navn: 'Point' }, { id: 'FGA', navn: 'Afslutninger' }, { id: 'FGP', navn: 'Skud-%', pct: ['FGM', 'FGA'] }, { id: 'P2P', navn: "2'er-%", pct: ['P2M', 'P2A'] },
     { id: 'REB', navn: 'Rebounds' }, { id: 'OREB', navn: 'Offensive rebounds' }, { id: 'DREB', navn: 'Defensive rebounds' },
     { id: 'AST', navn: 'Assists' }, { id: 'STL', navn: 'Steals' }, { id: 'BLK', navn: 'Blocks' },
     { id: 'TOV', navn: 'Boldtab', lavGod: true }, { id: 'PM', navn: '+/-', raa: true, fortegn: true },
