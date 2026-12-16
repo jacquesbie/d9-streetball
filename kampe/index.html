@@ -156,6 +156,14 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
 .km-t tbody tr:last-child > * { border-bottom: 0; }
 #season-days td:first-child { white-space: nowrap; }
 .km-t td:last-child, .km-t th:last-child { padding-right: 0; }
+/* 16 Dec 2026 (Jacob): a full box score under every game, one table per team; the name column stays put when it scrolls */
+.km-box-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-md); }
+.km-box-wrap > * { min-width: 0; }
+.km-box-h { font-size: var(--fs-caption); font-weight: 600; color: var(--color-fg-muted); margin: 0 0 2px; }
+.km-box { font-size: var(--fs-caption); }
+.km-box th, .km-box td { padding: 5px 8px 5px 0; }
+.km-box th:first-child, .km-box td:first-child { position: sticky; left: 0; z-index: 1; background: var(--color-panel); white-space: nowrap; padding-right: 10px; }
+.km-box tr.tot td { font-weight: 600; border-top: 1px solid var(--color-border-line); }
 .km-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin-right: 6px; }
 .km-dot.w { background: var(--team1); } .km-dot.l { background: var(--team2); }
 .km-link { white-space: nowrap; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline;
@@ -258,6 +266,11 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
       <div><h3 class="d9-sub">Hold mod hold</h3><div class="km-cmp" id="game-cmp"></div></div>
       <div><h3 class="d9-sub">Spillerne og Game Score</h3><p class="km-potg-line" id="game-potg"></p><div class="km-scroll" id="game-scorers"></div>
         <p class="d9-note" id="game-gs-note">Game Score samler en spillers kamp i ét tal: point + 0,4 × kurve − 0,7 × skud + 0,7 × offensive rebounds + 0,3 × defensive rebounds + steals + 0,7 × assists + 0,7 × blocks − turnovers. Kampens spiller er den med kampens højeste Game Score; står to lige, går den til vinderholdet.</p></div>
+    </div>
+    <div id="box-block" style="display:grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-sm)">
+      <h3 class="d9-sub">Box score</h3>
+      <div id="game-box" class="km-box-wrap"></div>
+      <p class="d9-note">Kampens egne tal for hver spiller, ikke formatjusteret. MIN minutter, PTS point, FGM–FGA kurve og skud, 2PM–2PA 2'ere, REB rebounds (OREB offensive, DREB defensive), AST assists, STL steals, BLK blocks, TOV turnovers, SA screen-assists, +/- holdets point minus modstandernes, mens spilleren var på banen, Meter løbet i hele kampen. – betyder, at tallet ikke er målt i kampen.</p>
     </div>
     <div id="court-block" style="display:grid; gap: var(--gap-sm)">
       <h3 class="d9-sub">Hvor på banen</h3>
@@ -665,7 +678,39 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
       el('tbody', {}, ...pr.map((r) => el('tr', { className: r === mvp ? 'potg' : '' }, el('td', {}, el('span', { className: 'km-dot ' + m.side(r) }), r.player,
         r === mvp ? el('span', { className: 'km-potg', textContent: '★', title: 'Kampens spiller', ariaLabel: 'Kampens spiller' }) : null), cell(gsOk ? gsTxt(r) : null), cell(r.PTS),
         cell(r.FGA != null ? r.FGM + '/' + r.FGA : null), cell(r.REB), cell(r.AST), cell(r.PM == null ? null : (r.PM > 0 ? '+' : '') + r.PM))))));
+    drawBox(m);
     COURT.only = null; drawCourt(m);
+  }
+
+  // 16 Dec 2026 (Jacob: "under alle kampe ... box scores for alle dem som spillede med"): every player on the line-ups,
+  // raw numbers for the one game (the front page's labels), winners first, a team row under each.
+  function drawBox(m) {
+    const g = m.g, byName = new Map(m.rows.map((r) => [r.player, r]));
+    const v = (r, k) => (r ? nz(r[k]) : null);
+    const pair = (a, b) => (a == null || b == null ? '–' : a + '–' + b);
+    const pc = (a, b) => (a == null || b == null || !b ? '–' : Math.round((100 * a) / b) + '\u00a0%');
+    const sg = (x) => (x == null ? '–' : (x > 0 ? '+' : '') + String(x).replace('-', '−'));
+    const COLS = [['MIN', 'Minutter'], ['PTS', 'Point'], ['FGM–FGA', 'Kurve og skud'], ['FG%', 'Skud-%'], ['2PM–2PA', '2\'ere og forsøg'],
+      ['REB', 'Rebounds'], ['OREB', 'Offensive rebounds'], ['DREB', 'Defensive rebounds'], ['AST', 'Assists'], ['STL', 'Steals'],
+      ['BLK', 'Blocks'], ['TOV', 'Turnovers'], ['SA', 'Screen-assists'], ['+/-', 'Plus/minus'], ['Meter', 'Meter løbet']];
+    const line = (r) => [r && r.MIN != null ? dk(Number(r.MIN), 1) : '–', v(r, 'PTS') ?? '–', pair(v(r, 'FGM'), v(r, 'FGA')), pc(v(r, 'FGM'), v(r, 'FGA')),
+      pair(v(r, 'P2M'), v(r, 'P2A')), v(r, 'REB') ?? '–', v(r, 'OREB') ?? '–', v(r, 'DREB') ?? '–', v(r, 'AST') ?? '–', v(r, 'STL') ?? '–',
+      v(r, 'BLK') ?? '–', v(r, 'TOV') ?? '–', v(r, 'SAST') ?? '–', sg(v(r, 'PM')), v(r, 'DIST') != null ? Math.round(v(r, 'DIST')) : '–'];
+    const team = (s) => {
+      const ps = (s === 'w' ? g.winners : g.losers) || [];
+      const rs = ps.map((p) => ({ p, r: byName.get(p) || null }))
+        .sort((a, b) => (v(b.r, 'PTS') ?? -1) - (v(a.r, 'PTS') ?? -1) || a.p.localeCompare(b.p, 'da'));
+      const sum = (k) => { const xs = rs.map((x) => v(x.r, k)); return xs.some((x) => x == null) ? null : xs.reduce((a, b) => a + b, 0); };
+      const T = {}; for (const k of ['PTS', 'FGM', 'FGA', 'P2M', 'P2A', 'REB', 'OREB', 'DREB', 'AST', 'STL', 'BLK', 'TOV', 'SAST']) T[k] = sum(k);
+      const tl = line(T); tl[0] = ''; tl[13] = ''; tl[14] = '';
+      const head = s === 'w' ? 'Vindere' : 'Tabere', pts = s === 'w' ? m.off.w : m.off.l;
+      return el('div', {}, el('p', { className: 'km-box-h' }, el('span', { className: 'km-dot ' + s }), head + (pts != null ? ' · ' + pts + ' point' : '')),
+        el('div', { className: 'km-scroll' }, el('table', { className: 'km-t km-box' },
+          el('thead', {}, el('tr', {}, el('th', { textContent: 'Spiller' }), ...COLS.map(([h, t]) => el('th', { className: 'num', textContent: h, title: t })))),
+          el('tbody', {}, ...rs.map(({ p, r }) => el('tr', {}, el('td', { textContent: p }), ...line(r).map((x) => el('td', { className: 'num', textContent: String(x) })))),
+            el('tr', { className: 'tot' }, el('td', { textContent: 'Holdet' }), ...tl.map((x) => el('td', { className: 'num', textContent: String(x) })))))));
+    };
+    $('#game-box').replaceChildren(team('w'), team('l'));
   }
 
 
