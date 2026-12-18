@@ -49,7 +49,11 @@ for mappe, undermapper, filer in os.walk(ROD, topdown=False):
         if ret(d) != d and d not in SPRING:
             gl, ny = os.path.join(mappe, d), os.path.join(mappe, ret(d))
             if os.path.exists(ny):
-                shutil.rmtree(gl)
+                # 18 Dec 2026: a freshly built folder (more than the redirect stub) replaces the old one
+                if len(os.listdir(gl)) > 1:
+                    shutil.rmtree(ny); os.rename(gl, ny)
+                else:
+                    shutil.rmtree(gl)
             else:
                 os.rename(gl, ny)
             aendret += 1
