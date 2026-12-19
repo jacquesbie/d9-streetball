@@ -1,6 +1,10 @@
 [
  {
   "d": "2026-12-19",
+  "t": "Spillerklippene og spillervideoerne fra 14. dec. er skåret om. De var skåret 3-6 sekunder for sent (klipværktøjet regnede med 30 billeder i sekundet, kameraet optager 29,97), så de viste mest checket efter kurven. Kampvideoer, highlight-video og tal er ikke ændret."
+ },
+ {
+  "d": "2026-12-19",
   "t": "Nyt kort på Avanceret: D9 score. Ét tal pr. spiller, point pr. kamp over en gennemsnitsspiller (holdeffekt 0,65, boks 0,45, forsvar 0,20; vægtene valgt efter, hvad der bedst forudsagde kampe, tallet ikke havde set). Følger filtrene."
  },
  {
