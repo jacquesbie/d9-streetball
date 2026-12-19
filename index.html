@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-19T07:46|8f3f1776a6d4ddf0">
+<meta name="d9-opdateret" content="2026-12-19T07:54|eb9b59fadccc410b">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -350,7 +350,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-19T07:46">19. dec. 2026 kl. 07:46</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-19T07:54">19. dec. 2026 kl. 07:54</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent i de valgte kampe: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -572,6 +572,15 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
       <p class="d9-nem-head" id="nem-mak-head"></p>
       <div class="d9-scroll" id="nem-mak-table" data-source="player_games"></div>
       <p class="d9-note">Spillerens PER i kampene sammen med hver makker, mod spillerens PER i alle de andre valgte kampe. PER samler point, skud, rebounds, assists, steals, blocks og turnovers i ét tal, hvor 15 er snittet i kampen. Bedste og sværeste makker kræver mindst 3 kampe sammen og 3 uden; færre kampe står nederst i gråt. Tallene følger filtrene øverst og bygger på få kampe, så læs dem som en pejling.</p>
+    </div>
+  </section>
+
+  <section class="d9-card" id="d9score-card" aria-labelledby="d9s-h">
+    <div><h2 id="d9s-h">D9 score</h2>
+      <p class="d9-note">Ét tal for, hvor meget en spiller er værd: point pr. kamp i forhold til en gennemsnitsspiller i de samme kampe. +1,0 betyder, at holdet i snit vinder med cirka 1 point mere med spilleren end med en gennemsnitsspiller. Kampene spilles til 11, så tallet regnes pr. kamp, aldrig pr. minut, og rå point tæller ikke: en kurv giver kun plus, når den kommer på færre skud, end en gennemsnitsspiller ville bruge. Scoren har tre dele. <b>Holdeffekt</b> er det justerede +/- fra Impact. <b>Boks</b> er point minus skud gange kampens point pr. skud, plus assists, screen-assists, rebounds, steals, blocks og boldtab regnet om til point ud fra kampens point pr. angreb. <b>Forsvar</b> er, hvor mange færre point den direkte modstander scorer pr. angreb mod spilleren end ellers (fra nemesis-parrene). Vægtene 0,65 (holdeffekt), 0,45 (boks) og 0,20 (forsvar) er valgt, fordi den blanding bedst forudsagde resultatet af kampe, scoren ikke havde set (målt 19. dec. 2026 på 30 kampe: holdeffekten alene ramte vinderen i 27, boks i 21, forsvar i 17). Boks og forsvar trækkes mod 0 med få kampe. Forskelle under cirka 1 point er ikke sikre. Formatjusteret. Følger filtrene øverst; spillere med under 10 kampe står med gråt.</p></div>
+    <div class="d9-grid2" style="min-width:0">
+      <div style="min-width:0"><h3 class="d9-sub3">D9 score (point pr. kamp over snit)</h3><div class="d9-chart" id="d9s-chart" data-source="player_games matchups"></div></div>
+      <div class="d9-scroll" id="d9s-table" data-source="player_games matchups" style="min-width:0"></div>
     </div>
   </section>
 
@@ -862,7 +871,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 </div>
 
 
-<p class="d9-foot">Opdateret 19. dec. 2026 kl. 07:46 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3), 14. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 19. dec. 2026 kl. 07:54 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3), 14. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -895,7 +904,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
     { id: 'hold', navn: 'Hold og dueller', om: 'Elo, nemesis, makkerpar, trioer og on/off', kort: ['elo-card', 'nemesis-card', 'duos-card', 'trio-card'] },
     { id: 'grafer', navn: 'Grafer', om: 'Hvor ligger du? 2x2-grafer med snit og tendenslinje, og byg din egen', kort: ['graf-card'] },
     { id: 'banen', navn: 'Banen', om: 'Hvor på banen skud, assists og rebounds falder', kort: ['heat-card'] },
-    { id: 'avanceret', navn: 'Avanceret', om: 'Impact, vinderchance, skudkvalitet, curiosum og pivot', kort: ['impact-card', 'adv-card', 'curi-card', 'pivot'] },
+    { id: 'avanceret', navn: 'Avanceret', om: 'D9 score, impact, vinderchance, skudkvalitet, curiosum og pivot', kort: ['d9score-card', 'impact-card', 'adv-card', 'curi-card', 'pivot'] },
     { id: 'sjove', navn: 'Priser og sjove tal', om: 'Sæsonens priser, rekorder, indsigter og sjove tal', kort: ['season-card', 'fun-card', 'insights'] },
     { id: 'om', navn: 'Om tallene', om: 'Sådan tælles det, pålidelighed og datakvalitet', kort: ['rules-card', 'rel-card', 'games-card'] },
     { href: 'hold/', navn: 'Holdgenerator', om: 'Lav to lige hold af dem, der er mødt op' },
@@ -957,7 +966,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
     { id: 'grafer', navn: 'Grafer', kort: ['saeson-card', 'graf-card'] },
     { id: 'banen', navn: 'Banen', kort: ['saeson-card', 'heat-card'] },
     { id: 'spillestil', navn: 'Spillestil', kort: ['saeson-card', 'style-card'] },
-    { id: 'avanceret', navn: 'Avanceret', kort: ['saeson-card', 'impact-card', 'adv-card', 'curi-card', 'pivot'] },
+    { id: 'avanceret', navn: 'Avanceret', kort: ['saeson-card', 'd9score-card', 'impact-card', 'adv-card', 'curi-card', 'pivot'] },
     { id: 'sjove', navn: 'Sjove tal', kort: ['saeson-card', 'fun-card', 'insights'] },
   ];
   let del = null, vist = side.kort;
@@ -3103,6 +3112,75 @@ function drawImpact(sel) {
   if (!bars.length) failLine(impChart, 'For få kampe med resultat i de valgte kampe.');
 }
 
+// ---------- D9 score ----------
+// 19 Dec 2026 (Jacob: "Smid den under avanceret og kald den d9 score"): one number, points per game over an average
+// player in the same games. Parts and weights measured 19 Dec (~/HoopStatsLocal/lokal/score: score.py, rel.py, loo.py):
+// held-out games were predicted best by 0.65 x adjusted +/- (format-adjusted margins) + 0.45 x box value + 0.20 x direct
+// defence; box and defence shrunk with n / (n + 3) games. Box: PTS - FGA x game points per shot, AST 0.5 and SAST 0.3 x
+// points per basket, OREB 0.7 / DREB 0.3 / STL 1 / BLK 0.6 / TOV -1 x points per possession (FGA - OREB + TOV), the last
+// four parts centred per game; every part x the format factor.
+const D9S_W = { hold: 0.65, box: 0.45, def: 0.20 }, D9S_K = 3, d9sTable = $('#d9s-table'), d9sChart = $('#d9s-chart'), d9sTip = d9sChart ? makeTip(d9sChart) : null;
+function d9ScoreRows(sel) {
+  const byG = new Map(), G = new Map(sel.games.map((g) => [g.game_id, g]));
+  for (const r of sel.rows) { if (!byG.has(r.game_id)) byG.set(r.game_id, []); byG.get(r.game_id).push(r); }
+  const n = (r, k) => Number(r[k]) || 0, st = new Map(), S = (p) => { if (!st.has(p)) st.set(p, { player: p, gp: 0, box: 0, dg: 0, def: 0 }); return st.get(p); };
+  const players = [...new Set(sel.rows.map((r) => r.player))].sort((a, b) => a.localeCompare(b, 'da')), idx = new Map(players.map((p, i) => [p, i]));
+  const X = [], y = [];
+  for (const [gid, rs] of byG) {
+    const fk = fmtK(G.get(gid) || rs[0]), pts = rs.reduce((t, r) => t + n(r, 'PTS'), 0), fga = rs.reduce((t, r) => t + n(r, 'FGA'), 0), fgm = rs.reduce((t, r) => t + n(r, 'FGM'), 0);
+    const poss = rs.reduce((t, r) => t + n(r, 'FGA') - n(r, 'OREB') + n(r, 'TOV'), 0);
+    if (fga > 0 && poss > 0) {
+      const ppa = pts / fga, ppp = pts / poss, ppm = pts / Math.max(1, fgm);
+      const part = rs.map((r) => { const dreb = r.DREB != null ? n(r, 'DREB') : n(r, 'REB') - n(r, 'OREB');
+        return [r, n(r, 'PTS') - n(r, 'FGA') * ppa, 0.5 * ppm * n(r, 'AST') + 0.3 * ppm * n(r, 'SAST') + 0.7 * ppp * n(r, 'OREB') + 0.3 * ppp * dreb + ppp * n(r, 'STL') + 0.6 * ppp * n(r, 'BLK') - ppp * n(r, 'TOV')]; });
+      const mean = part.reduce((t, q) => t + q[2], 0) / part.length;
+      for (const [r, a, b] of part) { const s = S(r.player); s.gp += 1; s.box += (a + b - mean) * fk; }
+    }
+    const A = rs.find((r) => r.team === 'A'), L = num(G.get(gid) && G.get(gid).length_min);
+    if (A && A.team_pts != null && A.opp_pts != null) {
+      const x = new Array(players.length).fill(0);
+      for (const r of rs) { const sh = r.MIN != null && L ? Math.min(1, Number(r.MIN) / L) : 1; x[idx.get(r.player)] += r.team === 'A' ? sh : -sh; }
+      X.push(x); y.push((Number(A.team_pts) - Number(A.opp_pts)) * fk);
+    }
+  }
+  const b = X.length ? ridge(X, y, IMP_LAMBDA) : players.map(() => 0);
+  const M = dset('matchups');
+  if (M.status === 'ok') {
+    const ids = new Set(byG.keys()), mu = M.data.filter((m) => ids.has(m.game_id)), att = new Map();
+    for (const m of mu) { const a = att.get(m.player) || [0, 0]; a[0] += Number(m.pts) || 0; a[1] += Number(m.seqs) || 0; att.set(m.player, a); }
+    const tp = [...att.values()].reduce((t, a) => t + a[0], 0), ts = [...att.values()].reduce((t, a) => t + a[1], 0), base = ts ? tp / ts : 0;
+    const dgames = new Map();
+    for (const m of mu) {
+      const a = att.get(m.player), rate = (a[0] + 20 * base) / (a[1] + 20), s = S(m.defender);
+      s.def += (rate * (Number(m.seqs) || 0) - (Number(m.pts) || 0)) * fmtK(G.get(m.game_id));
+      if (!dgames.has(m.defender)) dgames.set(m.defender, new Set()); dgames.get(m.defender).add(m.game_id);
+    }
+    for (const [p, gs] of dgames) S(p).dg = gs.size;
+  }
+  return [...st.values()].filter((s) => s.gp).map((s) => {
+    const box = s.box / s.gp, def = s.dg ? s.def / s.dg : 0, hold = b[idx.get(s.player)] || 0;
+    const o = { player: s.player, gp: s.gp, hold: D9S_W.hold * hold, box: D9S_W.box * box * (s.gp / (s.gp + D9S_K)), def: s.dg ? D9S_W.def * def * (s.dg / (s.dg + D9S_K)) : 0 };
+    o.score = o.hold + o.box + o.def; return o;
+  });
+}
+function drawD9Score(sel) {
+  const rows = d9ScoreRows(sel).filter((r) => r.gp >= 2).sort((a, b) => b.score - a.score || a.player.localeCompare(b.player, 'da'));
+  const table = document.createElement('table'), hr = table.createTHead().insertRow();
+  for (const l of ['Spiller', 'Kampe', 'D9 score', 'Holdeffekt', 'Boks', 'Forsvar']) { const t = document.createElement('th'); t.scope = 'col'; t.textContent = l; hr.append(t); }
+  const tb = table.createTBody();
+  for (const r of rows) {
+    const tr = tb.insertRow(); if (r.gp < AW_MIN) tr.className = 'small';
+    const t0 = document.createElement('th'); t0.scope = 'row'; t0.textContent = r.player; tr.append(t0);
+    for (const v of [String(r.gp), sgn(r.score), sgn(r.hold), sgn(r.box), sgn(r.def)]) tr.insertCell().textContent = v;
+  }
+  if (!rows.length) { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.className = 'na'; td.textContent = 'Ingen spillere med mindst 2 kampe i de valgte kampe.'; }
+  d9sTable.replaceChildren(table);
+  const bars = rows.filter((r) => r.gp >= 3).map((r) => ({ key: r.player, v: r.score, txt: sgn(r.score),
+    tip: [r.player, 'D9 score: ' + sgn(r.score) + ' point pr. kamp over snit', 'Holdeffekt ' + sgn(r.hold) + ' · boks ' + sgn(r.box) + ' · forsvar ' + sgn(r.def), r.gp + ' kampe'] }));
+  hbars(d9sChart, d9sTip, bars, 'D9 score pr. spiller');
+  if (!bars.length) failLine(d9sChart, 'For få kampe i de valgte filtre.');
+}
+
 // ---------- fun stats ----------
 const funTable = $('#fun-table'), FUN_MIN = 3;          // games with a running score needed for a per-game title
 function drawFun(sel) {
@@ -4812,7 +4890,7 @@ function drawAll() {
   }
   $('#ins-wl').hidden = !wl; $('#ins-duo').hidden = !du[0]; $('#ins-twos').hidden = !vals['twos.player'];
   safe(boxTable, () => drawBox(sel)); safe(grafPlot, () => drawGraf(sel)); safe($('#scout-keys'), drawScout); safe($('#awards'), drawSeasonCards); safe(heatBox, () => drawHeat(sel));
-  safe(styleBars, () => drawStyle(sel)); safe(nemBox, () => drawNemesis(sel)); safe($('#nem-mak-table'), () => drawMak(sel)); safe(impChart, () => drawImpact(sel)); safe(advChart, () => drawAdv(sel)); safe($('#curi-list'), () => drawCuri(sel));
+  safe(styleBars, () => drawStyle(sel)); safe(nemBox, () => drawNemesis(sel)); safe($('#nem-mak-table'), () => drawMak(sel)); safe(d9sChart, () => drawD9Score(sel)); safe(impChart, () => drawImpact(sel)); safe(advChart, () => drawAdv(sel)); safe($('#curi-list'), () => drawCuri(sel));
   safe($('#trio-table'), () => drawTrios(sel)); safe(tableBox, () => drawPivot(sel)); safe($('#duos'), () => drawDuos(du)); safe(null, () => drawGames(sel));
   safe($('#rel-now'), drawReliab); safe(document.getElementById('pc-page'), drawPcPage);
   safe(document.getElementById('ssn-body'), drawSaeson);
