@@ -132,27 +132,15 @@
   "sek": 19
  },
  {
-  "fil": "gamescore_jacob_2026-11-02-k1.mp4",
-  "v": "c6f4a2d7",
-  "titel": "Højeste Game Score",
-  "vaerdi": 7.2,
-  "spiller": "Jacob",
-  "game_id": "2026-11-02-k1",
-  "kamp": "2. nov · Kamp 1",
-  "klip": 26,
-  "i_alt": 26,
-  "sek": 130
- },
- {
   "fil": "gamescore_jacob_2026-12-14-k5.mp4",
-  "v": "86dab4d0",
+  "v": "bad7ee3c",
   "titel": "Højeste Game Score",
-  "vaerdi": 7.2,
+  "vaerdi": 8.6,
   "spiller": "Jacob",
   "game_id": "2026-12-14-k5",
   "kamp": "14. dec · Kamp 5",
-  "klip": 20,
-  "i_alt": 20,
+  "klip": 21,
+  "i_alt": 21,
   "sek": 106
  },
  {
