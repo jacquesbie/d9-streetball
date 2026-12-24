@@ -5,6 +5,9 @@ Jacob, 29. nov. 2026: "der står ikke øverst hvornår sitet var ændret. Det sk
 tidspunktet, når den selv bygger nyt indhold, så ændringer lavet direkte i site-mappen (fx udvikling.js) fik det ikke
 med. deploy.sh kører derfor dette script, hver gang der er noget at udgive. Udgiver du uden deploy.sh, så kør det selv
 før commit: python3 saet-tid.py
+
+Fra 13. dec. 2026 kører GitHub Action'en .github/workflows/udgiv.yml også dette script ved hvert push til main, på den
+kopi der udgives, så tidspunktet passer, selv hvis ingen har kørt det lokalt.
 """
 import os
 import pathlib
