@@ -1,5 +1,9 @@
 [
  {
+  "d": "2026-12-24",
+  "t": "Sæsonens priser er nu hemmelige, til sæsonen er slut: Rekorder og sjove tal viser ikke længere, hvem der fører til MVP, årets forsvarsspiller, Clutch Player, Most Improved, årets makkerpar og Mr. Vertical, og vinderne afsløres først som sæsonpriser. Ældre linjer her i loggen, der nævnte dem, er forkortet. Tallene øverst på forsiden (de seneste 3 spilledage), rekorderne og alle andre tal er uændrede."
+ },
+ {
   "d": "2026-12-23",
   "t": "Trænerrapporterne for Jacob, Casper, Thomas, Benjamin, Nicklas, Moltved, Philip og Frederik er opdateret med 7. og 14. dec.: 456 spilsekvenser fra de to dage er set igennem, tallene og konklusionerne er regnet om, og hver rapport har fået nye klip fra december. Rapporterne for Faber, Nicehair og Daniel er uændrede, fordi de ikke spillede de dage."
  },
@@ -29,7 +33,7 @@
  },
  {
   "d": "2026-12-22",
-  "t": "14. dec.: hele dagen er set igennem igen af to blinde kig uden lister. Rettet, hvor begge kig var enige, og hvor tallet ikke byggede på ejerens svar: syv bomskud, der manglede, er lagt ind (kamp 2, 3 og 5), to bomskud har fået ny skytte, to returer ny spiller, fire bomskud er ændret til 2-pointsforsøg, og fire steals er lagt til. Slutresultaterne er uændrede. Hop fra 7. og 14. dec. er målt og med i Mr. Vertical (Nicklas fører stadig med 42,4 cm); fire ældre hopmål er taget ud efter billedkontrol."
+  "t": "14. dec.: hele dagen er set igennem igen af to blinde kig uden lister. Rettet, hvor begge kig var enige, og hvor tallet ikke byggede på ejerens svar: syv bomskud, der manglede, er lagt ind (kamp 2, 3 og 5), to bomskud har fået ny skytte, to returer ny spiller, fire bomskud er ændret til 2-pointsforsøg, og fire steals er lagt til. Slutresultaterne er uændrede. Hop fra 7. og 14. dec. er målt og med i hoptallene; fire ældre hopmål er taget ud efter billedkontrol."
  },
  {
   "d": "2026-12-22",
@@ -41,7 +45,7 @@
  },
  {
   "d": "2026-12-22",
-  "t": "Mr. Vertical har fået en video: tryk på \"Se hoppet\" på prisen for at se det højeste målte hop, først i normal fart og så langsomt. Videoen skifter af sig selv, når en anden hopper højere. Philips højde (185 cm) er nu oplyst, så hans hoptal er ikke længere foreløbige; tallene er de samme."
+  "t": "Philips højde (185 cm) er nu oplyst, så hans hoptal er ikke længere foreløbige; tallene er de samme."
  },
  {
   "d": "2026-12-22",
@@ -69,7 +73,7 @@
  },
  {
   "d": "2026-12-19",
-  "t": "Nemesis-tabellen: \"Point pr. 10 min\" og \"± ift. andre\" er nu formatjusteret ligesom skuddene (4 mod 4 regnet om til 3 mod 3). Eksempel: Faber mod Jacob 5,1 → 5,5 point pr. 10 min. De talte point, FGM–FGA og hvem der er nemesis og yndlingsmodstander er uændret. Samme justering gælder nu skud-delen af Årets forsvarsspiller: rækkefølgen er den samme (Moltved, Faber, Frederik), teksten viser −2,9 skud pr. 10 min mod før −3,0. I spillerteksterne har Daniel og Nicklas fået sætningen om, at deres direkte modstandere scorer mindre end normalt."
+  "t": "Nemesis-tabellen: \"Point pr. 10 min\" og \"± ift. andre\" er nu formatjusteret ligesom skuddene (4 mod 4 regnet om til 3 mod 3). Eksempel: Faber mod Jacob 5,1 → 5,5 point pr. 10 min. De talte point, FGM–FGA og hvem der er nemesis og yndlingsmodstander er uændret. Samme justering gælder nu skud-delen af Årets forsvarsspiller, og rækkefølgen er den samme. I spillerteksterne har Daniel og Nicklas fået sætningen om, at deres direkte modstandere scorer mindre end normalt."
  },
  {
   "d": "2026-12-19",
@@ -193,7 +197,7 @@
  },
  {
   "d": "2026-12-12",
-  "t": "Nye regler for sæsonens priser: en pris kræver nu mindst 10 kampe, og årets makkerpar mindst 5 kampe sammen (før 4 kampe med fuld box score og 4 kampe sammen). Årets forsvarsspiller er derfor nu Faber (før Philip), Clutch Player er Casper (før Philip), og årets makkerpar er Casper + Faber, delt med Faber + Thomas (før Faber + Frederik); MVP (Faber) og Most Improved (Moltved) er uændrede. Nemesis-tabellen viser nu også, hvor tit man kommer til afslutning mod hver direkte modstander: skud pr. 10 min og forskellen til ens eget snit (formatjusteret), en linje i teksten over tabellen og en ny kolonne i oversigten med den modstander, man skyder mest og mindst imod. Fanen Sæsoner er taget af siden, indtil sæsonen er færdig, og de foreløbige sæsonvideoer (195 MB) er taget ned sammen med den; det hele ligger klar til den dag, nu med én video pr. pris, som åbnes fra prisens felt, spillervideoer i fuld størrelse og en afstemning om årets mål. Fremover ligger der kun kampvideoer for de seneste 2 spilledage. Ingen kamptal er ændret."
+  "t": "Nye regler for sæsonens priser: en pris kræver nu mindst 10 kampe, og årets makkerpar mindst 5 kampe sammen (før 4 kampe med fuld box score og 4 kampe sammen). Nemesis-tabellen viser nu også, hvor tit man kommer til afslutning mod hver direkte modstander: skud pr. 10 min og forskellen til ens eget snit (formatjusteret), en linje i teksten over tabellen og en ny kolonne i oversigten med den modstander, man skyder mest og mindst imod. Fanen Sæsoner er taget af siden, indtil sæsonen er færdig, og de foreløbige sæsonvideoer (195 MB) er taget ned sammen med den; det hele ligger klar til den dag, nu med én video pr. pris, som åbnes fra prisens felt, spillervideoer i fuld størrelse og en afstemning om årets mål. Fremover ligger der kun kampvideoer for de seneste 2 spilledage. Ingen kamptal er ændret."
  },
  {
   "d": "2026-12-12",
@@ -333,7 +337,7 @@
  },
  {
   "d": "2026-12-02",
-  "t": "Formatjusteret er nu udgangspunktet overalt: alle tal pr. kamp i scouting-rapporten, priserne, sjove tal, avancerede tal (Game Score, point over forventet) og tabellen under Avanceret er regnet om til 3 mod 3 (tal fra 4 mod 4 ganges med 4/3). Følger: Årets forsvarsspiller Philip vises med 2,00 steals og 0,33 blocks pr. kamp (før 1,50 og 0,25), Clutch Player Philip med 1,33 clutch-point (før 1,00), flest vinderkurve pr. kamp er nu delt mellem Faber og Philip (0,33), og NBA-ligheden er ændret for Nicehair (Kel'el Ware → Jabari Smith Jr.) og Casper (Kyrie Irving → Anthony Edwards). Prisvinderne er de samme. Ikke regnet om: totaler, rekorder i en enkelt kamp, procenter, andele, +/-, Elo, PER, PIE og WPA."
+  "t": "Formatjusteret er nu udgangspunktet overalt: alle tal pr. kamp i scouting-rapporten, priserne, sjove tal, avancerede tal (Game Score, point over forventet) og tabellen under Avanceret er regnet om til 3 mod 3 (tal fra 4 mod 4 ganges med 4/3). Følger: flest vinderkurve pr. kamp er nu delt mellem Faber og Philip (0,33), og NBA-ligheden er ændret for Nicehair (Kel'el Ware → Jabari Smith Jr.) og Casper (Kyrie Irving → Anthony Edwards). Prisvinderne er de samme. Ikke regnet om: totaler, rekorder i en enkelt kamp, procenter, andele, +/-, Elo, PER, PIE og WPA."
  },
  {
   "d": "2026-12-02",
@@ -397,13 +401,13 @@
  },
  {
   "d": "2026-11-27",
-  "t": "Hoppehøjderne er regnet om med spillernes rigtige højder (Casper, Frederik og Benjamin 170 cm, Moltved 192 cm, Nicehair 190 cm, resten 185 cm) i stedet for 185 cm til alle. Mr. Vertical er stadig Nicklas (42 cm), nu foran Moltved (42 cm, før 40) og Faber (39 cm); de tre ligger fortsat inden for måleusikkerheden. Max vertical: Casper 37 → 34 cm, Benjamin 31 → 29, Frederik 29 → 26, Nicehair 27 → 28. Ingen andre tal er ændret.",
+  "t": "Hoppehøjderne er regnet om med spillernes rigtige højder (Casper, Frederik og Benjamin 170 cm, Moltved 192 cm, Nicehair 190 cm, resten 185 cm) i stedet for 185 cm til alle. Max vertical: Casper 37 → 34 cm, Benjamin 31 → 29, Frederik 29 → 26, Nicehair 27 → 28. Ingen andre tal er ændret.",
   "l": "2026-11-26/",
   "lt": "Alle ændringer 26.–27. nov. og effekten på hver spillers tal"
  },
  {
   "d": "2026-11-27",
-  "t": "Ny pris under Sæsonens priser: Mr. Vertical, det højeste målte hop på et skud. Nicklas har det højeste (42 cm, 17. okt, kamp 1) foran Moltved (40 cm) og Faber (39 cm); forskellen er mindre end måleusikkerheden på ca. 4 cm. Hver spillers gennemsnitlige hop og max vertical står nu under navnet i scouting-rapporten og i trænerrapporten. Hoppene er kun målt på egne skud, og alle er indtil videre regnet som 185 cm høje. Ingen andre tal er ændret af dette.",
+  "t": "Ny pris under Sæsonens priser: Mr. Vertical, det højeste målte hop på et skud. Hver spillers gennemsnitlige hop og max vertical står nu under navnet i scouting-rapporten og i trænerrapporten. Hoppene er kun målt på egne skud, og alle er indtil videre regnet som 185 cm høje. Ingen andre tal er ændret af dette.",
   "l": "2026-11-26/",
   "lt": "Alle ændringer 26.–27. nov. og effekten på hver spillers tal"
  },

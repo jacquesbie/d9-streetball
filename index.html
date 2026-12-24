@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-23T22:22|b3b5887e86d2d2e2">
-<meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, sæsonens priser og rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
+<meta name="d9-opdateret" content="2026-12-24T10:12|7b870ff3f9c0f02d">
+<meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500&display=swap">
@@ -350,7 +350,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-23T22:22">23. dec. 2026 kl. 22:22</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-24T10:12">24. dec. 2026 kl. 10:12</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent i de valgte kampe: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -480,10 +480,11 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
   </section>
 
   <section class="d9-card" id="season-card" aria-labelledby="season-h">
-    <div><h2 id="season-h">Sæsonens priser og rekorder</h2>
-      <p class="d9-note">Regnet på alle 3v3- og 4v4-kampe, så tallene følger selv med, når nye kampe kommer ind. Af filtrene øverst gælder kun Sæson her: vælger man en sæson, er det den sæsons priser, rekorder og stimer. Alle priser gives pr. kamp, så det ikke afgør, hvem der var med flest gange. De bruger de samme tal som scouting-rapporten, og en pris kræver mindst 10 kampe (årets makkerpar: mindst 5 kampe sammen). Hvordan hver pris findes, står under "Sådan tælles det". Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo og PER regnes ikke om; WPA i alt og de enkelte kurves WPA er heller ikke regnet om, men WPA pr. kamp er).</p></div>
+    <div><h2 id="season-h">Rekorder og stimer</h2>
+      <p class="d9-note">Regnet på alle 3v3- og 4v4-kampe, så tallene følger selv med, når nye kampe kommer ind. Af filtrene øverst gælder kun Sæson her: vælger man en sæson, er det den sæsons rekorder og stimer. Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo og PER regnes ikke om; WPA i alt og de enkelte kurves WPA er heller ikke regnet om, men WPA pr. kamp er).</p></div>
     <p class="d9-note" id="season-valgt" hidden></p>
-    <div class="d9-fun-tiles" id="awards" data-source="player_games plays"></div>
+    <p id="pris-hemmelig" style="margin:0"><b>Sæsonens priser er hemmelige, til sæsonen er slut.</b> Først da afsløres MVP, årets forsvarsspiller, Clutch Player, Most Improved, årets makkerpar og Mr. Vertical.</p>
+    <div class="d9-fun-tiles" style="display:none" id="awards" data-source="player_games plays"></div>
     <p class="d9-note" id="awards-none" hidden>Ingen priser endnu: en pris kræver mindst 10 kampe, og årets makkerpar mindst 5 kampe sammen.</p>
     <div class="d9-grid2" style="min-width:0">
       <div style="min-width:0"><h3 class="d9-sub3">Rekordbog</h3><div class="d9-scroll" id="records-table" data-source="player_games plays"></div></div>
@@ -871,7 +872,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 </div>
 
 
-<p class="d9-foot">Opdateret 23. dec. 2026 kl. 22:22 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3), 14. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 24. dec. 2026 kl. 10:12 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3), 14. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -905,7 +906,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
     { id: 'grafer', navn: 'Grafer', om: 'Hvor ligger du? 2x2-grafer med snit og tendenslinje, og byg din egen', kort: ['graf-card'] },
     { id: 'banen', navn: 'Banen', om: 'Hvor på banen skud, assists og rebounds falder', kort: ['heat-card'] },
     { id: 'avanceret', navn: 'Avanceret', om: 'D9 score, impact, vinderchance, skudkvalitet, curiosum og pivot', kort: ['d9score-card', 'impact-card', 'adv-card', 'curi-card', 'pivot'] },
-    { id: 'sjove', navn: 'Priser og sjove tal', om: 'Sæsonens priser, rekorder, indsigter og sjove tal', kort: ['season-card', 'fun-card', 'insights'] },
+    { id: 'sjove', navn: 'Rekorder og sjove tal', om: 'Rekorder, stimer, indsigter og sjove tal', kort: ['season-card', 'fun-card', 'insights'] },
     { id: 'om', navn: 'Om tallene', om: 'Sådan tælles det, pålidelighed og datakvalitet', kort: ['rules-card', 'rel-card', 'games-card'] },
     { href: 'hold/', navn: 'Holdgenerator', om: 'Lav to lige hold af dem, der er mødt op' },
     { href: 'fantasy/', navn: 'Fantasy', om: 'Roto 8-cat og player rater' },
@@ -961,7 +962,11 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
   // cards are not here; the season's own card shows Elo at the season's start and end. The awards, records and streaks are
   // in the summary on the first part, so the awards card is not repeated.
   const DELE = [
-    { id: 'overblik', navn: 'Overblik og box score', kort: ['saeson-card', 'leaders', 'boxscore', 'saeson-mere'] },
+    // 23 Dec 2026 (Jacob: "Forsiden af sæsonen skal kun være for den overordnede sæson og priser" + one page per player): the
+    // first part is the season and its awards only; the box score has its own part, and 'spiller' is the gallery or one player (&sp=)
+    { id: 'overblik', navn: 'Sæsonen og priserne', kort: ['saeson-card', 'leaders', 'saeson-mere'] },
+    { id: 'spiller', navn: 'Spillerne', kort: ['saeson-card', 'heat-card', 'style-card', 'nemesis-card'] },
+    { id: 'box', navn: 'Box score og udvikling', kort: ['saeson-card', 'boxscore'] },
     { id: 'hold', navn: 'Hold og dueller', kort: ['saeson-card', 'nemesis-card', 'duos-card', 'trio-card'] },
     { id: 'grafer', navn: 'Grafer', kort: ['saeson-card', 'graf-card'] },
     { id: 'banen', navn: 'Banen', kort: ['saeson-card', 'heat-card'] },
@@ -973,6 +978,11 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
   if (side.id === 'saeson') {
     const d = new URLSearchParams(location.search).get('del'); del = DELE.find((x) => x.id === d) || DELE[0]; vist = del.kort;
     document.documentElement.dataset.del = del.id;
+    if (del.id === 'spiller') {
+      const sp = new URLSearchParams(location.search).get('sp') || ''; window.D9_SSN_SP = sp;
+      if (sp) document.documentElement.dataset.sp = '1';
+      if (sp) params((o) => { Object.assign(o, { heatPlayer: sp, stylePlayer: sp, nemPlayer: sp, heatGame: 'all' }); }); else vist = ['saeson-card'];
+    }
     const felt = document.getElementById('ssn-dele-felt'), delNav = document.getElementById('ssn-dele'), s = new URLSearchParams(location.search).get('saeson') || '';
     if (felt && delNav) {
       DELE.forEach((x) => {
@@ -1097,9 +1107,9 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 })();
 </script>
 <script>// 27 Nov 2026 (user): award "Mr. Vertical" (highest measured jump) among the season awards, and average jump + max
-// vertical under the chosen player in the scouting card. Site only; {"video": {"spiller": "Nicklas", "sek": 8, "v": "d3b3601b"}, "metode": "Hoppehøjden er målt på spillerens egne skud (ikke rebounds eller blocks) ud fra kropspunkterne i videoen: hvor meget fødderne løfter sig over gulvet på toppen af hoppet, regnet om til cm ud fra hans egen højde i billedet. Et hop tæller kun med, når tiden i luften giver samme højde (inden for ca. 6 cm). Skud, hvor fødderne ikke ses tydeligt, hvor målingen kan have fulgt en anden spiller, eller hvor han bevæger sig meget mod eller væk fra kameraet, er sorteret fra, og de højeste hop er tjekket i videoen. Usikkerheden er ca. ±4 cm på et enkelt hop. Tallene er regnet med spillernes oplyste højder (Casper, Frederik og Benjamin 170 cm, Moltved 192 cm, Nicehair 190 cm, Philip og de øvrige 185 cm). 30. november er filmet med et nyt kamera; den dag er kun skud med, hvor fødderne og slippet er i billedet (19 hop), og kontrollen mod tiden i luften viser ingen forskel fra de tidligere dage. 7. og 14. december er filmet med et vidvinkelkamera, hvor spillerne er mindre i billedet; samme metode og samme krav er brugt (112 hop), og forskellen til tiden i luften er på niveau med de tidligere dage.", "min_n": 10, "foreloebig": {}, "spillere": {"Jacob": {"n_maalt": 67, "snit_cm": 13.9, "max_cm": 28.3, "max": {"gid": "2026-10-26-k4"}}, "Nicklas": {"n_maalt": 48, "snit_cm": 21.9, "max_cm": 42.4, "max": {"gid": "2026-10-17-k1"}}, "Nicehair": {"n_maalt": 49, "snit_cm": 14.9, "max_cm": 27.8, "max": {"gid": "2026-10-12-k1"}}, "Casper": {"n_maalt": 63, "snit_cm": 19.7, "max_cm": 33.7, "max": {"gid": "2026-09-28-k3"}}, "Thomas": {"n_maalt": 72, "snit_cm": 13.8, "max_cm": 27.4, "max": {"gid": "2026-12-14-k1"}}, "Moltved": {"n_maalt": 19, "snit_cm": 21.3, "max_cm": 41.7, "max": {"gid": "2026-11-02-k2"}}, "Benjamin": {"n_maalt": 25, "snit_cm": 15.2, "max_cm": 28.7, "max": {"gid": "2026-11-23-k2"}}, "Frederik": {"n_maalt": 19, "snit_cm": 18.3, "max_cm": 26.3, "max": {"gid": "2026-10-26-k3"}}, "Daniel": {"n_maalt": 19, "snit_cm": 8.7, "max_cm": 28.5, "max": {"gid": "2026-11-23-k2"}}, "Faber": {"n_maalt": 16, "snit_cm": 20.6, "max_cm": 38.5, "max": {"gid": "2026-11-16-k3"}}, "Philip": {"n_maalt": 21, "snit_cm": 19.0, "max_cm": 27.0, "max": {"gid": "2026-12-14-k3"}}}} = coach/hop/hop.json (build_site.py).
+// vertical under the chosen player in the scouting card. Site only; {"video": null, "metode": "Hoppehøjden er målt på spillerens egne skud (ikke rebounds eller blocks) ud fra kropspunkterne i videoen: hvor meget fødderne løfter sig over gulvet på toppen af hoppet, regnet om til cm ud fra hans egen højde i billedet. Et hop tæller kun med, når tiden i luften giver samme højde (inden for ca. 6 cm). Skud, hvor fødderne ikke ses tydeligt, hvor målingen kan have fulgt en anden spiller, eller hvor han bevæger sig meget mod eller væk fra kameraet, er sorteret fra, og de højeste hop er tjekket i videoen. Usikkerheden er ca. ±4 cm på et enkelt hop. Tallene er regnet med spillernes oplyste højder (Casper, Frederik og Benjamin 170 cm, Moltved 192 cm, Nicehair 190 cm, Philip og de øvrige 185 cm). 30. november er filmet med et nyt kamera; den dag er kun skud med, hvor fødderne og slippet er i billedet (19 hop), og kontrollen mod tiden i luften viser ingen forskel fra de tidligere dage. 7. og 14. december er filmet med et vidvinkelkamera, hvor spillerne er mindre i billedet; samme metode og samme krav er brugt (112 hop), og forskellen til tiden i luften er på niveau med de tidligere dage.", "min_n": 10, "foreloebig": {}, "spillere": {"Jacob": {"n_maalt": 67, "snit_cm": 13.9, "max_cm": 28.3, "max": {"gid": "2026-10-26-k4"}}, "Nicklas": {"n_maalt": 48, "snit_cm": 21.9, "max_cm": 42.4, "max": {"gid": "2026-10-17-k1"}}, "Nicehair": {"n_maalt": 49, "snit_cm": 14.9, "max_cm": 27.8, "max": {"gid": "2026-10-12-k1"}}, "Casper": {"n_maalt": 63, "snit_cm": 19.7, "max_cm": 33.7, "max": {"gid": "2026-09-28-k3"}}, "Thomas": {"n_maalt": 72, "snit_cm": 13.8, "max_cm": 27.4, "max": {"gid": "2026-12-14-k1"}}, "Moltved": {"n_maalt": 19, "snit_cm": 21.3, "max_cm": 41.7, "max": {"gid": "2026-11-02-k2"}}, "Benjamin": {"n_maalt": 25, "snit_cm": 15.2, "max_cm": 28.7, "max": {"gid": "2026-11-23-k2"}}, "Frederik": {"n_maalt": 19, "snit_cm": 18.3, "max_cm": 26.3, "max": {"gid": "2026-10-26-k3"}}, "Daniel": {"n_maalt": 19, "snit_cm": 8.7, "max_cm": 28.5, "max": {"gid": "2026-11-23-k2"}}, "Faber": {"n_maalt": 16, "snit_cm": 20.6, "max_cm": 38.5, "max": {"gid": "2026-11-16-k3"}}, "Philip": {"n_maalt": 21, "snit_cm": 19.0, "max_cm": 27.0, "max": {"gid": "2026-12-14-k3"}}}} = coach/hop/hop.json (build_site.py).
 (function () {
-  var HOP = {"video": {"spiller": "Nicklas", "sek": 8, "v": "d3b3601b"}, "metode": "Hoppehøjden er målt på spillerens egne skud (ikke rebounds eller blocks) ud fra kropspunkterne i videoen: hvor meget fødderne løfter sig over gulvet på toppen af hoppet, regnet om til cm ud fra hans egen højde i billedet. Et hop tæller kun med, når tiden i luften giver samme højde (inden for ca. 6 cm). Skud, hvor fødderne ikke ses tydeligt, hvor målingen kan have fulgt en anden spiller, eller hvor han bevæger sig meget mod eller væk fra kameraet, er sorteret fra, og de højeste hop er tjekket i videoen. Usikkerheden er ca. ±4 cm på et enkelt hop. Tallene er regnet med spillernes oplyste højder (Casper, Frederik og Benjamin 170 cm, Moltved 192 cm, Nicehair 190 cm, Philip og de øvrige 185 cm). 30. november er filmet med et nyt kamera; den dag er kun skud med, hvor fødderne og slippet er i billedet (19 hop), og kontrollen mod tiden i luften viser ingen forskel fra de tidligere dage. 7. og 14. december er filmet med et vidvinkelkamera, hvor spillerne er mindre i billedet; samme metode og samme krav er brugt (112 hop), og forskellen til tiden i luften er på niveau med de tidligere dage.", "min_n": 10, "foreloebig": {}, "spillere": {"Jacob": {"n_maalt": 67, "snit_cm": 13.9, "max_cm": 28.3, "max": {"gid": "2026-10-26-k4"}}, "Nicklas": {"n_maalt": 48, "snit_cm": 21.9, "max_cm": 42.4, "max": {"gid": "2026-10-17-k1"}}, "Nicehair": {"n_maalt": 49, "snit_cm": 14.9, "max_cm": 27.8, "max": {"gid": "2026-10-12-k1"}}, "Casper": {"n_maalt": 63, "snit_cm": 19.7, "max_cm": 33.7, "max": {"gid": "2026-09-28-k3"}}, "Thomas": {"n_maalt": 72, "snit_cm": 13.8, "max_cm": 27.4, "max": {"gid": "2026-12-14-k1"}}, "Moltved": {"n_maalt": 19, "snit_cm": 21.3, "max_cm": 41.7, "max": {"gid": "2026-11-02-k2"}}, "Benjamin": {"n_maalt": 25, "snit_cm": 15.2, "max_cm": 28.7, "max": {"gid": "2026-11-23-k2"}}, "Frederik": {"n_maalt": 19, "snit_cm": 18.3, "max_cm": 26.3, "max": {"gid": "2026-10-26-k3"}}, "Daniel": {"n_maalt": 19, "snit_cm": 8.7, "max_cm": 28.5, "max": {"gid": "2026-11-23-k2"}}, "Faber": {"n_maalt": 16, "snit_cm": 20.6, "max_cm": 38.5, "max": {"gid": "2026-11-16-k3"}}, "Philip": {"n_maalt": 21, "snit_cm": 19.0, "max_cm": 27.0, "max": {"gid": "2026-12-14-k3"}}}}, SP = HOP.spillere || {}, MIN = HOP.min_n || 1;
+  var HOP = {"video": null, "metode": "Hoppehøjden er målt på spillerens egne skud (ikke rebounds eller blocks) ud fra kropspunkterne i videoen: hvor meget fødderne løfter sig over gulvet på toppen af hoppet, regnet om til cm ud fra hans egen højde i billedet. Et hop tæller kun med, når tiden i luften giver samme højde (inden for ca. 6 cm). Skud, hvor fødderne ikke ses tydeligt, hvor målingen kan have fulgt en anden spiller, eller hvor han bevæger sig meget mod eller væk fra kameraet, er sorteret fra, og de højeste hop er tjekket i videoen. Usikkerheden er ca. ±4 cm på et enkelt hop. Tallene er regnet med spillernes oplyste højder (Casper, Frederik og Benjamin 170 cm, Moltved 192 cm, Nicehair 190 cm, Philip og de øvrige 185 cm). 30. november er filmet med et nyt kamera; den dag er kun skud med, hvor fødderne og slippet er i billedet (19 hop), og kontrollen mod tiden i luften viser ingen forskel fra de tidligere dage. 7. og 14. december er filmet med et vidvinkelkamera, hvor spillerne er mindre i billedet; samme metode og samme krav er brugt (112 hop), og forskellen til tiden i luften er på niveau med de tidligere dage.", "min_n": 10, "foreloebig": {}, "spillere": {"Jacob": {"n_maalt": 67, "snit_cm": 13.9, "max_cm": 28.3, "max": {"gid": "2026-10-26-k4"}}, "Nicklas": {"n_maalt": 48, "snit_cm": 21.9, "max_cm": 42.4, "max": {"gid": "2026-10-17-k1"}}, "Nicehair": {"n_maalt": 49, "snit_cm": 14.9, "max_cm": 27.8, "max": {"gid": "2026-10-12-k1"}}, "Casper": {"n_maalt": 63, "snit_cm": 19.7, "max_cm": 33.7, "max": {"gid": "2026-09-28-k3"}}, "Thomas": {"n_maalt": 72, "snit_cm": 13.8, "max_cm": 27.4, "max": {"gid": "2026-12-14-k1"}}, "Moltved": {"n_maalt": 19, "snit_cm": 21.3, "max_cm": 41.7, "max": {"gid": "2026-11-02-k2"}}, "Benjamin": {"n_maalt": 25, "snit_cm": 15.2, "max_cm": 28.7, "max": {"gid": "2026-11-23-k2"}}, "Frederik": {"n_maalt": 19, "snit_cm": 18.3, "max_cm": 26.3, "max": {"gid": "2026-10-26-k3"}}, "Daniel": {"n_maalt": 19, "snit_cm": 8.7, "max_cm": 28.5, "max": {"gid": "2026-11-23-k2"}}, "Faber": {"n_maalt": 16, "snit_cm": 20.6, "max_cm": 38.5, "max": {"gid": "2026-11-16-k3"}}, "Philip": {"n_maalt": 21, "snit_cm": 19.0, "max_cm": 27.0, "max": {"gid": "2026-12-14-k3"}}}}, SP = HOP.spillere || {}, MIN = HOP.min_n || 1;
   var cm = function (v) { return String(Math.round(v)).replace('.', ',') + ' cm'; };
   var MD = ['jan.', 'feb.', 'mar.', 'apr.', 'maj', 'jun.', 'jul.', 'aug.', 'sep.', 'okt.', 'nov.', 'dec.'];
   var hvor = function (m) {
@@ -4528,7 +4538,7 @@ function drawSeason(scope, to) {      // to: { awards, recs, streaks, ended } fo
   if (duo.length) tile('Årets makkerpar', duo[0].pair, duo[0].wins + ' sejre i ' + duo[0].games + ' kampe sammen',
     tied.length ? 'Delt med ' + og(tied.map((q) => q.pair)) : duo[1] ? 'Nr. 2: ' + duo[1].pair + ' (' + duo[1].wins + ' af ' + duo[1].games + ')' : '');
   const T = to || { awards: $('#awards'), recs: $('#records-table'), streaks: $('#streaks-table') };
-  T.awards.replaceChildren(...tiles);
+  T.awards.replaceChildren(...(to ? tiles : []));
   plainTable(T.recs, ['Rekord', 'Værdi', 'Hvem og hvornår'], X.book.recs);
   plainTable(T.streaks, ['Stime', 'Længde', 'Hvem og hvornår'], T.ended ? X.book.streaks.filter((r) => !/^Aktiv/.test(r[0])) : X.book.streaks);   // a finished season has no active streak
   return tiles.length;
@@ -4695,7 +4705,20 @@ function drawSaeson() {
     + (F.days ? 'Første spilledag var ' + sessOf(F.dates[0]) + (F.days > 1 ? ', seneste ' + sessOf(F.dates[F.days - 1]) : '') + '. ' : '') + taeller, gaa, '.'));
   if (!F.games) { out.push(note('Sæsonen har endnu ingen 3v3- eller 4v4-kampe, så der er ikke noget at opsummere.')); vis(); return; }
   // the other parts: the head only, with one line about which games count, then the part's own cards
-  if (delt && del !== 'overblik') { out.length = 0; out.push(el('p', { className: 'd9-ssn-lead', textContent: 'Kortene herunder er de samme som på resten af siden, men kun med ' + seasonName(id) + ': sæsonens ' + nOf(F.games, 'kamp', 'kampe') + ' i 3 mod 3 og 4 mod 4 (' + dage(F.days) + ').' })); vis(); return; }
+  if (delt && del !== 'overblik') { {
+    // 23 Dec 2026 (Jacob): the players' own pages, and the box score and rivals moved off the season's front (site_saesonspiller.js, site_saesonkort.js)
+    const har = typeof saesonEkstra === 'function', sp = window.D9_SSN_SP || '', aw = el('div'), ek = (spiller) => { drawSeason(sc, { awards: aw, recs: scroll(), streaks: scroll(), ended: !live }); return saesonEkstra(sc, id, { blok, note, scroll, awards: aw, live, spiller, stimer: seasonAll(sc).book.streaks }); };
+    if (har && del === 'spiller') {
+      const er = sc.rows.some((r) => r.player === sp), noegle = [id, er ? sp : '', dset('plays').status, dset('events').status].join('|');
+      if (ssnBox.dataset.sp === noegle) return; ssnBox.dataset.sp = noegle;      // the page stays as it is when a card below is changed, so a video plays on
+      out.length = 0; $('#saeson-h').textContent = er ? sp + ' · sæson ' + seasonName(id) : 'Spillerne i sæson ' + seasonName(id);
+      if (er) { const h1 = document.querySelector('#top .d9-title'); if (h1) h1.textContent = sp; document.title = sp + ' · sæson ' + seasonName(id) + ' · D9 Streetball Stats'; out.push(...saesonSpiller(sc, id, sp, { blok, note, scroll, awards: aw, live }, ek(sp).kit)); }
+      else out.push(el('p', { className: 'd9-ssn-lead', textContent: 'Tryk på en spiller for at se samlekort, video, tal og historien om sæsonen.' }), sspGalleri(sc, id, ek('').kit));
+      vis(); return;
+    }
+    if (har && (del === 'box' || del === 'hold')) { out.length = 0; const x = ek(''); out.push(del === 'box' ? x.udv : x.riv); vis(); return; }
+    }
+    out.length = 0; out.push(el('p', { className: 'd9-ssn-lead', textContent: 'Kortene herunder er de samme som på resten af siden, men kun med ' + seasonName(id) + ': sæsonens ' + nOf(F.games, 'kamp', 'kampe') + ' i 3 mod 3 og 4 mod 4 (' + dage(F.days) + ').' })); vis(); return; }
   // 1b. the awards (12 Dec 2026, user: "På forsiden skal der være hvem der er mvp, clutch spiller osv"): on the season's
   // front, in this first card and above the season's four key figures; the records and streaks that drawSeason fills with them stay further down (5.)
   const awards = el('div', { className: 'd9-fun-tiles' }), recs = scroll(), streaks = scroll();
@@ -4711,7 +4734,7 @@ function drawSaeson() {
     tile('Spillere', String(F.players), dk(F.perDay) + ' pr. spilledag i snit'),
     tile('Tætte kampe', F.close + ' af ' + F.scored, 'afgjort med højst 3 point (' + pc(F.close, F.scored) + ')')));
   // 1c. 23 Dec 2026 (Jacob: "samlekort, rivaler, sæsonen i tal"): site_saesonkort.js, on the site only while the season tab is on
-  if (typeof saesonEkstra === 'function') { const x = saesonEkstra(sc, id, { blok, note, scroll, awards, live, stimer: seasonAll(sc).book.streaks }); out.push(x.tal, x.udv, x.kort, x.riv); }
+  if (typeof saesonEkstra === 'function') { const x = saesonEkstra(sc, id, { blok, note, scroll, awards, live, stimer: seasonAll(sc).book.streaks }); if (delt && nA && typeof spkFliser === 'function') spkFliser(sc, id, x.kit, { awards, live }, awards); out.push(...(delt ? [x.tal, blok('Spillernes sæson', sspGalleri(sc, id, x.kit), note('Tryk på en spiller for at se samlekort, video, tal og historien om sæsonen.'))] : [x.tal, x.udv, x.kort, x.riv])); }
 
   // 2. game days and games (every format, so a 2v2 day is listed too; it is not in the numbers below)
   const dayBox = scroll(), dt = el('table'), dh = dt.createTHead().insertRow(), db = dt.createTBody();
@@ -4741,8 +4764,8 @@ function drawSaeson() {
 
   // 4. the best per game
   const min = ssnMin(sc.rows), minShots = Math.min(15, 4 * min), leadBox = scroll();
-  if (!delt) plainTable(leadBox, ['Pr. kamp', 'Nr. 1', 'Nr. 2', 'Nr. 3'], ssnLeaders(sc.rows, min, minShots));
-  if (!delt) out.push(blok('Bedst pr. kamp', leadBox, note('Samme tal som box scoren på forsiden, formatjusteret (regnet om til 3 mod 3). Kun spillere med mindst ' + nOf(min, 'kamp', 'kampe')
+  plainTable(leadBox, ['Pr. kamp', 'Nr. 1', 'Nr. 2', 'Nr. 3'], ssnLeaders(sc.rows, min, minShots));
+  out2.push(blok('Bedst pr. kamp', leadBox, note('Samme tal som box scoren på forsiden, formatjusteret (regnet om til 3 mod 3). Kun spillere med mindst ' + nOf(min, 'kamp', 'kampe')
     + ' i sæsonen, hvor tallet er talt, er med; skud-% og TS% kræver også mindst ' + minShots + ' skud. +/-, procenter og PER regnes ikke om.')));
 
   // 5. records and streaks (the awards that drawSeason fills with them are in the first card, 1b)
@@ -4839,7 +4862,7 @@ function drawSeasonCards() {
   const ssn = seasonValid(P().season, scope.allGames), note = $('#season-valgt');
   const nAw = drawSeason(ssn ? seasonScope(ssn) : scope), ingen = $('#awards-none'); drawElo(scope);
   if (ingen) ingen.hidden = nAw > 0;
-  if (note) { note.hidden = !ssn; note.textContent = ssn ? 'Viser sæson ' + seasonName(ssn) + ' (valgt i filteret øverst). Vælg "Alle sæsoner" for priser og rekorder over alle kampe.' : ''; }
+  if (note) { note.hidden = !ssn; note.textContent = ssn ? 'Viser sæson ' + seasonName(ssn) + ' (valgt i filteret øverst). Vælg "Alle sæsoner" for rekorder over alle kampe.' : ''; }
 }
 
 // "Hvornår er tallene pålidelige?" (user, 13 Nov 2026): where each player stands now. Games with shot stats, shots and
