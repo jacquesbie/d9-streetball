@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>D9 tre mod tre</title>
+<meta name="claude:search" content="A 3D half-court basketball game in Danish for the browser. The player picks two teams of three from twelve pickup players whose skills come from their real season numbers, then plays first to 11 in their own sports hall with keyboard, gamepad or touch controls. An arcade 3v3 streetball simulator with shot meter, passes, steals, blocks, rebounds and dunks.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="spil.css">
+</head>
+<body data-screen="menu">
+<canvas id="stage" aria-label="Basketbanen i 3D"></canvas>
+<div id="tags" aria-hidden="true"></div>
+<div id="meter" hidden aria-hidden="true"><i></i><b></b></div>
+
+<main id="menu">
+  <header><h1>D9 tre mod tre</h1><p>Styrkerne er jeres egne tal fra sæsonen.</p></header>
+  <section id="panel">
+    <div id="slots"></div>
+    <div class="row"><button id="mix" type="button">Bland holdene</button><label class="sel"><span>Rigtig kamp</span><select id="real"><option value="">Vælg</option></select></label></div>
+    <p id="realnote" class="note" hidden></p>
+    <div id="roster" role="group" aria-label="Spillere"></div>
+    <div id="card"></div>
+    <div id="opts">
+      <fieldset><legend>Hvem spiller</legend><div class="seg" data-opt="mode"><button value="1">Dig</button><button value="2">To spillere</button><button value="0">Se med</button></div></fieldset>
+      <fieldset><legend>Modstand</legend><div class="seg" data-opt="level"><button value="let">Let</button><button value="normal">Normal</button><button value="svaer">Svær</button></div></fieldset>
+      <fieldset><legend>Først til</legend><div class="seg" data-opt="target"><button value="5">5</button><button value="11">11</button><button value="21">21</button></div></fieldset>
+    </div>
+    <details id="how"><summary>Sådan styrer du</summary><div class="keys"></div></details>
+  </section>
+  <div id="go"><button id="play" type="button">Spil</button></div>
+</main>
+
+<div id="hud">
+  <div id="score" role="status"><span class="t0"><em id="n0">Hvid</em><b id="s0">0</b></span><i id="clock"></i><span class="t1"><b id="s1">0</b><em id="n1">Sort</em></span></div>
+  <button id="pause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z" fill="currentColor"/></svg></button>
+  <p id="toast" role="status"></p><p id="hint"></p>
+</div>
+<div id="touch" aria-hidden="true">
+  <div id="stick"><i></i></div>
+  <button id="bmove" data-k="move">Finte</button><button id="bpass" data-k="pass">Aflever</button><button id="bshoot" data-k="shoot">Skyd</button>
+</div>
+
+<div id="dlg" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="dh"><div><h2 id="dh"></h2><div id="db"></div><div id="da" class="row"></div></div></div>
+<div id="wait"><p>Tænder lyset i hallen …</p></div>
+<script src="three.min.js"></script>
+<script src="data.js"></script>
+<script src="sim.js"></script>
+<script src="hal.js"></script>
+<script src="figur.js"></script>
+<script src="lyd.js"></script>
+<script src="spil.js"></script>
+</body>
+</html>
