@@ -39,6 +39,10 @@ main() {
   # sekunder). En fejl stopper ikke udgivelsen: den gamle video bliver liggende. mappen rekorder/ må ikke ryddes af andet.
   local rek="$HOME/HoopStatsLocal/highlights/rekorder.py"
   if [ -f "$rek" ]; then /usr/bin/python3 "$rek" || echo "OBS: rekordvideoerne blev ikke opdateret (se fejlen herover)."; fi
+  # Trænerrapporternes videoklip ligger i deres eget repo, d9-video (Jacob 27. dec. 2026: siden var tæt på GitHubs grænse på
+  # 1 GB). Nye klip lægges op først. Går det galt, stopper udgivelsen, så ingen rapport peger på et klip, der mangler.
+  local klip="$HOME/HoopStatsLocal/dashboard/d9-video/udgiv.sh"
+  if [ -f "$klip" ]; then bash "$klip"; fi
   # "Udvikling" i box scoren: sidens egen kopi (udvikling.js) gælder, også når build_site.py har bagt en ældre ind.
   python3 saet-udvikling.py
   # "Sidst opdateret" under titlen sættes til nu, hver gang der er noget at udgive (Jacob 29. nov. 2026: "Det skal altid med").
