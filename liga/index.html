@@ -151,10 +151,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
     <p class="d9-take">Hele sæsonen finder vi de bedste hold på tre. Sidste spilledag mødes de i en finalerunde.</p>
   </header>
 
-  <details class="d9-fwrap">
-    <summary><span class="d9-flbl">Viser</span><span class="d9-fsum" id="viser"></span><span class="d9-fskift">Skift filter</span></summary>
-    <div class="d9-filters"><div class="d9-field"><span>Sæson</span><div class="d9-chips" id="saeson" role="group" aria-label="Sæson"></div></div></div>
-  </details>
+  <div class="d9-field"><span>Sæson</span><div class="d9-chips" id="saeson" role="group" aria-label="Sæson"></div></div>
   <p class="d9-note" id="kilde"></p>
 
   <section class="d9-tiles" id="liga-tiles" aria-label="Ligaen kort"></section>
@@ -258,12 +255,12 @@ const chips=(id,opts,on,fn)=>{$(id).innerHTML=opts.map(([v,l],i)=>`<button type=
 function draw(){
   const F=finals(),Q=F.q,t3=table(3),L=[...alle()].reverse(),tael=L.filter(g=>g[6]===1),nr1=t3.ok[0];
   chips('saeson',Object.keys(SAES).sort().reverse().map(id=>[id,saesonNavn(id)]),v=>v===S.vis,v=>{S.vis=v;S.all=S.allT=false});
-  $('viser').textContent='Sæson '+saesonNavn(S.vis)+' · 3v3 + 4v4';
-  const kilde=!L.length?'Ligaen begynder med sæsonens første spilledag. Så snart kampene er på siden, kommer de også med her.':S.vis==='2026H2'?'Ligaen begyndte først i 2027. Her ses, hvordan 2026 H2 ville have set ud. Der er få serier, så kravet er 2 serier sammen i stedet for 3.':'';
+  $('fin-h').textContent=S.vis==='2026H2'?'Finalerunden, som den ville have set ud':'Finalerunden, hvis sæsonen sluttede nu';
+  const kilde=!L.length?'Ligaen begynder med sæsonens første spilledag. Så snart kampene er på siden, kommer de også med her.':S.vis==='2026H2'?'Sådan ville ligaen have set ud i 2026 H2. Den begynder rigtigt i januar 2027. Der er kun '+L.filter(g=>g[6]===1).length+' færdige serier, så her er kravet 2 serier sammen i stedet for 3.':'';
   $('kilde').textContent=kilde;$('kilde').hidden=!kilde;
-  $('liga-tiles').innerHTML=[['Bedste hold lige nu',nr1?nice(nr1.c):'–',nr1?`Vandt ${nr1.v} af ${nr1.k} serier, ${num(nr1.s)} i snit`:''],['Serier i ligaen',tael.length,`${new Set(L.map(g=>g[0])).size} spilledage`],['Hold med i kapløbet',t3.ok.length,`mindst ${MIN()} serier sammen`]]
+  $('liga-tiles').innerHTML=[[S.vis==='2026H2'?'Bedste hold':'Bedste hold lige nu',nr1?nice(nr1.c):'–',nr1?`Vandt ${nr1.v} af ${nr1.k} serier, ${num(nr1.s)} i snit`:''],['Serier i ligaen',tael.length,`${new Set(L.map(g=>g[0])).size} spilledage`],['Hold med i kapløbet',t3.ok.length,`mindst ${MIN()} serier sammen`]]
     .map(([l,b,u])=>`<div class="d9-tile"><span class="lbl">${l}</span><span class="big">${b}</span><span class="sub">${u}</span></div>`).join('');
-  const tm=i=>`<div class="liga-hold"><i>${i+1}</i><div><b>${nice(Q[i].c)||'Ikke fundet endnu'}</b><span>${!Q[i].c.length?`Skal have ${MIN()} serier sammen`:Q[i].k?`Vandt ${Q[i].v} af ${Q[i].k} serier`:'De sidste, der er tilbage'}</span></div></div>`;
+  const tm=i=>`<div class="liga-hold"><i>${i+1}</i><div><b>${nice(Q[i].c)||(S.vis==='2026H2'?'Ikke fundet':'Ikke fundet endnu')}</b><span>${!Q[i].c.length?(S.vis==='2026H2'?'For få serier sammen':`Skal have ${MIN()} serier sammen`):Q[i].k?`Vandt ${Q[i].v} af ${Q[i].k} serier`:'De sidste, der er tilbage'}</span></div></div>`;
   const kol=(h,...i)=>`<div><h3 class="d9-sub3">${h}</h3>${i.map(tm).join('')}</div>`,fin=x=>`<div class="liga-finkol"><h3 class="d9-sub3">Sidste kamp</h3><div class="liga-fin"><div><b>Finale</b><br><span>${x}</span></div></div></div>`;
   $('brk').innerHTML=Q.length===4?kol('Semifinale 1',0,3)+kol('Semifinale 2',1,2)+fin('De to vindere, bedst af 3'):Q.length===3?kol('Direkte i finalen',0)+kol('Semifinale',1,2)+fin('Nr. 1 mod semifinalens vinder, bedst af 3'):Q.length===2?kol('De to finalehold',0,1)+fin('Bedst af 3'):`<p class="d9-note">${can().length<6?'Der skal mindst seks spillere til en finale.':`Finaleholdene kommer her, når det første hold har spillet ${MIN()} serier sammen.`}</p>`;
   $('can').closest('details').hidden=!L.length;$('reserver').hidden=!(Q.length>1&&F.rest.length);$('reserver').textContent=`Reserver: ${nice(F.rest)}.`;
@@ -292,10 +289,10 @@ try{
   kampe=[...kampe,...u.filter(k=>!dage.has(k.date)).map(k=>({...k,video:0}))].filter(k=>['3v3','4v4'].includes(k.format));
   SAES={[START]:[]};for(const id of new Set(kampe.map(k=>saesonAf(k.date))))SAES[id]=serier(kampe.filter(k=>saesonAf(k.date)===id));
   NAVNE=[...new Set(kampe.flatMap(k=>[...k.winners,...k.losers]))].sort(da);
-  S.vis=Object.keys(SAES).sort().at(-1);if(!NAVNE.includes(S.hvem))S.hvem='';
+  S.vis=Object.keys(SAES).sort().reverse().find(id=>SAES[id].length)||START; // en ny sæson vises først, når den har kampeif(!NAVNE.includes(S.hvem))S.hvem='';
   $('opd').textContent=o?'Sidst opdateret '+o[2]:'';
   draw();
-}catch(e){$('opd').textContent='Kunne ikke hente kampene fra stats-siden ('+e.message+').';for(const x of document.querySelectorAll('section,.d9-fwrap,#kilde'))x.hidden=true}
+}catch(e){$('opd').textContent='Kunne ikke hente kampene fra stats-siden ('+e.message+').';for(const x of document.querySelectorAll('section,#kilde,.d9-field'))x.hidden=true}
 })();
 </script>
 </body>
