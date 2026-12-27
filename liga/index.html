@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="da" data-side="liga">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liga · D9 Streetball Stats</title>
+<meta name="description" content="Ligaen i D9 Streetball: hold på tre, serier bedst af 3 og en finalerunde sidste spilledag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500&display=swap">
+<style>/* D9-sidens egen stil, kun de dele ligasiden bruger (kopi fra ../index.html, 27. dec. 2026). */
+:root { --color-bg: #eef2f6; --color-panel: #ffffff; --color-fg: #18212b; --color-fg-muted: #5a6676; --color-border-line: #d9e0e8; --color-ok: #1f7a4d; --color-warn: #9a6200; --color-bad: #c0392b; --d9-accent: #c95b1e; --font-anthropic-sans: "Barlow", "Helvetica Neue", Arial, sans-serif; --font-anthropic-serif: "Barlow Condensed", "Arial Narrow", Arial, sans-serif; --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 14px; --cds-gap-lg: 22px; --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 18px; --cds-font-size-caption: 0.8rem; --cds-font-size-body: 0.95rem; --cds-font-size-heading: 1.1rem; --cds-font-size-title: 2rem; --cds-font-weight-medium: 600; --cds-radius: 10px; --cds-surface-popover: #ffffff; --cds-border: #d9e0e8; --cds-shadow-popover: 0 6px 20px rgba(20, 30, 45, .14); --cds-text-secondary: #5a6676; --cds-chart-axis: #b7c1cc; --cds-dur-slow: 300ms; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --color-bg: #10151b; --color-panel: #18202a; --color-fg: #e6ebf1; --color-fg-muted: #98a4b3; --color-border-line: #2a3442; --color-ok: #4cc38a; --color-warn: #e0a43a; --color-bad: #ef6a5a; --d9-accent: #f0894a; --cds-surface-popover: #1f2934; --cds-border: #33404f; --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, .45); --cds-text-secondary: #98a4b3; --cds-chart-axis: #3d4a5a; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --color-bg: #10151b; --color-panel: #18202a; --color-fg: #e6ebf1; --color-fg-muted: #98a4b3; --color-border-line: #2a3442; --color-ok: #4cc38a; --color-warn: #e0a43a; --color-bad: #ef6a5a; --d9-accent: #f0894a; --cds-surface-popover: #1f2934; --cds-border: #33404f; --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, .45); --cds-text-secondary: #98a4b3; --cds-chart-axis: #3d4a5a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: 15px; line-height: 1.45; padding-inline: 16px; padding-block: 24px 48px; }
+.d9-page { max-width: 1240px; margin-inline: auto; }
+.d9-foot { margin-top: var(--cds-gap-lg); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.d9-updated { margin: 2px 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+@media (min-width: 900px) {
+  body { padding-inline: 32px; }
+}
+.d9 { grid-template-columns: minmax(0, 1fr); }
+#top { min-width: 0; }
+.d9-nav { display: flex; gap: 6px; margin: 0 0 var(--cds-gap-md); overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.d9-nav a { flex: none; font-size: var(--cds-font-size-body); text-decoration: none; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
+.d9-nav a:hover { border-color: var(--color-fg-muted); }
+.d9-nav a[aria-current] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); font-weight: 600; }
+.d9-nav a:focus-visible, .d9-fwrap summary:focus-visible, .d9-mere summary:focus-visible, .d9-regel summary:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.d9-fwrap { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); min-width: 0; }
+.d9-fwrap summary { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; cursor: pointer; list-style: none; padding: var(--cds-pad-sm) var(--cds-pad-lg); font-size: var(--cds-font-size-body); }
+.d9-fwrap summary::-webkit-details-marker { display: none; }
+.d9-flbl { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.d9-fsum { font-weight: 600; }
+.d9-fskift { margin-left: auto; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.d9-fskift::after { content: " ▾"; }
+.d9-fwrap[open] .d9-fskift::after { content: " ▴"; }
+.d9-fwrap .d9-filters { border: 0; border-top: 1px solid var(--color-border-line); border-radius: 0; background: none; }
+.d9-mere summary, .d9-regel summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.d9-mere[open] summary { margin-bottom: 6px; }
+.d9-mere .d9-note + .d9-note { margin-top: 6px; }
+#rules-card .d9-rules { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.d9-regel { display: block; border-top: 1px solid var(--color-border-line); padding: 10px 0; }
+.d9-regel summary { color: var(--color-fg); }
+.d9-regel summary h3 { display: inline; }
+.d9-regel[open] summary { margin-bottom: 8px; }
+.d9-regel ul { max-width: 80ch; }
+.d9 { display: grid; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); }
+.d9 h1, .d9 h2, .d9 h3 { margin: 0; text-wrap: balance; }
+.d9-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); }
+.d9-take { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); max-width: 70ch; }
+.d9-take b { font-weight: 600; }
+.d9-tiles { display: grid; gap: var(--cds-gap-md); grid-template-columns: 1fr; }
+@media (min-width: 460px) {
+  .d9-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 760px) {
+  .d9-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.d9-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); display: grid; gap: var(--cds-gap-xs); align-content: start; }
+.d9-tile .lbl { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.d9-tile .big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.15; }
+.d9-tile .sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.d9-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-md); min-width: 0; }
+.d9-card h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+.d9-note { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 80ch; }
+.d9-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); align-items: end; }
+.d9-field { display: grid; gap: 4px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.d9-field select { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 8px; min-width: 9rem; }
+.d9-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.d9-chip, .d9-reset { font: inherit; font-size: var(--cds-font-size-caption); cursor: pointer; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); border-radius: 999px; padding: 5px 12px; }
+.d9-chip[aria-pressed=true] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.d9-chip:hover, .d9-reset:hover { border-color: var(--color-fg-muted); }
+.d9-chip:focus-visible, .d9-reset:focus-visible, .d9 th button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.d9-scroll { overflow: auto; max-height: 34rem; min-width: 0; }
+.d9 table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+.d9 th, .d9 td { padding: 6px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--color-border-line); }
+.d9 th:first-child, .d9 td:first-child { text-align: left; position: sticky; left: 0; background: var(--color-panel); }
+.d9 thead th { position: sticky; top: 0; background: var(--color-panel); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); z-index: 1; }
+.d9 thead th:first-child { z-index: 2; }
+.d9 th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.d9 th[aria-sort] button::after { content: " ↓"; }
+.d9 th[aria-sort=ascending] button::after { content: " ↑"; }
+.d9 td.tot, .d9 th.tot { font-weight: 600; }
+[data-dash-source-state=empty] { color: transparent; }
+[data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+.d9-filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md) var(--cds-gap-lg); align-items: end; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); }
+.d9-rules { display: grid; gap: var(--cds-gap-md) var(--cds-gap-lg); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); align-items: start; }
+.d9-rule { display: grid; gap: 6px; min-width: 0; }
+.d9-rule h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.d9-rule ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 5px; font-size: var(--cds-font-size-caption); line-height: 1.45; }
+.d9-rule li::marker { color: var(--color-fg-muted); }
+.d9-chip:disabled { opacity: .45; cursor: default; }
+.d9-sub3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 6px; }
+.d9-chip[aria-pressed=mixed] { border-color: var(--color-fg); border-style: dashed; }
+a.d9-chip { display: inline-block; text-decoration: none; }
+a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+@media (max-width: 640px) {
+  .d9-card { padding: 14px 12px; }
+  .d9 table { font-size: 14px; }
+  .d9 th, .d9 td { padding: 10px 7px; }
+  .d9 th:first-child, .d9 td:first-child { max-width: 40vw; overflow: hidden; text-overflow: ellipsis; box-shadow: 1px 0 0 var(--color-border-line); }
+  .d9 thead th button { min-height: 36px; padding: 6px 2px; }
+  .d9-scroll { max-height: none; }
+  .d9-chip, .d9-reset { padding: 9px 14px; }
+  .d9-chips { gap: 8px; }
+  .d9 select { min-height: 42px; font-size: 16px; max-width: 100%; }
+  .d9 summary { padding: 6px 0; }
+  .d9-nav { -webkit-mask-image: linear-gradient(to right, #000 86%, transparent); mask-image: linear-gradient(to right, #000 86%, transparent); }
+  .d9-controls { gap: 12px; }
+}
+/* ---- ligasiden ---- */
+[hidden] { display: none !important; }
+#liga-tiles .big { font-size: 1.5rem; }
+.liga-brk { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); align-items: stretch; }
+.liga-brk > div { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.liga-hold { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); align-items: center; background: var(--color-bg); border-radius: 8px; padding: 10px 12px; }
+.liga-hold i { font: 500 1.5rem/1 var(--font-anthropic-serif); color: var(--d9-accent); }
+.liga-hold b { display: block; font-weight: 600; }
+.liga-hold span { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.liga-fin { border: 1px solid var(--d9-accent); border-radius: 8px; padding: 14px; display: grid; align-content: center; justify-items: center; text-align: center; min-height: 6rem; flex: 1; }
+.liga-brk > .liga-finkol { grid-template-rows: auto 1fr; align-content: stretch; }
+.liga-fin b { font: 500 2rem/1.1 var(--font-anthropic-serif); }
+.liga-fin span { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.d9 #liga-tab th:first-child, .d9 #liga-tab td:first-child { white-space: normal; max-width: none; min-width: 9.5rem; }
+#liga-tab { max-height: none; }
+#liga-tab tbody th { font-weight: 600; }
+#liga-tab th small { display: block; color: var(--color-fg-muted); font-weight: 400; font-size: .8rem; line-height: 1.35; }
+#liga-tab tr.fin small { color: var(--d9-accent); font-weight: 600; }
+#liga-tab th .nr { display: inline-block; min-width: 1.5em; color: var(--color-fg-muted); font-weight: 400; }
+#liga-tab th .txt { display: inline-block; vertical-align: top; max-width: calc(100% - 1.6em); }
+.liga-serie { display: grid; grid-template-columns: minmax(0, 1fr) 6.6rem minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--color-border-line); }
+.liga-serie > div:last-child { text-align: right; }
+.liga-serie b { font-weight: 600; } .liga-serie small { display: block; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.liga-serie .res { text-align: center; } .liga-serie .res b { display: block; font: 500 1.6rem/1.1 var(--font-anthropic-serif); font-variant-numeric: tabular-nums; }
+.liga-serie.off b { font-weight: 400; color: var(--color-fg-muted); }
+#serier-liste > :first-child { padding-top: 0; }
+@media (max-width: 459px) { .d9-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cds-gap-sm); } .d9-tile { padding: var(--cds-pad-sm) var(--cds-pad-md); } #liga-tiles .d9-tile:first-child { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .d9 #liga-tab th, .d9 #liga-tab td { padding-inline: 5px; } }
+</style>
+</head>
+<body>
+<div class="d9-page"><div class="d9">
+  <header id="top">
+    <nav class="d9-nav" aria-label="Sider" id="menu"></nav>
+    <h1 class="d9-title">Liga</h1>
+    <p class="d9-updated" id="opd">Henter kampene …</p>
+    <p class="d9-take">Hele sæsonen finder vi de bedste hold på tre. Sidste spilledag mødes de i en finalerunde.</p>
+  </header>
+
+  <div class="d9-field"><span>Sæson</span><div class="d9-chips" id="saeson" role="group" aria-label="Sæson"></div></div>
+  <p class="d9-note" id="kilde"></p>
+
+  <section class="d9-tiles" id="liga-tiles" aria-label="Ligaen kort"></section>
+
+  <section class="d9-card" id="finale-card" aria-labelledby="fin-h">
+    <h2 id="fin-h">Finalerunden, hvis sæsonen sluttede nu</h2>
+    <div class="liga-brk" id="brk"></div>
+    <p class="d9-note" id="reserver"></p>
+    <details class="d9-mere"><summary>Hvem kan komme til finalen?</summary>
+      <p class="d9-note">Fjern dem, der ikke kan. Så rykker de næstbedste hold ind.</p>
+      <div class="d9-chips" id="can" role="group" aria-label="Kan komme til finalen" style="margin-top:8px"></div>
+    </details>
+  </section>
+
+  <section class="d9-card" id="tabel-card" aria-labelledby="tab-h">
+    <h2 id="tab-h">Holdtabel</h2>
+    <details class="d9-mere"><summary>Sådan læses tallene</summary>
+      <p class="d9-note">Et hold er tre spillere. En serie tæller for alle trioer på samme side, også når der spilles 4 mod 4.
+      Snit er ligapoint pr. serie: 3 for at vinde og 1 for at tabe 2-1. +/- er den samlede pointforskel i serierne.</p>
+    </details>
+    <div class="d9-controls">
+      <div class="d9-field"><span>Visning</span><div class="d9-chips" id="typ" role="group" aria-label="Visning"></div></div>
+      <label class="d9-field">Hold med<select id="hvem"></select></label>
+    </div>
+    <div class="d9-scroll" id="liga-tab"><table><thead><tr><th scope="col">Hold</th><th scope="col">Snit ↓</th><th scope="col">Serier</th><th scope="col">Vundet</th><th scope="col">+/-</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <p class="d9-note" id="tn"></p>
+    <div><button class="d9-reset" id="mt" type="button"></button></div>
+  </section>
+
+  <section class="d9-card" id="serier-card" aria-labelledby="ser-h">
+    <h2 id="ser-h">Serierne</h2>
+    <div id="serier-liste"></div>
+    <div><button class="d9-reset" id="more" type="button"></button></div>
+  </section>
+
+  <section class="d9-card" id="rules-card" aria-labelledby="reg-h">
+    <h2 id="reg-h">Reglerne</h2>
+    <div class="d9-rules">
+      <details class="d9-regel" open><summary><h3 class="d9-sub3">Hvilke kampe tæller</h3></summary><div class="d9-rule"><ul>
+        <li>I spiller bedst af 3. Den, der først vinder to kampe, vinder serien.</li>
+        <li>Kun den første serie med præcis de samme hold tæller den dag. Byttes en spiller, begynder en ny serie.</li>
+        <li>En serie, ingen når at vinde, tæller ikke.</li>
+        <li>3v3 og 4v4 tæller ens, også på dage uden video.</li></ul></div></details>
+      <details class="d9-regel"><summary><h3 class="d9-sub3">Point og placering</h3></summary><div class="d9-rule"><ul>
+        <li>3 point for at vinde serien, 1 point for at tabe 2-1 og 0 for at tabe 2-0.</li>
+        <li>Holdene rangeres efter snit pr. serie. Står to hold lige, tæller pointforskellen pr. serie.</li>
+        <li>Et hold skal have mindst 3 serier sammen.</li></ul></div></details>
+      <details class="d9-regel"><summary><h3 class="d9-sub3">Finalerunden</h3></summary><div class="d9-rule"><ul>
+        <li>Den spilles 3 mod 3 sidste spilledag, bedst af 3 i både semifinale og finale.</li>
+        <li>Det bedste hold er med først. Så kommer det næste, hvor ingen af de tre allerede er taget, og så videre op til fire hold.</li>
+        <li>De spillere, der er tilbage, danner selv et hold eller er reserver.</li></ul></div></details>
+    </div>
+  </section>
+  <p class="d9-foot">Ligaen regnes ud fra de samme kampe som resten af siden.</p>
+</div></div>
+<script>
+// Ligaen. Læser window.D9_DATA fra stats-siden (../index.html), hver gang siden åbnes, ligesom holdgeneratoren og fantasy, så den
+// følger med efter en almindelig ./deploy.sh. Kampe fra dage uden video står i uden-video.json (se README).
+(async function () {
+const MIN_SERIER=3,MIN_2026H2=2,START='2027H1',KEY='d9-liga-v1';
+const WEB='../',MENU=[['Forside','index.html'],['Liga',''],['Spillere','?side=spillere'],['Kampene','kampe/'],['Hold og dueller','?side=hold'],['Grafer','?side=grafer'],['Banen','?side=banen'],['Avanceret','?side=avanceret'],['Rekorder og sjove tal','?side=sjove'],['Om tallene','?side=om'],['Holdgenerator','hold/'],['Fantasy','fantasy/']];
+const $=i=>document.getElementById(i),esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+$('menu').innerHTML=MENU.map(([n,u])=>u?`<a href="${WEB}${u==='index.html'?'':u}">${n}</a>`:`<a href="#top" aria-current="page">${n}</a>`).join('');
+let S={vis:START,ude:[],typ:3,hvem:'',all:false,allT:false},SAES={},NAVNE=[];
+const saesonAf=d=>d.slice(0,4)+(Number(d.slice(5,7))<=6?'H1':'H2'),saesonNavn=id=>id.slice(0,4)+' '+id.slice(4);
+// serie: [dag, format, vindere, tabere, kampe set fra vinderne, video, status]; status 1 = tæller, 0 = ikke færdig, 2 = ekstra med samme hold
+function serier(kampe){
+  const grp=new Map(),id=t=>[...t].sort().join();
+  for(const k of [...kampe].sort((a,b)=>a.date.localeCompare(b.date)||a.game_no-b.game_no)){
+    const n=k.date+'|'+[id(k.winners),id(k.losers)].sort().join('|');if(!grp.has(n))grp.set(n,[]);grp.get(n).push(k)}
+  const ud=[];
+  for(const ks of grp.values()){
+    let a=ks[0].winners,b=ks[0].losers,brugt=[];const v=[0,0],f=k=>[k.session,k.format[0]];
+    for(const k of ks){if(Math.max(...v)===2)break;const i=id(k.winners)===id(a)?0:1,p=[k.score_w,k.score_l];v[i]++;brugt.push(i?[p[1],p[0]]:p)}
+    const rest=ks.slice(brugt.length);
+    if(v[1]>v[0]){[a,b]=[b,a];brugt=brugt.map(p=>[p[1],p[0]])}
+    ud.push([...f(ks[0]),a,b,brugt,ks[0].video,Math.max(...v)===2?1:0]);
+    for(const k of rest)ud.push([...f(k),k.winners,k.losers,[[k.score_w,k.score_l]],k.video,2]);
+  }
+  return ud;
+}
+const MIN=()=>S.vis==='2026H2'?MIN_2026H2:MIN_SERIER,alle=()=>SAES[S.vis]||[],can=()=>NAVNE.filter(p=>!S.ude.includes(p)),num=x=>x.toFixed(2).replace('.',','),sg=x=>(x>0?'+':x<0?'−':'')+Math.abs(x);
+const nice=a=>a.length<2?a.map(esc).join(''):a.slice(0,-1).map(esc).join(', ')+' og '+esc(a.at(-1)),da=(a,b)=>a.localeCompare(b,'da');
+const combos=(t,n)=>n?t.flatMap((p,i)=>combos(t.slice(i+1),n-1).map(c=>[p,...c])):[[]];
+const taber=g=>g[4].length===3?1:0;
+function table(n){ // alle hold på n spillere, der har stået på samme side i en serie, der tæller
+  const T={};
+  for(const g of alle()){if(g[6]!==1)continue;const d=g[4].reduce((s,k)=>s+k[0]-k[1],0);[g[2],g[3]].forEach((t,i)=>combos([...t].sort(da),n).forEach(c=>{const x=T[c.join()]??={c,k:0,v:0,d:0,pt:0};x.k++;x.v+=!i;x.d+=i?-d:d;x.pt+=i?taber(g):3}))}
+  const a=Object.values(T).map(x=>({...x,s:x.pt/x.k})).sort((a,b)=>b.s-a.s||b.d/b.k-a.d/a.k||b.k-a.k);
+  return{ok:a.filter(x=>x.k>=MIN()),few:a.filter(x=>x.k<MIN())};
+}
+function finals(){
+  const used=new Set(),q=[],max=Math.min(4,Math.floor(can().length/3));
+  for(const x of table(3).ok)if(q.length<max&&x.c.every(p=>!S.ude.includes(p)&&!used.has(p))){q.push(x);x.c.forEach(p=>used.add(p))}
+  let rest=can().filter(p=>!used.has(p)).sort(da);
+  if(q.length===max-1&&q.length){q.push({c:rest.slice(0,3)});rest=rest.slice(3)} // én plads tilbage: de sidste danner selv hold
+  else if(q.length&&q.length<max){while(q.length<max)q.push({c:[]});rest=[]} // flere pladser er stadig åbne
+  return{q,rest};
+}
+const chips=(id,opts,on,fn)=>{$(id).innerHTML=opts.map(([v,l],i)=>`<button type="button" class="d9-chip" id="${id}${i}" aria-pressed="${on(v)}">${l}</button>`).join('');opts.forEach(([v],i)=>$(id+i).onclick=()=>{fn(v);draw();$(id+i).focus()})};
+function draw(){
+  const F=finals(),Q=F.q,t3=table(3),L=[...alle()].reverse(),tael=L.filter(g=>g[6]===1),nr1=t3.ok[0];
+  chips('saeson',Object.keys(SAES).sort().reverse().map(id=>[id,saesonNavn(id)]),v=>v===S.vis,v=>{S.vis=v;S.all=S.allT=false});
+  $('fin-h').textContent=S.vis==='2026H2'?'Finalerunden, som den ville have set ud':'Finalerunden, hvis sæsonen sluttede nu';
+  const kilde=!L.length?'Ligaen begynder med sæsonens første spilledag. Så snart kampene er på siden, kommer de også med her.':S.vis==='2026H2'?'Sådan ville ligaen have set ud i 2026 H2. Den begynder rigtigt i januar 2027. Der er kun '+L.filter(g=>g[6]===1).length+' færdige serier, så her er kravet 2 serier sammen i stedet for 3.':'';
+  $('kilde').textContent=kilde;$('kilde').hidden=!kilde;
+  $('liga-tiles').innerHTML=[[S.vis==='2026H2'?'Bedste hold':'Bedste hold lige nu',nr1?nice(nr1.c):'–',nr1?`Vandt ${nr1.v} af ${nr1.k} serier, ${num(nr1.s)} i snit`:''],['Serier i ligaen',tael.length,`${new Set(L.map(g=>g[0])).size} spilledage`],['Hold med i kapløbet',t3.ok.length,`mindst ${MIN()} serier sammen`]]
+    .map(([l,b,u])=>`<div class="d9-tile"><span class="lbl">${l}</span><span class="big">${b}</span><span class="sub">${u}</span></div>`).join('');
+  const tm=i=>`<div class="liga-hold"><i>${i+1}</i><div><b>${nice(Q[i].c)||(S.vis==='2026H2'?'Ikke fundet':'Ikke fundet endnu')}</b><span>${!Q[i].c.length?(S.vis==='2026H2'?'For få serier sammen':`Skal have ${MIN()} serier sammen`):Q[i].k?`Vandt ${Q[i].v} af ${Q[i].k} serier`:'De sidste, der er tilbage'}</span></div></div>`;
+  const kol=(h,...i)=>`<div><h3 class="d9-sub3">${h}</h3>${i.map(tm).join('')}</div>`,fin=x=>`<div class="liga-finkol"><h3 class="d9-sub3">Sidste kamp</h3><div class="liga-fin"><div><b>Finale</b><br><span>${x}</span></div></div></div>`;
+  $('brk').innerHTML=Q.length===4?kol('Semifinale 1',0,3)+kol('Semifinale 2',1,2)+fin('De to vindere, bedst af 3'):Q.length===3?kol('Direkte i finalen',0)+kol('Semifinale',1,2)+fin('Nr. 1 mod semifinalens vinder, bedst af 3'):Q.length===2?kol('De to finalehold',0,1)+fin('Bedst af 3'):`<p class="d9-note">${can().length<6?'Der skal mindst seks spillere til en finale.':`Finaleholdene kommer her, når det første hold har spillet ${MIN()} serier sammen.`}</p>`;
+  $('can').closest('details').hidden=!L.length;$('reserver').hidden=!(Q.length>1&&F.rest.length);$('reserver').textContent=`Reserver: ${nice(F.rest)}.`;
+  chips('can',NAVNE.map(p=>[p,esc(p)]),p=>!S.ude.includes(p),p=>S.ude=S.ude.includes(p)?S.ude.filter(x=>x!==p):[...S.ude,p]);
+  chips('typ',[[3,'Hold på tre'],[2,'Makkerpar']],v=>v===S.typ,v=>{S.typ=v;S.allT=false});
+  $('hvem').innerHTML=['',...NAVNE].map(p=>`<option value="${esc(p)}"${p===S.hvem?' selected':''}>${esc(p)||'Alle'}</option>`).join('');$('hvem').onchange=e=>{S.hvem=e.target.value;S.allT=false;draw()};
+  const t=S.typ===3?t3:table(2),rows=t.ok.map((x,i)=>({...x,i})).filter(x=>!S.hvem||x.c.includes(S.hvem)),show=S.allT?rows:rows.slice(0,10);
+  const note=x=>{if(S.typ!==3)return'';const f=Q.findIndex(q=>q.c.join()===x.c.join());if(f>=0)return[`Finalehold ${f+1}`,1];
+    const v=x.c.filter(p=>S.ude.includes(p));if(v.length)return[`${nice(v)} kan ikke komme`];
+    const b=Q.findIndex(q=>q.k&&q.c.some(p=>x.c.includes(p)));return b>=0?[`${nice(x.c.filter(p=>Q[b].c.includes(p)))} er på finalehold ${b+1}`]:''};
+  $('tb').innerHTML=show.map(x=>{const o=note(x);return`<tr class="${o[1]?'fin':''}"><th scope="row"><span class="nr">${x.i+1}</span><span class="txt">${nice(x.c)}${o?`<small>${o[0]}</small>`:''}</span></th><td class="tot">${num(x.s)}</td><td>${x.k}</td><td>${x.v}</td><td>${sg(x.d)}</td></tr>`}).join('')||'<tr><th scope="row">Ingen hold har nok serier sammen endnu</th><td></td><td></td><td></td><td></td></tr>';
+  $('tn').hidden=!L.length;$('tn').textContent=`Kun ${S.typ===3?'hold':'makkerpar'} med mindst ${MIN()} serier sammen er med. ${t.few.length} har færre.`+(S.typ===2?' Makkerpar er til sammenligning og giver ikke finaleplads.':'');
+  $('mt').hidden=rows.length<=10;$('mt').textContent=S.allT?'Vis kun de ti bedste':`Vis alle ${rows.length}`;$('mt').onclick=()=>{S.allT=!S.allT;draw()};
+  const st=g=>g[6]===2?'Ekstra med samme hold, tæller ikke':'Ingen vandt to kampe, tæller ikke';
+  $('serier-liste').innerHTML=(S.all?L:L.slice(0,6)).map(g=>{const c=g[6]===1,k=g[4];return`<div class="liga-serie${c?'':' off'}"><div><b>${nice(g[2])}</b><small>${c?'3 point':st(g)}</small></div><div class="res"><b>${k.length>1?`2–${taber(g)}`:k[0][0]==null?'Sejr':k[0].join('–')}</b>${k.length>1&&k.every(x=>x[0]!=null)?`<small>${k.map(x=>x.join('-')).join(', ')}</small>`:''}<small>${esc(g[0])} · ${g[1]}v${g[1]}${g[5]?'':'<br>uden video'}</small></div><div>${nice(g[3])}<small>${c?(taber(g)?'1 point':'0 point'):''}</small></div></div>`}).join('');
+  if(!L.length)$('serier-liste').innerHTML='<p class="d9-note">Ingen serier i den her sæson endnu.</p>';$('more').hidden=L.length<=6;$('more').textContent=S.all?'Vis kun de seneste':`Vis alle ${L.length}`;$('more').onclick=()=>{S.all=!S.all;draw()};
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
+}
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.ude))S={...S,...o}}catch{}
+try{
+  const r=await fetch('../index.html',{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);
+  const html=await r.text(),m=html.match(/window\.D9_DATA\s*=\s*(\{[\s\S]*?\});\s*<\/script>/),o=html.match(/<p class="d9-updated">Sidst opdateret <time datetime="([^"]*)">([^<]*)</);
+  if(!m)throw new Error('D9_DATA mangler');
+  const u=await fetch('uden-video.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).catch(()=>[]);
+  let kampe=JSON.parse(m[1]).games.map(k=>({...k,video:1}));const dage=new Set(kampe.map(k=>k.date));
+  kampe=[...kampe,...u.filter(k=>!dage.has(k.date)).map(k=>({...k,video:0}))].filter(k=>['3v3','4v4'].includes(k.format));
+  SAES={[START]:[]};for(const id of new Set(kampe.map(k=>saesonAf(k.date))))SAES[id]=serier(kampe.filter(k=>saesonAf(k.date)===id));
+  NAVNE=[...new Set(kampe.flatMap(k=>[...k.winners,...k.losers]))].sort(da);
+  S.vis=Object.keys(SAES).sort().reverse().find(id=>SAES[id].length)||START; // en ny sæson vises først, når den har kampeif(!NAVNE.includes(S.hvem))S.hvem='';
+  $('opd').textContent=o?'Sidst opdateret '+o[2]:'';
+  draw();
+}catch(e){$('opd').textContent='Kunne ikke hente kampene fra stats-siden ('+e.message+').';for(const x of document.querySelectorAll('section,#kilde,.d9-field'))x.hidden=true}
+})();
+</script>
+</body>
+</html>
