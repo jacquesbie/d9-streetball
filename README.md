@@ -42,6 +42,15 @@ sit eget hold. Fra start vises 3v3 og 4v4 med tal pr. kamp. Perioden kan justere
 åbnes, så den følger med efter `./deploy.sh`. Steals, blocks og turnovers kommer med af sig selv, når `player_games` får
 felterne `STL`, `BLK` og `TOV`.
 
+**Liga** (fra januar 2027): https://jacquesbie.github.io/d9-streetball/liga/ finder sæsonens bedste hold på tre, som mødes i en
+finalerunde sidste spilledag. Siden henter kampene fra `index.html`, hver gang den åbnes, så den følger med efter `./deploy.sh`.
+En sæson er som på resten af siden januar til juni (H1) og juli til december (H2). Reglerne (Jacob 27. dec. 2026): der spilles
+bedst af 3, og kun den første serie pr. dag med præcis de samme hold tæller; 3v3 og 4v4 er én fælles liga, hvor serien tæller for alle trioer på
+samme side. Sejr giver 3 point, nederlag 2-1 giver 1. Et hold skal have mindst 3 serier sammen (`MIN_SERIER`).
+Kampe fra dage uden video skrives i `liga/uden-video.json` med samme felter som `games` i `index.html`:
+`{"date":"2027-01-11","session":"11. jan","game_no":1,"format":"3v3","winners":["A","B","C"],"losers":["D","E","F"],"score_w":11,"score_l":8}`.
+Er dagen også i `index.html`, bruges kampene derfra. Menupunktet sættes ind af `forside.js`.
+
 **Holdgenerator:** https://jacquesbie.github.io/d9-streetball/hold/ laver to hold af dem, der er mødt op: tilfældigt eller
 så lige som muligt efter Elo pr. kamp. Man trykker på spillerne eller skriver navne (nye spillere regnes som 1500; Bie,
 Schjødt og Jonas finder Jacob, Thomas og Nicehair). Lige hold prøver alle delinger (op til 20 spillere, ellers søgning) og
