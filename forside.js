@@ -5,6 +5,9 @@
 (function () {
   // Knapperne til kampsiden, holdgeneratoren og fantasy lå her til 20. nov.; nu står de i menuen øverst og som felter
   // nederst på forsiden (dashboard/site_sider.js, bygget ind i index.html).
+  // Ligaen (liga/) fra januar 2027: menupunktet sættes ind her, så det også er med efter en ny build.
+  const forsideLink = document.querySelector('.d9-nav a');
+  if (forsideLink && !document.querySelector('.d9-nav a[href$="liga/"]')) forsideLink.after(Object.assign(document.createElement('a'), { href: 'liga/', textContent: 'Liga' }));
   // Highlights fra seneste spilledag (19. nov): altid kun én video, highlight/seneste.mp4, lagt op af
   // HoopStatsLocal/highlights/udgiv_dag.py. Kortet står øverst, før første kort; videoen hentes først ved tryk.
   fetch('highlight/seneste.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((h) => {
