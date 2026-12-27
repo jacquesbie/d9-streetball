@@ -1,0 +1,287 @@
+{
+ "2026H2": {
+  "navn": "2026 H2",
+  "foreloebig": true,
+  "pr": "2026-12-27",
+  "samlet": {
+   "fil": "2026H2/samlet.mp4",
+   "billede": "2026H2/samlet.jpg",
+   "sek": 277,
+   "v": "eb5b061e"
+  },
+  "priser": [
+   {
+    "fil": "2026H2/pris/mvp.mp4",
+    "billede": "2026H2/pris/mvp.jpg",
+    "sek": 48,
+    "v": "3b144e35",
+    "titel": "MVP",
+    "vinder": "Faber"
+   },
+   {
+    "fil": "2026H2/pris/forsvar.mp4",
+    "billede": "2026H2/pris/forsvar.jpg",
+    "sek": 26,
+    "v": "27701d14",
+    "titel": "Årets forsvarsspiller",
+    "vinder": "Moltved"
+   },
+   {
+    "fil": "2026H2/pris/clutch.mp4",
+    "billede": "2026H2/pris/clutch.jpg",
+    "sek": 37,
+    "v": "e8e9dcdb",
+    "titel": "Clutch Player",
+    "vinder": "Casper"
+   },
+   {
+    "fil": "2026H2/pris/mip.mp4",
+    "billede": "2026H2/pris/mip.jpg",
+    "sek": 39,
+    "v": "9192d080",
+    "titel": "Most Improved",
+    "vinder": "Moltved"
+   },
+   {
+    "fil": "2026H2/pris/makkerpar.mp4",
+    "billede": "2026H2/pris/makkerpar.jpg",
+    "sek": 81,
+    "v": "327175db",
+    "titel": "Årets makkerpar",
+    "vinder": "Casper + Faber"
+   },
+   {
+    "fil": "2026H2/pris/rekorder.mp4",
+    "billede": "2026H2/pris/rekorder.jpg",
+    "sek": 158,
+    "v": "8c8d6406",
+    "titel": "Rekorder",
+    "vinder": ""
+   }
+  ],
+  "afstemning": {
+   "titel": "Årets mål",
+   "ns": "a4b2bef404262fdd7",
+   "kandidater": [
+    {
+     "fil": "2026H2/maal/01.mp4",
+     "billede": "2026H2/maal/01.jpg",
+     "sek": 8,
+     "v": "003ea410",
+     "nr": 1,
+     "spiller": "Benjamin",
+     "kamp": "26. okt · Kamp 2",
+     "tekst": "Clutch-kurv 8–8 · 2'er"
+    },
+    {
+     "fil": "2026H2/maal/02.mp4",
+     "billede": "2026H2/maal/02.jpg",
+     "sek": 8,
+     "v": "c80aa4fb",
+     "nr": 2,
+     "spiller": "Jacob",
+     "kamp": "26. okt · Kamp 4",
+     "tekst": "Vinderkurven 9–8"
+    },
+    {
+     "fil": "2026H2/maal/03.mp4",
+     "billede": "2026H2/maal/03.jpg",
+     "sek": 8,
+     "v": "c750d518",
+     "nr": 3,
+     "spiller": "Nicehair",
+     "kamp": "2. nov · Kamp 2",
+     "tekst": "Clutch-kurv 8–7"
+    },
+    {
+     "fil": "2026H2/maal/04.mp4",
+     "billede": "2026H2/maal/04.jpg",
+     "sek": 8,
+     "v": "2bd29379",
+     "nr": 4,
+     "spiller": "Thomas",
+     "kamp": "16. nov · Kamp 2",
+     "tekst": "Vinderkurven 11–8"
+    },
+    {
+     "fil": "2026H2/maal/05.mp4",
+     "billede": "2026H2/maal/05.jpg",
+     "sek": 8,
+     "v": "40403015",
+     "nr": 5,
+     "spiller": "Jacob",
+     "kamp": "16. nov · Kamp 3",
+     "tekst": "Clutch-kurv 9–9 · oplæg fra Benjamin"
+    },
+    {
+     "fil": "2026H2/maal/06.mp4",
+     "billede": "2026H2/maal/06.jpg",
+     "sek": 8,
+     "v": "8aeafa4f",
+     "nr": 6,
+     "spiller": "Casper",
+     "kamp": "16. nov · Kamp 5",
+     "tekst": "Vinderkurven 11–8"
+    },
+    {
+     "fil": "2026H2/maal/07.mp4",
+     "billede": "2026H2/maal/07.jpg",
+     "sek": 8,
+     "v": "cf5d9070",
+     "nr": 7,
+     "spiller": "Casper",
+     "kamp": "23. nov · Kamp 3",
+     "tekst": "Clutch-kurv 7–4 · 2'er"
+    },
+    {
+     "fil": "2026H2/maal/08.mp4",
+     "billede": "2026H2/maal/08.jpg",
+     "sek": 8,
+     "v": "814b2723",
+     "nr": 8,
+     "spiller": "Philip",
+     "kamp": "30. nov · Kamp 4",
+     "tekst": "Cut · oplæg fra Jacob"
+    },
+    {
+     "fil": "2026H2/maal/09.mp4",
+     "billede": "2026H2/maal/09.jpg",
+     "sek": 8,
+     "v": "6dd35b72",
+     "nr": 9,
+     "spiller": "Benjamin",
+     "kamp": "7. dec · Kamp 1",
+     "tekst": "Vinderkurven 12–10 · oplæg fra Moltved"
+    },
+    {
+     "fil": "2026H2/maal/10.mp4",
+     "billede": "2026H2/maal/10.jpg",
+     "sek": 8,
+     "v": "7a24d897",
+     "nr": 10,
+     "spiller": "Frederik",
+     "kamp": "14. dec · Kamp 3",
+     "tekst": "Clutch-kurv 9–5 · 2'er"
+    }
+   ]
+  },
+  "spillere": {
+   "Benjamin": {
+    "fil": "2026H2/spiller/Benjamin.mp4",
+    "billede": "2026H2/spiller/Benjamin.jpg",
+    "sek": 138,
+    "v": "8b47881d"
+   },
+   "Casper": {
+    "fil": "2026H2/spiller/Casper.mp4",
+    "billede": "2026H2/spiller/Casper.jpg",
+    "sek": 138,
+    "v": "0bf2843a"
+   },
+   "Daniel": {
+    "fil": "2026H2/spiller/Daniel.mp4",
+    "billede": "2026H2/spiller/Daniel.jpg",
+    "sek": 94,
+    "v": "d02f9d8c"
+   },
+   "Faber": {
+    "fil": "2026H2/spiller/Faber.mp4",
+    "billede": "2026H2/spiller/Faber.jpg",
+    "sek": 138,
+    "v": "ec843158"
+   },
+   "Frederik": {
+    "fil": "2026H2/spiller/Frederik.mp4",
+    "billede": "2026H2/spiller/Frederik.jpg",
+    "sek": 138,
+    "v": "bc8e7358"
+   },
+   "Jacob": {
+    "fil": "2026H2/spiller/Jacob.mp4",
+    "billede": "2026H2/spiller/Jacob.jpg",
+    "sek": 139,
+    "v": "a0026543"
+   },
+   "Lous": {
+    "fil": "2026H2/spiller/Lous.mp4",
+    "billede": "2026H2/spiller/Lous.jpg",
+    "sek": 17,
+    "v": "7ca22187"
+   },
+   "Moltved": {
+    "fil": "2026H2/spiller/Moltved.mp4",
+    "billede": "2026H2/spiller/Moltved.jpg",
+    "sek": 138,
+    "v": "ca4bd597"
+   },
+   "Nicehair": {
+    "fil": "2026H2/spiller/Nicehair.mp4",
+    "billede": "2026H2/spiller/Nicehair.jpg",
+    "sek": 138,
+    "v": "0faa276c"
+   },
+   "Nicklas": {
+    "fil": "2026H2/spiller/Nicklas.mp4",
+    "billede": "2026H2/spiller/Nicklas.jpg",
+    "sek": 138,
+    "v": "639c7e77"
+   },
+   "Philip": {
+    "fil": "2026H2/spiller/Philip.mp4",
+    "billede": "2026H2/spiller/Philip.jpg",
+    "sek": 138,
+    "v": "a96637a1"
+   },
+   "Thomas": {
+    "fil": "2026H2/spiller/Thomas.mp4",
+    "billede": "2026H2/spiller/Thomas.jpg",
+    "sek": 138,
+    "v": "ee1d1a7f"
+   }
+  },
+  "kort": {
+   "Benjamin": "2026H2/kort/Benjamin_94c2e2.webp",
+   "Casper": "2026H2/kort/Casper_ab0fe0.webp",
+   "Daniel": "2026H2/kort/Daniel_1fb2a9.webp",
+   "Faber": "2026H2/kort/Faber_f94508.webp",
+   "Frederik": "2026H2/kort/Frederik_ec6720.webp",
+   "Jacob": "2026H2/kort/Jacob_39d760.webp",
+   "Lous": "2026H2/kort/Lous_a679e6.webp",
+   "Moltved": "2026H2/kort/Moltved_0c750c.webp",
+   "Nicehair": "2026H2/kort/Nicehair_5dda5b.webp",
+   "Nicklas": "2026H2/kort/Nicklas_338cd5.webp",
+   "Philip": "2026H2/kort/Philip_5f6b01.webp",
+   "Thomas": "2026H2/kort/Thomas_64e470.webp"
+  },
+  "priskort": {
+   "clutch_Casper": "2026H2/priskort/clutch_Casper_7c58bf.webp",
+   "forsvar_Moltved": "2026H2/priskort/forsvar_Moltved_d3a59b.webp",
+   "makkerpar_Casper": "2026H2/priskort/makkerpar_Casper_93fe08.webp",
+   "makkerpar_Faber": "2026H2/priskort/makkerpar_Faber_4a19cc.webp",
+   "makkerpar_Thomas": "2026H2/priskort/makkerpar_Thomas_70de98.webp",
+   "mip_Moltved": "2026H2/priskort/mip_Moltved_292ff2.webp",
+   "mvp_Faber": "2026H2/priskort/mvp_Faber_8d3756.webp"
+  },
+  "liv": {
+   "Benjamin": "2026H2/liv/Benjamin_5fe872.webp",
+   "Casper": "2026H2/liv/Casper_e630e3.webp",
+   "Daniel": "2026H2/liv/Daniel_487685.webp",
+   "Faber": "2026H2/liv/Faber_9f2200.webp",
+   "Frederik": "2026H2/liv/Frederik_2f96ac.webp",
+   "Jacob": "2026H2/liv/Jacob_e6eeab.webp",
+   "Lous": "2026H2/liv/Lous_e53858.webp",
+   "Moltved": "2026H2/liv/Moltved_85fcb0.webp",
+   "Nicehair": "2026H2/liv/Nicehair_99888d.webp",
+   "Nicklas": "2026H2/liv/Nicklas_013593.webp",
+   "Philip": "2026H2/liv/Philip_482660.webp",
+   "Thomas": "2026H2/liv/Thomas_14d693.webp",
+   "clutch_Casper": "2026H2/liv/clutch_Casper_25af21.webp",
+   "forsvar_Moltved": "2026H2/liv/forsvar_Moltved_9500a0.webp",
+   "maal_kandidater": "2026H2/liv/maal_kandidater_588971.webp",
+   "makkerpar_Casper": "2026H2/liv/makkerpar_Casper_7b38f1.webp",
+   "makkerpar_Faber": "2026H2/liv/makkerpar_Faber_9c0199.webp",
+   "mip_Moltved": "2026H2/liv/mip_Moltved_8487d0.webp",
+   "mvp_Faber": "2026H2/liv/mvp_Faber_1522e3.webp"
+  }
+ }
+}

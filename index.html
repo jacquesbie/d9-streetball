@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-27T19:38|ca5c785c1a824ba1">
+<meta name="d9-opdateret" content="2026-12-27T19:43|3cef14e016e05a02">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -350,7 +350,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-27T19:38">27. dec. 2026 kl. 19:38</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-27T19:43">27. dec. 2026 kl. 19:43</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent i de valgte kampe: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -480,11 +480,10 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
   </section>
 
   <section class="d9-card" id="season-card" aria-labelledby="season-h">
-    <div><h2 id="season-h">Rekorder og stimer</h2>
-      <p class="d9-note">Regnet på alle 3v3- og 4v4-kampe, så tallene følger selv med, når nye kampe kommer ind. Af filtrene øverst gælder kun Sæson her: fra start er den nyeste sæson valgt, og vælger man en anden, er det den sæsons rekorder og stimer. Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo og PER regnes ikke om; WPA i alt og de enkelte kurves WPA er heller ikke regnet om, men WPA pr. kamp er).</p></div>
+    <div><h2 id="season-h">Sæsonens priser og rekorder</h2>
+      <p class="d9-note">Regnet på alle 3v3- og 4v4-kampe, så tallene følger selv med, når nye kampe kommer ind. Af filtrene øverst gælder kun Sæson her: fra start er den nyeste sæson valgt, og vælger man en anden, er det den sæsons priser, rekorder og stimer. Alle priser gives pr. kamp, så det ikke afgør, hvem der var med flest gange. De bruger de samme tal som scouting-rapporten, og en pris kræver mindst 10 kampe (årets makkerpar: mindst 5 kampe sammen). Hvordan hver pris findes, står under "Sådan tælles det". Tal pr. kamp er formatjusteret: regnet om til 3 mod 3, så tal fra 4 mod 4 ganges med 4/3 (procenter, andele, +/-, Elo og PER regnes ikke om; WPA i alt og de enkelte kurves WPA er heller ikke regnet om, men WPA pr. kamp er).</p></div>
     <p class="d9-note" id="season-valgt" hidden></p>
-    <p id="pris-hemmelig" style="margin:0"><b>Sæsonens priser er hemmelige, til sæsonen er slut.</b> Først da afsløres MVP, årets forsvarsspiller, Clutch Player, Most Improved, årets makkerpar og Mr. Vertical.</p>
-    <div class="d9-fun-tiles" style="display:none" id="awards" data-source="player_games plays"></div>
+    <div class="d9-fun-tiles" id="awards" data-source="player_games plays"></div>
     <p class="d9-note" id="awards-none" hidden>Ingen priser endnu: en pris kræver mindst 10 kampe, og årets makkerpar mindst 5 kampe sammen.</p>
     <div class="d9-grid2" style="min-width:0">
       <div style="min-width:0"><h3 class="d9-sub3">Rekordbog</h3><div class="d9-scroll" id="records-table" data-source="player_games plays"></div></div>
@@ -872,7 +871,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 </div>
 
 
-<p class="d9-foot">Opdateret 27. dec. 2026 kl. 19:38 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3), 14. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 27. dec. 2026 kl. 19:43 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3), 14. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -884,7 +883,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
   // 12 Dec 2026 (user: "tag hele fanen med sæsoner væk men gem lokalt så vi kan lægge om når sæsonen er færdig"): the season
   // page is in the menu only when build_site.py finds the file dashboard/SAESON_FANE_TIL; without it ?side=saeson opens the
   // front page. Everything else about the page stays in the code.
-  const SAESON_FANE = false; window.D9_SAESON_FANE = SAESON_FANE;
+  const SAESON_FANE = true; window.D9_SAESON_FANE = SAESON_FANE;
   const SIDER = [
     { id: 'forside', navn: 'Forside', kort: ['leaders', 'hl-card', 'boxscore'] },
     // 1 Dec 2026 (user: "klikke på sin spiller og der skal alt være med ... overordnede video, profil, heatmaps, ELO og al den
@@ -906,7 +905,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
     { id: 'grafer', navn: 'Grafer', om: 'Hvor ligger du? 2x2-grafer med snit og tendenslinje, og byg din egen', kort: ['graf-card'] },
     { id: 'banen', navn: 'Banen', om: 'Hvor på banen skud, assists og rebounds falder', kort: ['heat-card'] },
     { id: 'avanceret', navn: 'Avanceret', om: 'D9 score, impact, vinderchance, skudkvalitet, curiosum og pivot', kort: ['d9score-card', 'impact-card', 'adv-card', 'curi-card', 'pivot'] },
-    { id: 'sjove', navn: 'Rekorder og sjove tal', om: 'Rekorder, stimer, indsigter og sjove tal', kort: ['season-card', 'fun-card', 'insights'] },
+    { id: 'sjove', navn: 'Priser og sjove tal', om: 'Sæsonens priser, rekorder, indsigter og sjove tal', kort: ['season-card', 'fun-card', 'insights'] },
     { id: 'om', navn: 'Om tallene', om: 'Sådan tælles det, pålidelighed og datakvalitet', kort: ['rules-card', 'rel-card', 'games-card'] },
     { href: 'hold/', navn: 'Holdgenerator', om: 'Lav to lige hold af dem, der er mødt op' },
     { href: 'fantasy/', navn: 'Fantasy', om: 'Roto 8-cat og player rater' },
@@ -1107,9 +1106,9 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 })();
 </script>
 <script>// 27 Nov 2026 (user): award "Mr. Vertical" (highest measured jump) among the season awards, and average jump + max
-// vertical under the chosen player in the scouting card. Site only; {"video": null, "metode": "Hoppehøjden er målt på spillerens egne skud (ikke rebounds eller blocks) ud fra kropspunkterne i videoen: hvor meget fødderne løfter sig over gulvet på toppen af hoppet, regnet om til cm ud fra hans egen højde i billedet. Et hop tæller kun med, når tiden i luften giver samme højde (inden for ca. 6 cm). Skud, hvor fødderne ikke ses tydeligt, hvor målingen kan have fulgt en anden spiller, eller hvor han bevæger sig meget mod eller væk fra kameraet, er sorteret fra, og de højeste hop er tjekket i videoen. Usikkerheden er ca. ±4 cm på et enkelt hop. Tallene er regnet med spillernes oplyste højder (Casper, Frederik og Benjamin 170 cm, Moltved 192 cm, Nicehair 190 cm, Philip og de øvrige 185 cm). 30. november er filmet med et nyt kamera; den dag er kun skud med, hvor fødderne og slippet er i billedet (19 hop), og kontrollen mod tiden i luften viser ingen forskel fra de tidligere dage. 7. og 14. december er filmet med et vidvinkelkamera, hvor spillerne er mindre i billedet; samme metode og samme krav er brugt (112 hop), og forskellen til tiden i luften er på niveau med de tidligere dage.", "min_n": 10, "foreloebig": {}, "spillere": {"Jacob": {"n_maalt": 67, "snit_cm": 13.9, "max_cm": 28.3, "max": {"gid": "2026-10-26-k4"}}, "Nicklas": {"n_maalt": 48, "snit_cm": 21.9, "max_cm": 42.4, "max": {"gid": "2026-10-17-k1"}}, "Nicehair": {"n_maalt": 49, "snit_cm": 14.9, "max_cm": 27.8, "max": {"gid": "2026-10-12-k1"}}, "Casper": {"n_maalt": 63, "snit_cm": 19.7, "max_cm": 33.7, "max": {"gid": "2026-09-28-k3"}}, "Thomas": {"n_maalt": 72, "snit_cm": 13.8, "max_cm": 27.4, "max": {"gid": "2026-12-14-k1"}}, "Moltved": {"n_maalt": 19, "snit_cm": 21.3, "max_cm": 41.7, "max": {"gid": "2026-11-02-k2"}}, "Benjamin": {"n_maalt": 25, "snit_cm": 15.2, "max_cm": 28.7, "max": {"gid": "2026-11-23-k2"}}, "Frederik": {"n_maalt": 19, "snit_cm": 18.3, "max_cm": 26.3, "max": {"gid": "2026-10-26-k3"}}, "Daniel": {"n_maalt": 19, "snit_cm": 8.7, "max_cm": 28.5, "max": {"gid": "2026-11-23-k2"}}, "Faber": {"n_maalt": 16, "snit_cm": 20.6, "max_cm": 38.5, "max": {"gid": "2026-11-16-k3"}}, "Philip": {"n_maalt": 21, "snit_cm": 19.0, "max_cm": 27.0, "max": {"gid": "2026-12-14-k3"}}}} = coach/hop/hop.json (build_site.py).
+// vertical under the chosen player in the scouting card. Site only; {"video": {"spiller": "Nicklas", "sek": 8, "v": "d3b3601b"}, "metode": "Hoppehøjden er målt på spillerens egne skud (ikke rebounds eller blocks) ud fra kropspunkterne i videoen: hvor meget fødderne løfter sig over gulvet på toppen af hoppet, regnet om til cm ud fra hans egen højde i billedet. Et hop tæller kun med, når tiden i luften giver samme højde (inden for ca. 6 cm). Skud, hvor fødderne ikke ses tydeligt, hvor målingen kan have fulgt en anden spiller, eller hvor han bevæger sig meget mod eller væk fra kameraet, er sorteret fra, og de højeste hop er tjekket i videoen. Usikkerheden er ca. ±4 cm på et enkelt hop. Tallene er regnet med spillernes oplyste højder (Casper, Frederik og Benjamin 170 cm, Moltved 192 cm, Nicehair 190 cm, Philip og de øvrige 185 cm). 30. november er filmet med et nyt kamera; den dag er kun skud med, hvor fødderne og slippet er i billedet (19 hop), og kontrollen mod tiden i luften viser ingen forskel fra de tidligere dage. 7. og 14. december er filmet med et vidvinkelkamera, hvor spillerne er mindre i billedet; samme metode og samme krav er brugt (112 hop), og forskellen til tiden i luften er på niveau med de tidligere dage.", "min_n": 10, "foreloebig": {}, "spillere": {"Jacob": {"n_maalt": 67, "snit_cm": 13.9, "max_cm": 28.3, "max": {"gid": "2026-10-26-k4"}}, "Nicklas": {"n_maalt": 48, "snit_cm": 21.9, "max_cm": 42.4, "max": {"gid": "2026-10-17-k1"}}, "Nicehair": {"n_maalt": 49, "snit_cm": 14.9, "max_cm": 27.8, "max": {"gid": "2026-10-12-k1"}}, "Casper": {"n_maalt": 63, "snit_cm": 19.7, "max_cm": 33.7, "max": {"gid": "2026-09-28-k3"}}, "Thomas": {"n_maalt": 72, "snit_cm": 13.8, "max_cm": 27.4, "max": {"gid": "2026-12-14-k1"}}, "Moltved": {"n_maalt": 19, "snit_cm": 21.3, "max_cm": 41.7, "max": {"gid": "2026-11-02-k2"}}, "Benjamin": {"n_maalt": 25, "snit_cm": 15.2, "max_cm": 28.7, "max": {"gid": "2026-11-23-k2"}}, "Frederik": {"n_maalt": 19, "snit_cm": 18.3, "max_cm": 26.3, "max": {"gid": "2026-10-26-k3"}}, "Daniel": {"n_maalt": 19, "snit_cm": 8.7, "max_cm": 28.5, "max": {"gid": "2026-11-23-k2"}}, "Faber": {"n_maalt": 16, "snit_cm": 20.6, "max_cm": 38.5, "max": {"gid": "2026-11-16-k3"}}, "Philip": {"n_maalt": 21, "snit_cm": 19.0, "max_cm": 27.0, "max": {"gid": "2026-12-14-k3"}}}} = coach/hop/hop.json (build_site.py).
 (function () {
-  var HOP = {"video": null, "metode": "Hoppehøjden er målt på spillerens egne skud (ikke rebounds eller blocks) ud fra kropspunkterne i videoen: hvor meget fødderne løfter sig over gulvet på toppen af hoppet, regnet om til cm ud fra hans egen højde i billedet. Et hop tæller kun med, når tiden i luften giver samme højde (inden for ca. 6 cm). Skud, hvor fødderne ikke ses tydeligt, hvor målingen kan have fulgt en anden spiller, eller hvor han bevæger sig meget mod eller væk fra kameraet, er sorteret fra, og de højeste hop er tjekket i videoen. Usikkerheden er ca. ±4 cm på et enkelt hop. Tallene er regnet med spillernes oplyste højder (Casper, Frederik og Benjamin 170 cm, Moltved 192 cm, Nicehair 190 cm, Philip og de øvrige 185 cm). 30. november er filmet med et nyt kamera; den dag er kun skud med, hvor fødderne og slippet er i billedet (19 hop), og kontrollen mod tiden i luften viser ingen forskel fra de tidligere dage. 7. og 14. december er filmet med et vidvinkelkamera, hvor spillerne er mindre i billedet; samme metode og samme krav er brugt (112 hop), og forskellen til tiden i luften er på niveau med de tidligere dage.", "min_n": 10, "foreloebig": {}, "spillere": {"Jacob": {"n_maalt": 67, "snit_cm": 13.9, "max_cm": 28.3, "max": {"gid": "2026-10-26-k4"}}, "Nicklas": {"n_maalt": 48, "snit_cm": 21.9, "max_cm": 42.4, "max": {"gid": "2026-10-17-k1"}}, "Nicehair": {"n_maalt": 49, "snit_cm": 14.9, "max_cm": 27.8, "max": {"gid": "2026-10-12-k1"}}, "Casper": {"n_maalt": 63, "snit_cm": 19.7, "max_cm": 33.7, "max": {"gid": "2026-09-28-k3"}}, "Thomas": {"n_maalt": 72, "snit_cm": 13.8, "max_cm": 27.4, "max": {"gid": "2026-12-14-k1"}}, "Moltved": {"n_maalt": 19, "snit_cm": 21.3, "max_cm": 41.7, "max": {"gid": "2026-11-02-k2"}}, "Benjamin": {"n_maalt": 25, "snit_cm": 15.2, "max_cm": 28.7, "max": {"gid": "2026-11-23-k2"}}, "Frederik": {"n_maalt": 19, "snit_cm": 18.3, "max_cm": 26.3, "max": {"gid": "2026-10-26-k3"}}, "Daniel": {"n_maalt": 19, "snit_cm": 8.7, "max_cm": 28.5, "max": {"gid": "2026-11-23-k2"}}, "Faber": {"n_maalt": 16, "snit_cm": 20.6, "max_cm": 38.5, "max": {"gid": "2026-11-16-k3"}}, "Philip": {"n_maalt": 21, "snit_cm": 19.0, "max_cm": 27.0, "max": {"gid": "2026-12-14-k3"}}}}, SP = HOP.spillere || {}, MIN = HOP.min_n || 1;
+  var HOP = {"video": {"spiller": "Nicklas", "sek": 8, "v": "d3b3601b"}, "metode": "Hoppehøjden er målt på spillerens egne skud (ikke rebounds eller blocks) ud fra kropspunkterne i videoen: hvor meget fødderne løfter sig over gulvet på toppen af hoppet, regnet om til cm ud fra hans egen højde i billedet. Et hop tæller kun med, når tiden i luften giver samme højde (inden for ca. 6 cm). Skud, hvor fødderne ikke ses tydeligt, hvor målingen kan have fulgt en anden spiller, eller hvor han bevæger sig meget mod eller væk fra kameraet, er sorteret fra, og de højeste hop er tjekket i videoen. Usikkerheden er ca. ±4 cm på et enkelt hop. Tallene er regnet med spillernes oplyste højder (Casper, Frederik og Benjamin 170 cm, Moltved 192 cm, Nicehair 190 cm, Philip og de øvrige 185 cm). 30. november er filmet med et nyt kamera; den dag er kun skud med, hvor fødderne og slippet er i billedet (19 hop), og kontrollen mod tiden i luften viser ingen forskel fra de tidligere dage. 7. og 14. december er filmet med et vidvinkelkamera, hvor spillerne er mindre i billedet; samme metode og samme krav er brugt (112 hop), og forskellen til tiden i luften er på niveau med de tidligere dage.", "min_n": 10, "foreloebig": {}, "spillere": {"Jacob": {"n_maalt": 67, "snit_cm": 13.9, "max_cm": 28.3, "max": {"gid": "2026-10-26-k4"}}, "Nicklas": {"n_maalt": 48, "snit_cm": 21.9, "max_cm": 42.4, "max": {"gid": "2026-10-17-k1"}}, "Nicehair": {"n_maalt": 49, "snit_cm": 14.9, "max_cm": 27.8, "max": {"gid": "2026-10-12-k1"}}, "Casper": {"n_maalt": 63, "snit_cm": 19.7, "max_cm": 33.7, "max": {"gid": "2026-09-28-k3"}}, "Thomas": {"n_maalt": 72, "snit_cm": 13.8, "max_cm": 27.4, "max": {"gid": "2026-12-14-k1"}}, "Moltved": {"n_maalt": 19, "snit_cm": 21.3, "max_cm": 41.7, "max": {"gid": "2026-11-02-k2"}}, "Benjamin": {"n_maalt": 25, "snit_cm": 15.2, "max_cm": 28.7, "max": {"gid": "2026-11-23-k2"}}, "Frederik": {"n_maalt": 19, "snit_cm": 18.3, "max_cm": 26.3, "max": {"gid": "2026-10-26-k3"}}, "Daniel": {"n_maalt": 19, "snit_cm": 8.7, "max_cm": 28.5, "max": {"gid": "2026-11-23-k2"}}, "Faber": {"n_maalt": 16, "snit_cm": 20.6, "max_cm": 38.5, "max": {"gid": "2026-11-16-k3"}}, "Philip": {"n_maalt": 21, "snit_cm": 19.0, "max_cm": 27.0, "max": {"gid": "2026-12-14-k3"}}}}, SP = HOP.spillere || {}, MIN = HOP.min_n || 1;
   var cm = function (v) { return String(Math.round(v)).replace('.', ',') + ' cm'; };
   var MD = ['jan.', 'feb.', 'mar.', 'apr.', 'maj', 'jun.', 'jul.', 'aug.', 'sep.', 'okt.', 'nov.', 'dec.'];
   var hvor = function (m) {
@@ -1207,6 +1206,579 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
   let w = window.innerWidth;
   window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - w) > 40) { w = window.innerWidth; fire(); } });
 })();
+</script>
+<script>// 23 Dec 2026 (Jacob: "Giv mig samlekort, rivaler, sæsonen i tal"): three blocks for the season page's first card, called by
+// drawSaeson in index.html with the season's scope (3v3 and 4v4). Everything is worked out from the page's own numbers, so
+// it follows every correction. build_site.py includes this file only while the Sæsoner tab is on (SAESON_FANE_TIL).
+let sskValgt = '';                       // the card's player, kept when the page is drawn again
+// 23 Dec 2026 (Jacob: "grafer man kan klikke på så man kan se udvikling af alle spillere over sæsonen"): everybody in grey, up to
+// four chosen players in colour; a colour belongs to the player for as long as he is chosen.
+const SSU_FARVER = ['#257de0', '#f47230', '#00b894', '#f2a600']; let ssuValg = null, ssuTal = 'GS', ssuVis = 'dag';
+const SSK_FOTO = new Map(); let sskListe = null;      // 'season/player' -> picture, null = there is none
+function sskFoto(id, p) {
+  sskListe = sskListe || fetch('saeson/video.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  return sskListe.then((d) => { const f = d[id] && d[id].kort && d[id].kort[p]; if (!f) throw 0; return fetch('saeson/' + f); }).then((r) => { if (!r.ok) throw 0; return r.blob(); })
+    .then((b) => (window.createImageBitmap ? createImageBitmap(b) : new Promise((ok, nej) => { const i = new Image(), u = URL.createObjectURL(b); i.onload = () => ok(i); i.onerror = nej; i.src = u; }))).then((i) => SSK_FOTO.set(id + '/' + p, i), () => SSK_FOTO.set(id + '/' + p, null));
+}
+// 24 Dec 2026 (Jacob: "Kan nogle af billederne til samlerkortne være en sej gif måske?"): a card whose player has a moving picture
+// (saeson/video.json liv, made by highlights/kortliv.py from the real frames around the moment) gets three layers on top of the
+// still card: the background, the moving cut-out and everything in front of him. The still underneath is what is shared or saved,
+// and what is shown until the layers are ready or when the reader has asked for less motion. lav('bag') / lav('for') -> canvas
+// fil: one file, or a list of { fil, x, y, z, fri } from back to front (x, y in parts of the card, z = size, fri = without glow, half see-through)
+function sskLiv(img, fil, lav, glod) {
+  let boks = img.parentNode && img.parentNode.classList.contains('ssk-liv') ? img.parentNode : null; const nr = String(Math.random()); img.dataset.liv = nr;
+  if (boks) boks.querySelectorAll('.lag').forEach((x) => x.remove());
+  if (!fil || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!boks) { if (!img.parentNode) return; boks = el('div', { className: 'ssk-liv' }); img.replaceWith(boks); boks.append(img); }
+  const url = async (lag, type) => { const c = lav(lag), u = c.toDataURL(type, 0.92); c.width = c.height = 0; return u; };      // not toBlob: the browser puts that off, up to a second each
+  const lag = (src) => new Promise((ok, nej) => { const i = el('img', { alt: '', className: 'lag' }); i.setAttribute('aria-hidden', 'true'); i.onload = () => ok(i); i.onerror = nej; i.src = src; });
+  const hvem = Array.isArray(fil) ? fil : [{ fil }];
+  Promise.all([url('bag', 'image/jpeg').then(lag), ...hvem.map((q) => lag('saeson/' + q.fil)), url('for', 'image/png').then(lag)]).then((x) => {
+    if (img.dataset.liv !== nr) return;
+    hvem.forEach((q, k) => { const s = x[k + 1].style; if (q.fri) s.opacity = 0.5; else s.filter = 'drop-shadow(0 0 10px ' + glod + ') drop-shadow(4px 4px 6px rgba(0,0,0,.45))'; if (q.z) { s.transformOrigin = '0 0'; s.transform = 'translate(' + 100 * q.x + '%,' + 100 * q.y + '%) scale(' + q.z + ')'; } }); boks.append(...x);
+  }).catch(() => {});
+}
+document.head.append(Object.assign(document.createElement('style'), { textContent: `
+.ssk-liv { position: relative; width: 100%; overflow: hidden; border-radius: var(--cds-radius); }
+.ssk-kort .ssk-liv { max-width: 26rem; }
+.ssk-liv .lag { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; pointer-events: none; }
+.ssk-tal { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 46%), 1fr)); }
+.ssk-tal .d9-tile { padding: var(--cds-pad-md); min-width: 0; overflow-wrap: anywhere; }
+.ssk-kort { display: grid; gap: var(--cds-gap-md); justify-items: start; }
+.ssk-kort img { width: 100%; max-width: 26rem; height: auto; aspect-ratio: 4 / 5; border-radius: var(--cds-radius); display: block; }
+.ssu-boks { position: relative; min-width: 0; touch-action: pan-y; }
+.ssu-boks svg { display: block; cursor: pointer; }
+.ssu-boks .d9-tip .f, .ssu-prik { display: inline-block; width: 0.65em; height: 0.65em; border-radius: 50%; margin-right: 0.4em; }
+.ssu details summary { cursor: pointer; }` }));
+
+// a small trophy, 34 x 34
+function pokal(x, X, Y) {
+  x.save(); x.translate(X, Y); x.fillStyle = x.strokeStyle = '#2a1c00'; x.lineWidth = 3.5;
+  x.beginPath(); x.moveTo(8, 1); x.lineTo(26, 1); x.lineTo(26, 9); x.quadraticCurveTo(26, 20, 17, 21); x.quadraticCurveTo(8, 20, 8, 9); x.closePath(); x.fill();
+  x.beginPath(); x.moveTo(8, 5); x.quadraticCurveTo(1, 4, 3, 10); x.quadraticCurveTo(5, 15, 10, 15); x.moveTo(26, 5); x.quadraticCurveTo(33, 4, 31, 10); x.quadraticCurveTo(29, 15, 24, 15); x.stroke();
+  x.fillRect(15, 20, 4, 8); x.fillRect(8, 28, 18, 5); x.restore();
+}
+
+function saesonEkstra(sc, id, h) {
+  const { blok, note, scroll } = h, navn = seasonName(id), da = (n) => Math.round(n).toLocaleString('da-DK'), sum = (k, rs = sc.rows) => rs.reduce((t, r) => t + (num(r[k]) || 0), 0);
+  const ps = [...new Set(sc.rows.map((r) => r.player))].sort((a, b) => a.localeCompare(b, 'da')), pct = (a, b) => (b ? Math.round((100 * a) / b) + '\u00a0%' : '–');
+  const antal = sc.games.length, prK = (n) => dk(n / antal) + ' pr. kamp';
+
+  // ---------- the season in numbers ----------
+  const tile = (lbl, big, sub) => el('div', { className: 'd9-tile' }, el('span', { className: 'lbl', textContent: lbl }), el('span', { className: 'big', textContent: big }), el('span', { className: 'sub', textContent: sub }));
+  const G = sc.games.filter((g) => g.score_w != null && g.score_l != null && !g.unfinished), mar = (g) => Number(g.score_w) - Number(g.score_l), tot = (g) => Number(g.score_w) + Number(g.score_l);
+  const res = (g) => g.score_w + '–' + g.score_l, taet = G.slice().sort((a, b) => mar(a) - mar(b) || tot(b) - tot(a) || byDate(a, b))[0], stor = G.slice().sort((a, b) => mar(b) - mar(a) || byDate(a, b))[0];
+  const lang = sc.games.filter((g) => num(g.length_min) !== null).sort((a, b) => num(b.length_min) - num(a.length_min))[0], tid = sum('length_min', sc.games), stime = (h.stimer || []).find((r) => /^Længste sejrsstime/.test(r[0]));
+  const fgm = sum('FGM'), fga = sum('FGA'), p2 = sum('P2M'), dist = sum('DIST'), t = [];
+  t.push(tile('Kurve', da(fgm), 'af ' + da(fga) + ' skud (' + pct(fgm, fga) + ')'), tile('Point', da(sum('PTS')), prK(sum('PTS'))), tile("2'ere", da(p2), 'af ' + da(sum('P2A')) + ' forsøg'));
+  t.push(tile('Rebounds', da(sum('REB')), prK(sum('REB'))), tile('Assists', da(sum('AST')), pct(sum('AST'), fgm) + ' af kurvene'), tile('Steals og blocks', da(sum('STL') + sum('BLK')), da(sum('STL')) + ' steals, ' + da(sum('BLK')) + ' blocks'));
+  if (tid) t.push(tile('Tid på banen', dk(tid / 60) + ' timer', 'længste kamp ' + Math.round(num(lang.length_min)) + ' min (' + lang.game + ')'));
+  if (dist) t.push(tile('Løbet i alt', dk(dist / 1000) + ' km', 'alle spillere lagt sammen'));
+  if (stime) t.push(tile('Længste sejrsstime', stime[1].replace(' i træk', ''), stime[2]));
+  if (taet) t.push(tile('Tætteste kamp', res(taet), G.filter((g) => res(g) === res(taet)).sort(byDate).map((g) => g.game).join(', ')));
+  if (stor) t.push(tile('Største sejr', res(stor), og(stor.winners.slice()) + ' (' + stor.game + ')'));
+  const tal = blok('Sæsonen i tal', el('div', { className: 'ssk-tal' }, ...t));
+
+  // ---------- everybody's development, one point per game day ----------
+  if (h.spiller) { ssuValg = new Map(); ssuTag(h.spiller); }
+  const udv = ssuGraf(sc, ps, h);
+
+  // ---------- the collector's cards ----------
+  const min = ssnMin(sc.rows), D9 = new Map(d9ScoreRows(sc).map((r) => [r.player, r])), L = new Map(ps.map((p) => { const rs = sc.rows.filter((r) => r.player === p); return [p, { rs, b: boxLine(rs, 'fmt'), gp: rs.length, w: sum('won', rs) }]; }));
+  const FELT = [['PTS', 'point', 'point'], ['REB', 'rebound', 'rebounds'], ['AST', 'assist', 'assists'], ['STL', 'steal', 'steals'], ['BLK', 'block', 'blocks'], ['P2M', "2'er", "2'ere"]];
+  const kval = ps.filter((p) => L.get(p).gp >= min), vaerdi = (p, k) => { const c = BOX_COLS.find((x) => x.id === k), v = c && sortVal(c, L.get(p).b[k]); return v == null ? null : k === 'PER' ? v * 0.15 : v; };
+  const priserAf = (p) => [...h.awards.querySelectorAll('.d9-tile')].filter((x) => { const s = [...x.querySelectorAll('span')].map((y) => y.textContent); return s[1].split(' + ').includes(p) || (/^Delt med/.test(s[3] || '') && s[3].split(/[\s,+]+/).includes(p)); }).map((x) => x.querySelector('.lbl').textContent);
+  // the season page's six leader tiles (#leaders) are awards too (Jacob 23 Dec: "Samlekort skal også indeholde de priser man vandt for sæsonen")
+  const LV = records(sc.rows, AW_MIN), KORTNAVN = [[/^Flest point/, 'Flest point pr. kamp'], [/^Bedste FG/, 'Bedste FG%'], [/^Flest rebounds/, 'Flest rebounds pr. kamp'], [/pointforskel/, 'Bedste pointforskel'], [/sejrsprocent/, 'Bedste sejrsprocent'], [/enkeltkamp/, 'Flest point i én kamp']];
+  const lead = [...document.querySelectorAll('#leaders .d9-tile')].map((x) => { const l = x.querySelector('.lbl'), b = x.querySelector('.big'), k = b && (b.dataset.k || (b.querySelector('[data-k]') || { dataset: {} }).dataset.k), t = l && (l.dataset.std || l.textContent), n = t && KORTNAVN.find(([re]) => re.test(t)); return k && n && LV[k] ? { navn: n[1], tekst: (x.querySelector('.sub') || x).textContent.replace(/\s+/g, ' ').trim(), hvem: String(LV[k]).split(/\s*(?:,|\+| og )\s*/) } : null; }).filter(Boolean);
+  // 23 Dec 2026: several players can share the record (8 points: Thomas and Casper), and the tile only names the first
+  { const q = lead.find((y) => y.navn === 'Flest point i én kamp'), r = q && seasonAll(sc).book.recs.find((y) => y[0] === 'Flest point i en kamp'), n = r ? [...r[2].matchAll(/([^·()]+?) \(/g)].map((m) => m[1].trim()) : []; if (n.length > 1) { q.hvem = [...new Set(n)]; q.tekst = r[1] + ': ' + r[2]; } }
+  const andrePriser = (p) => lead.filter((q) => q.hvem.includes(p)).map((q) => q.navn);
+  const speciale = (p) => {                // where he ranks best among the players with enough games
+    if (!kval.includes(p)) return 'Få kampe i sæsonen (' + L.get(p).gp + ')';
+    const r = [['PTS', 'point'], ['REB', 'rebounds'], ['AST', 'assists'], ['STL', 'steals'], ['BLK', 'blocks'], ['PER', 'PER'], ['PM', '+/-']].map(([k, n]) => { const v = vaerdi(p, k); return v == null || (k !== 'PM' && v <= 0) ? null : { n, nr: 1 + kval.filter((q) => vaerdi(q, k) > v).length }; }).filter(Boolean).sort((a, b) => a.nr - b.nr);
+    return r.length ? 'Nr. ' + r[0].nr + ' af ' + kval.length + ' i ' + og(r.filter((x) => x.nr === r[0].nr).slice(0, 3).map((x) => x.n)) + (r[0].n === 'PER' || r[0].n === '+/-' ? '' : ' pr. kamp') : '';
+  };
+  const img = el('img', { width: 1080, height: 1350 }), knap = el('button', { type: 'button', className: 'd9-chip', textContent: 'Del eller gem kortet' }), chips = el('div', { className: 'd9-chips', role: 'group' }); chips.setAttribute('aria-label', 'Spiller');
+  if (h.spiller) sskValgt = h.spiller; else if (!ps.includes(sskValgt)) sskValgt = ps[0];      // on a player's own page (site_saesonspiller.js) the card is his
+  // 23 Dec 2026 (Jacob: "et billede af spilleren som baggrund ligesom et rigtigt kort"): a still of the player from the videos,
+  // made by highlights/kortbilleder.py and listed in saeson/video.json (kort). Fetched when the card is chosen; without it the card is plain.
+  const tegn = (lag) => {
+    const p = sskValgt, o = L.get(p), nr = ps.indexOf(p) + 1, W = 1080, H = 1350, c = el('canvas', { width: W * 1.5, height: H * 1.5 }), x = c.getContext('2d'), hue = Math.round((360 * (nr - 1)) / ps.length), foto = SSK_FOTO.get(id + '/' + p);
+    x.scale(1.5, 1.5); x.imageSmoothingQuality = 'high';      // 24 Dec 2026 (Jacob: sharper): drawn as 1080 x 1350, saved as 1620 x 2025
+    if (foto === undefined && !lag) sskFoto(id, p).then(() => { if (sskValgt === p && img.isConnected) tegn(); });
+    const F = (px, w = 600) => w + ' ' + px + 'px "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif', farve = 'hsl(' + hue + ' 85% 62%)', fal = (l, a) => 'hsla(' + hue + ',60%,' + l + '%,' + a + ')';
+    const skriv = (s, X, Y, px, col = '#fff', al = 'left', w = 600, mx = W - 140) => { x.textAlign = al; x.fillStyle = col; do { x.font = F(px, w); px -= 2; } while (px > 18 && x.measureText(s).width > mx); x.fillText(s, X, Y); };
+    const ned = (y0, y1, ...st) => { const q = x.createLinearGradient(0, y0, 0, y1); st.forEach(([k, f]) => q.addColorStop(k, f)); x.fillStyle = q; x.fillRect(0, y0, W, y1 - y0); };
+    // the awards as gold plates between the record and the numbers; every row of them lifts the name
+    const priser = [...priserAf(p).map((t) => [t, 1]), ...andrePriser(p).map((t) => [t, 0])], raekker = []; x.font = F(38, 700);
+    for (const [t, stor] of priser) { const b = x.measureText(t.toUpperCase()).width + (stor ? 78 : 36), r = raekker[raekker.length - 1]; if (!r || r.b + 12 + b > W - 140) raekker.push({ b, l: [[t, stor, b]] }); else { r.b += 12 + b; r.l.push([t, stor, b]); } }
+    const op = raekker.length * 66;
+    if (foto && lag !== 'for') {
+// the player is cut out (kortbilleder.py), so the card draws its own background in his colour: light behind him, rays and a dot screen
+      const h2 = (hue + 28) % 360, cx = 550, cy = 400; let g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, 'hsl(' + hue + ' 72% 30%)'); g.addColorStop(1, 'hsl(' + h2 + ' 75% 11%)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.fillStyle = 'hsla(' + hue + ',95%,70%,.13)'; for (let i = 0; i < 18; i += 1) { const v = (i / 18) * 2 * Math.PI + 0.09; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + 1500 * Math.cos(v), cy + 1500 * Math.sin(v)); x.lineTo(cx + 1500 * Math.cos(v + 0.16), cy + 1500 * Math.sin(v + 0.16)); x.fill(); }
+      g = x.createRadialGradient(cx, cy, 40, cx, cy, 620); g.addColorStop(0, 'hsla(' + hue + ',95%,72%,.8)'); g.addColorStop(0.45, 'hsla(' + hue + ',90%,55%,.32)'); g.addColorStop(1, 'hsla(' + hue + ',90%,45%,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.fillStyle = 'hsla(' + h2 + ',80%,8%,.34)'; for (let r = 0; r * 24 < H; r += 1) for (let k = 0; k * 28 < W + 28; k += 1) { const X = k * 28 + (r % 2) * 14, Y = r * 24, u = Math.min(1, Math.hypot(X - cx, Y - cy) / 760); if (u > 0.3) { x.beginPath(); x.arc(X, Y, 11 * (u - 0.3), 0, 7); x.fill(); } }
+      if (lag === 'bag') return c;
+      x.shadowColor = 'hsla(' + hue + ',100%,82%,.85)'; x.shadowBlur = 51; x.drawImage(foto, 0, 0, W, H); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 21; x.shadowOffsetX = 15; x.shadowOffsetY = 12; x.drawImage(foto, 0, 0, W, H); x.shadowColor = 'transparent'; x.shadowBlur = x.shadowOffsetX = x.shadowOffsetY = 0;
+    }
+    if (foto) {
+      ned(0, 210, [0, fal(6, 0.9)], [1, fal(6, 0)]); ned(600 - op, H, [0, fal(8, 0)], [0.2, fal(8, 0.5)], [0.36, fal(8, 0.86)], [0.5, fal(8, 0.93)], [1, fal(6, 0.97)]);
+    } else {
+      const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, 'hsl(' + hue + ' 55% 24%)'); g.addColorStop(1, 'hsl(' + ((hue + 40) % 360) + ' 60% 8%)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.strokeStyle = 'rgba(255,255,255,.09)'; x.lineWidth = 6;      // half a court behind the text
+      x.beginPath(); x.arc(W / 2, 40, 470, 0, Math.PI); x.stroke(); x.strokeRect(W / 2 - 180, 40, 360, 330); x.beginPath(); x.arc(W / 2, 370, 130, 0, Math.PI); x.stroke();
+    }
+    x.strokeStyle = farve; x.lineWidth = 10; x.strokeRect(30, 30, W - 60, H - 60);
+    skriv('D9 STREETBALL · SÆSON ' + navn, 70, 105, 38, 'rgba(255,255,255,.85)', 'left', 500, 700); skriv(nr + ' / ' + ps.length, W - 70, 105, 38, farve, 'right');
+    x.shadowColor = 'rgba(0,0,0,.75)'; x.shadowBlur = 24; skriv(p.toUpperCase(), 66, 838 - op, 180, '#fff', 'left', 700, 690);
+    const d = D9.get(p), dt = d && d.gp >= 2 ? sgn(d.score) : '–'; skriv(dt, W - 70, 838 - op, 130, farve, 'right', 700, 250); x.shadowBlur = 0;
+    skriv(speciale(p), 70, 896 - op, 44, farve, 'left', 600, 720); skriv('D9 SCORE', W - 70, 896 - op, 36, 'rgba(255,255,255,.8)', 'right', 500);
+    skriv(nOf(o.gp, 'kamp', 'kampe') + ' · ' + nOf(o.w, 'sejr', 'sejre') + ' (' + pct(o.w, o.gp) + ')', 70, 948 - op, 38, '#fff', 'left', 500);
+    raekker.forEach((r, i) => { let X = 70; const Y = 966 - op + i * 66; for (const [t, stor, b] of r.l) {
+      const g = x.createLinearGradient(X, Y, X + b, Y + 54); [[0, '#f9e7a0'], [0.45, '#e0b23c'], [0.7, '#fff3c4'], [1, '#c8922a']].forEach(([k, f]) => g.addColorStop(k, f)); x.beginPath(); x.rect(X, Y, b, 54);
+      if (stor) { x.fillStyle = g; x.fill(); pokal(x, X + 16, Y + 10); } else { x.strokeStyle = g; x.lineWidth = 3; x.stroke(); }
+      skriv(t.toUpperCase(), X + (stor ? 60 : 18), Y + 41, 38, stor ? '#2a1c00' : '#f6dc8a', 'left', 700); X += b + 12;
+    } });
+    const boks = [['PTS', 'POINT'], ['REB', 'REBOUNDS'], ['AST', 'ASSISTS'], ['STL', 'STEALS'], ['BLK', 'BLOCKS'], ['PER', 'PER']], bb = 148, bg = (W - 140 - 6 * bb) / 5;
+    boks.forEach(([k, n], i) => { const bx = 70 + i * (bb + bg), by = 974, v = vaerdi(p, k); x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(bx, by, bb, 116); skriv(v == null ? '–' : dk(v).replace(/^[-−]0,0$/, '0,0').replace('-', '−'), bx + bb / 2, by + 68, 68, '#fff', 'center', 700, bb - 12); skriv(n, bx + bb / 2, by + 102, 28, 'rgba(255,255,255,.8)', 'center', 500, bb - 12); });
+    skriv('Pr. kamp, formatjusteret (regnet om til 3 mod 3)' + (h.live ? ' · foreløbigt, sæsonen er i gang' : ''), 70, 1124, 27, 'rgba(255,255,255,.7)', 'left', 500);
+    const top = o.rs.filter(fullBox).sort((a, b) => gmsc(b) - gmsc(a))[0];
+    if (top) { skriv('BEDSTE KAMP', 70, 1170, 30, farve); skriv(top.game + ' · Game Score ' + dk(gmsc(top)).replace('-', '−') + (Number(top.won) ? ' · sejr' : ' · nederlag'), W - 70, 1170, 32, '#fff', 'right', 600, 720); skriv(statLine(top), 70, 1208, 34, 'rgba(255,255,255,.88)', 'left', 500); }
+    skriv('FLEST I ÉN KAMP', 70, 1256, 30, farve); skriv(FELT.map(([k, en, fl]) => { const m = Math.max(0, ...o.rs.map((r) => num(r[k]) || 0)); return m ? nOf(m, en, fl) : ''; }).filter(Boolean).join(' · ') || '–', 70, 1294, 36, '#fff', 'left', 600);
+    if (lag) return c;
+    if (foto) sskListe.then((d) => { if (sskValgt === p) sskLiv(img, ((d[id] || {}).liv || {})[p], tegn, 'hsla(' + hue + ',100%,82%,.75)'); }); else sskLiv(img, null);
+    img.src = c.toDataURL('image/jpeg', 0.92); img.alt = 'Samlekort: ' + p + ', sæson ' + navn; img.dataset.spiller = p; img.dataset.foto = foto ? '1' : '';
+    chips.replaceChildren(...ps.map((q) => { const b = el('button', { type: 'button', className: 'd9-chip', textContent: q }); b.setAttribute('aria-pressed', String(q === p)); b.addEventListener('click', () => { sskValgt = q; tegn(); }); return b; }));
+  };
+  tegn(); if (document.fonts && document.fonts.load) Promise.all([500, 600, 700].map((w) => document.fonts.load(w + ' 40px "Barlow Condensed"'))).then(() => tegn()).catch(() => {});
+  knap.addEventListener('click', async () => {
+    const fil = 'D9-' + sskValgt + '-' + id + '.jpg', b = atob(img.src.split(',')[1]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    const f = new File([u], fil, { type: 'image/jpeg' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    const a = el('a', { href: img.src, download: fil }); document.body.append(a); a.click(); a.remove();
+  });
+  const kortBoks = el('div', { className: 'ssk-kort' }, ...(h.spiller ? [] : [chips]), img, knap), kit = { ps, L, D9, kval, min, priserAf, andrePriser, speciale, lead, kortBoks, udv };
+  if (h.spiller) return { kit };
+  const kort = blok('Samlekort', kortBoks, note('Ét kort pr. spiller. Vælg en spiller, og del kortet i gruppen, eller hold fingeren på billedet for at gemme det. Placeringer gælder spillere med mindst ' + nOf(min, 'kamp', 'kampe') + '.'));
+
+  // ---------- rivals ----------
+  const R = new Map();                      // 'A|B' -> how many times A has beaten B (a stopped game counts for the team that led, as in the rest of the page)
+  for (const g of sc.games) for (const a of g.winners || []) for (const b of g.losers || []) R.set(a + '|' + b, (R.get(a + '|' + b) || 0) + 1);
+  const w = (a, b) => R.get(a + '|' + b) || 0, st = (a, b) => w(a, b) + '–' + w(b, a), par = [];
+  ps.forEach((a, i) => ps.slice(i + 1).forEach((b) => { const n = w(a, b) + w(b, a); if (n) par.push(w(a, b) >= w(b, a) ? { a, b, n, v: w(a, b), l: w(b, a) } : { a: b, b: a, n, v: w(b, a), l: w(a, b) }); }));
+  const flest = par.slice().sort((x, y) => y.v - x.v || x.l - y.l || x.a.localeCompare(y.a, 'da')), alle = (xs, f) => xs.filter((q) => f(q) === f(xs[0]));
+  const lige = par.filter((q) => q.n >= 5).sort((x, y) => (x.v - x.l) - (y.v - y.l) || y.n - x.n), rTal = el('div', { className: 'ssk-tal' }), rBox = scroll();
+  if (flest.length) rTal.append(tile('Flest sejre over én modstander', nOf(flest[0].v, 'sejr', 'sejre'), alle(flest, (q) => q.v).map((q) => q.a + ' over ' + q.b + ' (' + q.v + '–' + q.l + ')').join(' · ')));
+  const skaev = par.filter((q) => q.n >= 5).sort((x, y) => (y.v - y.l) - (x.v - x.l) || x.l - y.l);
+  if (skaev.length) rTal.append(tile('Mest ensidige (mindst 5 kampe)', skaev[0].v + '–' + skaev[0].l, alle(skaev, (q) => q.v + '/' + q.l).map((q) => q.a + ' mod ' + q.b).join(' · ')));
+  if (lige.length) { const xs = alle(lige, (q) => q.v + '/' + q.l); rTal.append(tile('Tætteste rivaler (mindst 5 kampe)', lige[0].v + '–' + lige[0].l, xs.map((q) => q.a + ' mod ' + q.b).join(' · '))); }
+  const bedst = (p, f) => { const xs = ps.filter((q) => q !== p && f(q) > 0).sort((a, b) => f(b) - f(a) || w(p, a) + w(a, p) - w(p, b) - w(b, p)); return xs.length ? alle(xs, (q) => f(q) + '/' + (w(p, q) + w(q, p))).map((q) => q + ' (' + st(p, q) + ')').join(', ') : '–'; };
+  plainTable(rBox, ['Spiller', 'Har slået flest gange', 'Har tabt flest gange til'], ps.map((p) => [p, bedst(p, (q) => w(p, q)), bedst(p, (q) => w(q, p))]));
+  const riv = blok('Rivaler', rTal, rBox, note('Sejre og nederlag, når de to har stået på hver sit hold. Første tal er spillerens egne sejre. Den, der har spillet mange kampe, har også flere at slå, så se på stillingen og ikke kun på antallet.'));
+  return { tal, udv, kort, riv, kit };
+}
+
+// Per 10 minutes on court, 4v4 counted as 3v3: the day's games added up, divided by the minutes, times 10 (as "Pr. 10 min." in the box score).
+function ssuGraf(sc, ps, h) {
+  const { blok, note, scroll } = h, TAL = [['GS', 'Game Score', gmsc], ['PTS', 'Point', (r) => num(r.PTS)], ['REB', 'Rebounds', (r) => num(r.REB)], ['AST', 'Assists', (r) => num(r.AST)], ['SB', 'Steals og blocks', (r) => (num(r.STL) || 0) + (num(r.BLK) || 0)]];
+  const rows = sc.rows.filter((r) => num(r.MIN) > 0 && fullBox(r)), dage = [...new Set(rows.map((r) => r.date))].sort(), sess = new Map(sc.games.map((g) => [g.date, g.session]));
+  const af = new Map(ps.map((p) => [p, rows.filter((r) => r.player === p)])), t2 = (v) => dk(Math.abs(v) < 0.05 ? 0 : v).replace('-', '−');
+  const p10 = (rs, f) => (10 * rs.reduce((t, r) => t + ((f(r) || 0) * fmtSize(r)) / 3, 0)) / rs.reduce((t, r) => t + num(r.MIN), 0);
+  const serie = (p, f) => dage.map((d, i) => { const dag = af.get(p).filter((r) => r.date === d); return dag.length ? { i, n: dag.length, v: p10(ssuVis === 'dag' ? dag : af.get(p).filter((r) => r.date <= d), f) } : null; }).filter(Boolean);
+  if (!ssuValg) {                            // at first: the Most Improved and the MVP
+    const vind = (t) => { const x = [...h.awards.querySelectorAll('.d9-tile')].find((q) => q.querySelector('.lbl').textContent === t); return x && x.querySelector('.big').textContent; };
+    ssuValg = new Map(); ['Most Improved', 'MVP'].map(vind).filter((p) => ps.includes(p) && !ssuValg.has(p)).forEach((p) => ssuTag(p));
+  }
+  for (const p of [...ssuValg.keys()]) if (!ps.includes(p)) ssuValg.delete(p);
+  const gruppe = (navn) => { const g = el('div', { className: 'd9-chips', role: 'group' }); g.setAttribute('aria-label', navn); return g; };
+  const cTal = gruppe('Tal'), cVis = gruppe('Visning'), cSp = gruppe('Spillere'), boks = el('div', { className: 'ssu-boks' }), tip = makeTip(boks), tabel = scroll(), hvad = note('');
+  const chip = (txt, paa, f, farve) => { const b = el('button', { type: 'button', className: 'd9-chip' }); if (farve) { const k = el('span', { className: 'ssu-prik' }); k.style.background = farve; k.style.outline = '1.5px solid #fff'; b.append(k); } b.append(txt); b.setAttribute('aria-pressed', String(paa)); b.addEventListener('click', () => { f(); tegn(); }); return b; };
+  const skift = (p) => { if (ssuValg.has(p)) ssuValg.delete(p); else ssuTag(p); };
+  let sidst = 0;
+  const tegn = () => {
+    const [, navn, f] = TAL.find((x) => x[0] === ssuTal), S = new Map(ps.map((p) => [p, serie(p, f)]).filter(([, s]) => s.length));
+    cTal.replaceChildren(...TAL.map(([k, n]) => chip(n, k === ssuTal, () => { ssuTal = k; })));
+    cVis.replaceChildren(chip('Hver spilledag', ssuVis === 'dag', () => { ssuVis = 'dag'; }), chip('Snit indtil dagen', ssuVis === 'snit', () => { ssuVis = 'snit'; }));
+    cSp.replaceChildren(...[...S.keys()].map((p) => chip(p, ssuValg.has(p), () => skift(p), ssuValg.get(p))), ...(ssuValg.size ? [chip('Ryd valg', false, () => ssuValg.clear())] : []));
+    hvad.textContent = navn + ' pr. 10 minutter, formatjusteret. ' + (ssuVis === 'dag' ? 'Hvert punkt er en spilledag.' : 'Hvert punkt er snittet af alle kampe til og med den dag.');
+    plainTable(tabel, ['Spiller', ...dage.map((d) => sess.get(d) || d)], [...S].map(([p, s]) => [p, ...dage.map((d, i) => { const o = s.find((q) => q.i === i); return o ? t2(o.v) : '–'; })]));
+    const W = boks.clientWidth; if (!W) return; sidst = W;
+    boks.querySelectorAll('svg').forEach((n) => n.remove()); tip.hidden = true;
+    const H = W < 500 ? 300 : 340, valgte = [...ssuValg].filter(([p]) => S.has(p)), m = { l: 34, r: valgte.length ? 74 : 14, t: 12, b: 28 }, v = [...S.values()].flat().map((o) => o.v);
+    const xs = d3.scaleLinear([0, Math.max(1, dage.length - 1)], [m.l + 10, W - m.r - 6]), ys = d3.scaleLinear([Math.min(0, ...v), Math.max(...v)], [H - m.b, m.t]).nice();
+    const svg = d3.select(boks).insert('svg', ':first-child').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', navn + ' pr. 10 minutter pr. spilledag for alle spillere. Tallene står i tabellen under grafen.');
+    for (const t of ys.ticks(5)) {
+      svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', ys(t)).attr('y2', ys(t)).attr('stroke', t === 0 ? 'var(--cds-chart-axis)' : 'var(--color-border-line)');
+      svg.append('text').attr('x', m.l - 6).attr('y', ys(t)).attr('dy', '0.35em').attr('text-anchor', 'end').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text(String(t).replace('.', ',').replace('-', '−'));
+    }
+    let slut = -99;
+    dage.forEach((d, i) => { if (xs(i) - slut < 46) return; slut = xs(i); svg.append('text').attr('x', xs(i)).attr('y', H - 8).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text(sess.get(d) || d); });
+    const linje = d3.line().x((o) => xs(o.i)).y((o) => ys(o.v)), tegnet = (p, col) => {
+      const g = svg.append('g').attr('data-p', p), s = S.get(p);
+      g.append('path').attr('d', linje(s)).attr('fill', 'none').attr('stroke', col || 'var(--color-fg-muted)').attr('stroke-opacity', col ? 1 : 0.3).attr('stroke-width', col ? 2.25 : 1.25).attr('stroke-linejoin', 'round');
+      g.selectAll('circle').data(s).join('circle').attr('cx', (o) => xs(o.i)).attr('cy', (o) => ys(o.v)).attr('r', col ? 4.5 : 2.5).attr('fill', col || 'var(--color-fg-muted)').attr('fill-opacity', col ? 1 : 0.45).attr('stroke', col ? 'var(--color-panel)' : 'none').attr('stroke-width', 2);
+    };
+    for (const p of S.keys()) if (!ssuValg.has(p)) tegnet(p);
+    for (const [p, col] of valgte) tegnet(p, col);
+    // names at the right edge, pushed apart, with a thin line back to a player's last day when it was not the season's last
+    const lab = valgte.map(([p, col]) => { const o = S.get(p)[S.get(p).length - 1]; return { p, col, o, y: ys(o.v) }; }).sort((a, b) => a.y - b.y);
+    lab.forEach((q, i) => { if (i) q.y = Math.max(q.y, lab[i - 1].y + 15); }); for (let i = lab.length - 1, max = H - m.b; i >= 0; i--) { lab[i].y = Math.min(lab[i].y, max); max = lab[i].y - 15; }
+    for (const q of lab) {
+      svg.append('line').attr('x1', xs(q.o.i) + 6).attr('y1', ys(q.o.v)).attr('x2', W - m.r + 2).attr('y2', q.y).attr('stroke', q.col).attr('stroke-opacity', 0.5).attr('stroke-dasharray', '2 3');
+      svg.append('text').attr('x', W - m.r + 6).attr('y', q.y).attr('dy', '0.35em').attr('font-size', 12).attr('font-weight', 600).attr('fill', 'var(--color-fg)').text(q.p);
+    }
+    const lod = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--color-fg-muted)').style('opacity', 0);
+    const naer = (mx, my) => { let b = null; for (const [p, s] of S) for (const o of s) { const d = Math.hypot(xs(o.i) - mx, ys(o.v) - my) - (ssuValg.has(p) ? 3 : 0); if (d < 16 && (!b || d < b.d)) b = { p, o, d }; } return b; };
+    const vis = (ev) => {
+      const [mx, my] = d3.pointer(ev, svg.node()), i = Math.max(0, Math.min(dage.length - 1, Math.round(xs.invert(mx)))), n = naer(mx, my), ps2 = valgte.map(([p]) => p); if (n && !ssuValg.has(n.p)) ps2.push(n.p);
+      lod.attr('x1', xs(i)).attr('x2', xs(i)).style('opacity', 0.6);
+      tip.replaceChildren(el('div', { className: 'k', textContent: sess.get(dage[i]) || dage[i] }), ...ps2.map((p) => { const o = S.get(p).find((q) => q.i === i), k = el('span', { className: 'f' }); k.style.background = ssuValg.get(p) || 'var(--color-fg-muted)'; return el('div', null, k, p + ': ' + (o ? t2(o.v) + (ssuVis === 'dag' ? ' (' + nOf(o.n, 'kamp', 'kampe') + ')' : ' i snit') : 'ikke med')); }), ...(ps2.length ? [] : [el('div', { textContent: 'Vælg en spiller' })]));
+      tip.hidden = false; const [px, py] = d3.pointer(ev, boks), bred = tip.offsetWidth;
+      tip.style.left = Math.max(2, px + 14 + bred > W ? px - bred - 14 : px + 14) + 'px'; tip.style.top = Math.max(0, Math.min(H - tip.offsetHeight, py - 20)) + 'px';
+    };
+    svg.on('pointermove', vis).on('pointerleave', (ev) => { if (ev.pointerType === 'mouse') { tip.hidden = true; lod.style('opacity', 0); } })
+      .on('click', (ev) => { const [mx, my] = d3.pointer(ev, svg.node()), n = naer(mx, my); if (n && !ssuValg.has(n.p)) { ssuTag(n.p); tegn(); } else vis(ev); });
+  };
+  tegn(); new ResizeObserver(() => { if (boks.clientWidth && boks.clientWidth !== sidst) tegn(); }).observe(boks);
+  const det = el('details', null, el('summary', { textContent: 'Se tallene i en tabel' }), tabel), ud = blok('Udvikling gennem sæsonen', cTal, cVis, boks, hvad, cSp, det, note('Tryk på et navn eller et gråt punkt for at fremhæve en spiller (højst fire ad gangen), og tryk på navnet igen for at fjerne ham. En enkelt spilledag svinger meget, især med få kampe, så brug "Snit indtil dagen" til at se retningen.'));
+  ud.classList.add('ssu'); return ud;
+}
+function ssuTag(p) {                          // a fifth player takes the place, and the colour, of the one chosen first
+  if (ssuValg.size >= SSU_FARVER.length) ssuValg.delete(ssuValg.keys().next().value);
+  const brugt = [...ssuValg.values()]; ssuValg.set(p, SSU_FARVER.find((c) => !brugt.includes(c)));
+}
+
+// 23 Dec 2026 (Jacob: "Så skal man kunne klikke sig ind på en side per spiller for at se dens spiller sæson. Der skal være
+// video, stats, beskrivelse af spillerens sæson, curiosum og andre ting ... Forsiden af sæsonen skal kun være for den
+// overordnede sæson og priser", and "Samlerkortene skal også være på den individuelle side"): one page per player and
+// season, ?side=saeson&saeson=<id>&del=spiller&sp=<navn>. drawSaeson (index.html) calls saesonSpiller for the first card;
+// the heatmap, play type and nemesis cards under it are the site's own, set to the player (site_sider.js). Everything is
+// worked out from the page's numbers for the season, so the words and the curiosa follow every correction by themselves.
+document.head.append(Object.assign(document.createElement('style'), { textContent: `
+.ssp-galleri { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 30%), 1fr)); }
+.ssp-galleri a { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--cds-radius); color: #fff; text-decoration: none; background: radial-gradient(circle at 50% 32%, hsl(var(--h) 90% 60%), hsl(var(--h) 75% 32%) 55%, hsl(var(--h) 80% 14%)); }
+.ssp-galleri a:focus-visible { outline: 3px solid var(--color-fg); outline-offset: 2px; }
+.ssp-galleri img { position: absolute; left: -14%; top: -4%; width: 128%; max-width: none; height: auto; }
+.ssp-galleri a:hover img { transform: scale(1.03); }
+.ssp-galleri span { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 8px 7px; background: linear-gradient(transparent, hsl(var(--h) 80% 8% / .92) 60%); font-size: 12px; line-height: 1.25; }
+.ssp-galleri b { display: block; font: 600 22px/1.05 "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; }
+.ssp-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.d9-ssn > .ssp-top { display: grid; gap: var(--cds-gap-lg); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 820px) { .d9-ssn > .ssp-top { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); } }
+.ssp-top > div { display: grid; gap: var(--cds-gap-md); min-width: 0; align-content: start; }
+.ssp-om { margin: 0; font-size: 1rem; line-height: 1.55; max-width: 68ch; }
+.ssp-video { width: 100%; max-width: 44rem; aspect-ratio: 16 / 9; background: #000; border-radius: var(--cds-radius); display: block; }
+.ssp-curi { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); }
+.ssp-curi li { padding: var(--cds-pad-md); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); min-width: 0; }
+.ssp-curi b { display: block; margin-bottom: 2px; }
+html[data-sp] #ssn-chips, html[data-sp] #ssn-dele-felt, html[data-sp] #saeson-card > div:first-child > :not(h2), html[data-sp] #top .d9-take { display: none; }
+.ssp-nav a:first-child { margin-right: auto; }
+.ssp details > summary { cursor: pointer; }` }));
+
+const sspHref = (id, p) => ssnHref(id, 'spiller') + '&sp=' + encodeURIComponent(p);
+let sspListe = null; const sspVideoer = () => (sspListe = sspListe || fetch('saeson/video.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+
+// the way in: one picture per player, on the season's front and on the part "Spillerne"
+function sspGalleri(sc, id, kit) {
+  const box = el('div', { className: 'ssp-galleri' });
+  kit.ps.forEach((p, i) => {
+    const o = kit.L.get(p), n = kit.priserAf(p).length + kit.andrePriser(p).length, a = el('a', { href: sspHref(id, p) });
+    a.style.setProperty('--h', Math.round((360 * i) / kit.ps.length));
+    a.append(el('span', null, el('b', { textContent: p }), nOf(o.gp, 'kamp', 'kampe') + (n ? ' · ' + nOf(n, 'pris', 'priser') : '')));
+    a.setAttribute('aria-label', p + ': se spillerens sæson'); box.append(a);
+    sspVideoer().then((d) => { const f = d[id] && d[id].kort && d[id].kort[p]; if (f) a.prepend(el('img', { src: 'saeson/' + f, alt: '', loading: 'lazy', width: 1080, height: 1350 })); });
+  });
+  return box;
+}
+
+// one player's games in order, with what the text and the curiosa need from the shots
+function sspFakta(sc, p) {
+  const G = new Map(sc.games.map((g) => [g.game_id, g])), rs = sc.rows.filter((r) => r.player === p).sort((a, b) => byDate(G.get(a.game_id), G.get(b.game_id)));
+  const won = (xs) => xs.filter((r) => Number(r.won)).length, dage = [...new Set(rs.map((r) => r.date))].map((d) => { const x = rs.filter((r) => r.date === d), f = x.filter(fullBox); return { d, navn: x[0].session, n: x.length, w: won(x), gs: f.length ? f.reduce((t, r) => t + (gmsc(r) * fmtSize(r)) / 3, 0) / f.length : null }; });
+  const hold = (gid, t) => sc.rows.filter((r) => r.game_id === gid && r.team === t), med = new Map(), mod = new Map();
+  for (const r of rs) for (const q of sc.rows) if (q.game_id === r.game_id && q.player !== p) { const M = q.team === r.team ? med : mod, o = M.get(q.player) || { q: q.player, n: 0, w: 0 }; o.n += 1; o.w += Number(r.won) ? 1 : 0; M.set(q.player, o); }
+  // the running score: first baskets, winners, the biggest deficit that was turned round, baskets in a row by the player
+  const foerste = [], vinder = [], vendt = []; let fire = { n: 0, gid: '' };
+  const kurve = new Map(), skud = new Map(), mine = new Map(rs.map((r) => [r.game_id, r]));
+  for (const x of playsIn(sc) || []) { if (!mine.has(x.game_id)) continue;
+    if ((x.type === 'shot' || x.type === 'make') && Number(x.made) && x.tl !== 0) { if (!kurve.has(x.game_id)) kurve.set(x.game_id, []); kurve.get(x.game_id).push(x); }
+    if (x.type === 'shot' && x.player === p) { if (!skud.has(x.game_id)) skud.set(x.game_id, []); skud.get(x.game_id).push(x); } }
+  for (const [gid, ks] of kurve) {
+    ks.sort((a, b) => a.t - b.t); const r = mine.get(gid), g = G.get(gid); if (ks[0].player === p) foerste.push(g);
+    const sl = ks[ks.length - 1]; if (!g.unfinished && Number(r.won) && sl.player === p && sl.team === r.team) vinder.push(g);
+    let a = 0, b = 0, u = { m: 0 }; for (const k of ks) { if (k.team === r.team) a += Number(k.value); else b += Number(k.value); if (b - a > u.m) u = { m: b - a, a, b }; }
+    if (Number(r.won) && !g.unfinished && u.m >= 3) vendt.push({ g, r, ...u });
+  }
+  for (const [gid, ss] of skud) { let n = 0; for (const s of ss.sort((a, b) => a.t - b.t)) { n = Number(s.made) ? n + 1 : 0; if (n > fire.n) fire = { n, gid }; } }
+  let w = 0, l = 0, bw = { n: 0 }, bl = { n: 0 }, fra = null; for (const r of rs) { const g = G.get(r.game_id); if (Number(r.won)) { if (!w) fra = g; w += 1; l = 0; if (w > bw.n) bw = { n: w, fra, til: g }; } else { if (!l) fra = g; l += 1; w = 0; if (l > bl.n) bl = { n: l, fra, til: g }; } }
+  foerste.sort(byDate); vinder.sort(byDate);
+  const alleSkud = [...skud.values()].flat(), lang = alleSkud.filter((s) => Number(s.made) && s.d != null).sort((a, b) => b.d - a.d)[0] || null;
+  return { G, rs, dage, won, hold, med, mod, foerste, vinder, vendt: vendt.sort((a, b) => b.m - a.m), fire, bw, bl, lang, medSkud: kurve.size };
+}
+const sspRes = (r) => (r.team_pts != null && r.opp_pts != null ? r.team_pts + '–' + r.opp_pts : '');
+const sspDe = (w, n) => (w === n ? (n === 1 ? 'den ene kamp' : n === 2 ? 'begge kampe' : 'alle ' + n + ' kampe') : w === 0 ? 'ingen af ' + n + ' kampe' : w + ' af ' + n + ' kampe');
+
+// the season in words: how much, how it went over time, the best evening and game, who with and against, what it gave
+function sspTekst(sc, p, F, kit, h, S) {
+  const o = kit.L.get(p), D = [...new Set(sc.games.map((g) => g.date))].length, nr = kit.ps.indexOf(p), t = [], kv = kit.kval.includes(p), pct = Math.round((100 * o.w) / o.gp) + '\u00a0%', dg = F.dage;
+  const med = D === dg.length ? 'alle ' + D + ' spilledage' : dg.length + ' af ' + D + ' spilledage', antal = o.gp === sc.games.length ? 'alle sæsonens ' + o.gp + ' kampe' : o.gp + ' af sæsonens ' + sc.games.length + ' kampe';
+  t.push([p + ' var med på ' + med + ' og spillede ' + antal + '. Det blev til ' + (o.w ? nOf(o.w, 'sejr', 'sejre') + ' (' + pct + ')' : 'ingen sejre') + '.',
+    'Sæsonen blev til ' + nOf(o.gp, 'kamp', 'kampe') + ' for ' + p + ', fordelt på ' + med + ', og ' + (o.w ? nOf(o.w, 'sejr', 'sejre') + ' (' + pct + ')' : 'ingen sejre') + '.',
+    p + ' spillede ' + antal + ' og vandt ' + (o.w ? o.w + ' af dem (' + pct + ')' : 'ingen af dem') + '. Fremmødet var ' + med + '.'][nr % 3]);
+  const spec = kit.speciale(p).match(/^Nr\. (\d+) af (\d+) i (.+)$/);
+  if (kv && spec) t.push(Number(spec[1]) === 1 ? 'Ingen har højere tal i ' + spec[3] + '.' : 'Den bedste placering er nummer ' + spec[1] + ' af ' + spec[2] + ' i ' + spec[3] + '.');
+  // over time: Game Score per game (4v4 as 3v3), the latest three game days against the days before, every day weighing the same (as Most Improved)
+  const m = dg.filter((d) => d.gs != null), sn = (xs) => xs.reduce((a, d) => a + d.gs, 0) / xs.length, mt = (v) => dk(v).replace('-', '−');
+  if (m.length >= 5) { const a = sn(m.slice(0, -3)), b = sn(m.slice(-3)), x = 'Game Score pr. kamp ' + (Math.abs(b - a) < 0.35 ? 'ligger stabilt: ' + mt(b) + ' på de seneste tre spilledage mod ' + mt(a) + ' før' : (b > a ? 'er steget' : 'er faldet') + ' fra ' + mt(a) + ' til ' + mt(b) + ' på de seneste tre spilledage'); t.push(x + '.'); }
+  const bd = m.filter((d) => d.n >= 2).sort((a, b) => b.gs - a.gs)[0];
+  if (bd && m.length >= 3) t.push('Den bedste spilledag var ' + bd.navn + ' med ' + mt(bd.gs) + ' i Game Score pr. kamp' + (bd.w ? ' og sejr i ' + sspDe(bd.w, bd.n) : ', selv om ' + (bd.n === 2 ? 'begge kampe blev tabt' : 'alle ' + bd.n + ' kampe blev tabt')) + '.');
+  const top = F.rs.filter(fullBox).sort((a, b) => gmsc(b) - gmsc(a))[0];
+  if (top) t.push('Den bedste enkeltkamp var ' + F.G.get(top.game_id).game + ': ' + statLine(top) + (sspRes(top) ? ' i ' + (Number(top.won) ? 'sejren på ' : 'nederlaget på ') + sspRes(top) : '') + '.');
+  const mk = [...F.med.values()].filter((q) => q.n >= 4).sort((a, b) => b.w / b.n - a.w / a.n || b.n - a.n)[0], ms = [...F.mod.values()].filter((q) => q.n >= 4).sort((a, b) => a.w / a.n - b.w / b.n || b.n - a.n)[0];
+  if (mk && mk.w / mk.n > o.w / o.gp) t.push('Det gik bedst på hold med ' + mk.q + ' (sejr i ' + sspDe(mk.w, mk.n) + ')' + (ms && ms.w / ms.n < o.w / o.gp ? ' og sværest ' + (ms.q === mk.q ? 'med ham som modstander' : 'mod ' + ms.q) + ' (sejr i ' + sspDe(ms.w, ms.n) + ')' : '') + '.');
+  const pr = [...kit.priserAf(p), ...kit.andrePriser(p)]; if (pr.length) t.push((h.live ? 'Som det står nu, giver sæsonen ' : 'Sæsonen gav ') + (pr.length === 1 ? 'prisen ' : pr.length + ' priser: ') + og(pr) + '.');
+  let stil = []; try { stil = spillerTekster(S).get(p) || []; } catch (e) { console.warn('spillertekst', e); }
+  return [t.join(' '), stil.join(' ')];
+}
+
+function sspCuri(sc, p, F, S) {
+  const L = [], add = (b, t) => L.push(el('li', null, el('b', { textContent: b }), t)), s = S.byP.get(p), gen = p + (/[sxz]$/i.test(p) ? '’' : 's'), gm = (gs) => og(gs.map((g) => g.game)), ps = (a, b) => Math.round((100 * a) / b) + '\u00a0%';
+  const n = F.rs.length, sum = (xs, k) => xs.reduce((t, r) => t + (num(r[k]) || 0), 0);
+  // the biggest share of the team's points in one game
+  const an = F.rs.filter((r) => num(r.PTS) >= 3).map((r) => { const h = Math.max(num(r.team_pts) || 0, F.hold(r.game_id, r.team).reduce((t, q) => t + (num(q.PTS) || 0), 0)); return { r, h, v: h ? num(r.PTS) / h : 0 }; }).sort((a, b) => b.v - a.v || num(b.r.PTS) - num(a.r.PTS))[0];
+  if (an && an.v >= 0.35) add(an.v >= 0.6 ? 'Enmandshær' : 'Bar holdet', p + ' lavede ' + an.r.PTS + ' af holdets ' + an.h + ' point i ' + F.G.get(an.r.game_id).game + (Number(an.r.won) ? ', og det blev en sejr.' : ', men det rakte ikke til sejren.'));
+  if (F.vinder.length) add('Lukkede kampen', nOf(F.vinder.length, 'gang satte ', 'gange satte ').replace(/ $/, '') + ' ' + p + ' kurven, der afgjorde kampen: ' + (F.vinder.length > 4 ? 'senest ' + F.vinder[F.vinder.length - 1].game : gm(F.vinder)) + '.');
+  if (F.foerste.length && F.medSkud >= 3) add('Åbner ballet', gen + ' kurv var kampens første i ' + sspDe(F.foerste.length, F.medSkud) + '.');
+  if (F.vendt[0]) { const q = F.vendt[0]; add('Største comeback', 'I ' + q.g.game + ' var holdet bagud ' + q.a + '–' + q.b + ' og vandt ' + sspRes(q.r) + '.'); }
+  if (F.bw.n >= 3) add('Længste sejrsstime', F.bw.n + ' sejre i træk, fra ' + F.bw.fra.game + ' til ' + F.bw.til.game + '.');
+  else if (F.bl.n >= 4) add('Længst mellem sejrene', F.bl.n + ' kampe uden sejr, fra ' + F.bl.fra.game + ' til ' + F.bl.til.game + '.');
+  if (F.fire.n >= 3) add('On fire', F.fire.n + ' skud i træk gik i under ' + F.G.get(F.fire.gid).game + '.');
+  if (F.lang && F.lang.d >= 4) add('Længste kurv', 'Den længste, der gik i, blev taget cirka ' + dk(F.lang.d) + ' meter fra kurven (' + F.G.get(F.lang.game_id).game + ').');
+  const km = sum(F.rs, 'DIST'); if (km > 1000) add('Løbeturen', dk(km / 1000) + ' km blev det til i sæsonens kampe. Det svarer til ' + Math.round(km / 120) + ' gange rundt om en håndboldbane.');
+  const taet = F.rs.filter((r) => r.team_pts != null && Math.abs(r.team_pts - r.opp_pts) <= 3); if (taet.length >= 3) { const w = F.won(taet), a = w / taet.length, b = F.won(F.rs) / n; add(a - b >= 0.12 ? 'God, når det gælder' : b - a >= 0.12 ? 'Uheldig i de tætte' : 'De tætte kampe', 'Sejr i ' + sspDe(w, taet.length) + ', der blev afgjort med højst 3 point (' + ps(w, taet.length) + ' mod ' + ps(F.won(F.rs), n) + ' i alle kampe).'); }
+  const a1 = F.rs.filter((r) => Number(F.G.get(r.game_id).game_no) === 1), a2 = F.rs.filter((r) => Number(F.G.get(r.game_id).game_no) > 1);
+  if (a1.length >= 3 && a2.length >= 3) { const x = F.won(a1) / a1.length, y = F.won(a2) / a2.length; if (Math.abs(x - y) >= 0.15) add(x > y ? 'Klar fra start' : 'Skal lige varmes op', 'Dagens første kamp er vundet i ' + sspDe(F.won(a1), a1.length) + ', de senere i ' + sspDe(F.won(a2), a2.length) + '.'); }
+  if (s && s.giveTop && s.giveTop.n >= 3) add('Yndlingsmodtager', s.giveTop.who + ' har scoret på ' + s.giveTop.n + ' af ' + gen + ' ' + sum(F.rs, 'AST') + ' assists.');
+  if (s && s.getTop && s.getTop.n >= 3) add('Bedste leverandør', s.getTop.who + ' har lagt op til ' + s.getTop.n + ' af ' + gen + ' kurve.');
+  const uden = [...F.med.values()].map((q) => ({ ...q, un: n - q.n, uw: F.won(F.rs) - q.w })).filter((q) => q.n >= 4 && q.un >= 4).map((q) => ({ ...q, d: q.w / q.n - q.uw / q.un })).sort((a, b) => b.d - a.d)[0];
+  if (uden && uden.d >= 0.25) add('Med og uden ' + uden.q, 'Med ' + uden.q + ' på holdet er ' + sspDe(uden.w, uden.n) + ' vundet, uden ' + (uden.uw ? uden.uw + ' af ' + uden.un : 'ingen af ' + uden.un) + '.');
+  return L;
+}
+
+function saesonSpiller(sc, id, p, h, kit) {
+  const { blok, note, scroll } = h, S = scoutAll(sc), s = S.byP.get(p), F = sspFakta(sc, p), o = kit.L.get(p), i = kit.ps.indexOf(p), N = kit.ps.length, da = (x) => Math.round(x).toLocaleString('da-DK'), ud = [];
+  const nav = () => { const a = (t, u) => el('a', { className: 'd9-chip', href: u, textContent: t }), n = el('nav', { className: 'ssp-nav' }, a('Sæsonens forside', ssnHref(id)), a('Alle spillere', ssnHref(id, 'spiller')), a('← ' + kit.ps[(i + N - 1) % N], sspHref(id, kit.ps[(i + N - 1) % N])), a(kit.ps[(i + 1) % N] + ' →', sspHref(id, kit.ps[(i + 1) % N]))); n.setAttribute('aria-label', 'Skift spiller'); return n; };
+  const tile = (l, b, t) => el('div', { className: 'd9-tile' }, el('span', { className: 'lbl', textContent: l }), el('span', { className: 'big', textContent: b }), el('span', { className: 'sub', textContent: t }));
+  const nr = (f) => { if (!kit.kval.includes(p)) return ''; const v = f(p); return v == null ? '' : 'nr. ' + (1 + kit.kval.filter((q) => { const x = f(q); return x != null && x > v + 1e-9; }).length) + ' af ' + kit.kval.length; };
+
+  // 1. the card, the season in words and the size of it
+  const [om, stil] = sspTekst(sc, p, F, kit, h, S), X = seasonAll(sc), d9 = kit.D9.get(p), d9v = (q) => { const x = kit.D9.get(q); return x && x.gp >= 2 ? x.score : null; };
+  const E = seasonAll(scoutScope()).elo.series.get(p) || [], ix = E.map((q, k) => (!q.start && seasonOf(q.g.date) === id ? k : -1)).filter((k) => k >= 0), t = [];
+  t.push(tile('Sejre', o.w + ' af ' + o.gp, Math.round((100 * o.w) / o.gp) + '\u00a0% · ' + nr((q) => kit.L.get(q).w / kit.L.get(q).gp)));
+  if (d9 && d9.gp >= 2) t.push(tile('D9 score', sgn(d9.score), ['point pr. kamp mod snittet', nr(d9v)].filter(Boolean).join(' · ')));
+  if (ix.length && E[ix[0] - 1]) { const a = Math.round(E[ix[0] - 1].r), b = Math.round(E[ix[ix.length - 1]].r); t.push(tile('Elo', String(b), (b >= a ? '+' : '−') + Math.abs(b - a) + ' i sæsonen (start ' + a + ')')); }
+  if (X.potgG.get(p)) t.push(tile('Kampens spiller', nOf(X.potg.get(p) || 0, 'gang', 'gange'), 'højeste Game Score i kampen, af ' + X.potgG.get(p) + ' kampe'));
+  t.forEach((x) => { const u = x.querySelector('.sub'); u.textContent = u.textContent.replace(/ · $/, ''); });
+  ud.push(nav(), el('div', { className: 'ssp-top' }, el('div', null, kit.kortBoks), el('div', null,
+    blok('Sæsonen kort', el('p', { className: 'ssp-om', textContent: om })), ...(stil ? [blok('Spillestilen', el('p', { className: 'ssp-om', textContent: stil }))] : []), el('div', { className: 'ssk-tal' }, ...t))));
+
+  // 2. video: the season's own reel, the videos of the awards won, and the baskets that are candidates in the vote
+  const vb = blok('Video'), vEl = el('video', { className: 'ssp-video', controls: true, preload: 'none', playsInline: true }), vOm = note(''), ch = el('div', { className: 'd9-chips', role: 'group' }); ch.setAttribute('aria-label', 'Vælg video'); vb.hidden = true; ud.push(vb);
+  sspVideoer().then((alle) => {
+    const V = alle[id]; if (!V) return; const xs = [], tid = (q) => Math.floor(q / 60) + ':' + String(q % 60).padStart(2, '0');
+    if (V.spillere && V.spillere[p]) xs.push({ n: 'Sæsonens highlights', v: V.spillere[p], t: p + (/[sxz]$/i.test(p) ? '’' : 's') + ' sæson, klippet til D9-sangen.' });
+    const mine = kit.priserAf(p); for (const v of V.priser || []) if (mine.includes(v.titel)) xs.push({ n: v.titel, v, t: 'Spillene bag prisen' + (v.vinder && v.vinder !== p ? ' (' + v.vinder + ')' : '') + '.' });
+    for (const v of (V.afstemning || {}).kandidater || []) if (v.spiller === p) xs.push({ n: 'Årets mål, nr. ' + v.nr, v, t: v.kamp + ' · ' + v.tekst + '. Kandidat i afstemningen på sæsonens forside. Uden lyd.' });
+    if (!xs.length) return; let nu = null;
+    const src = (v, f) => 'saeson/' + f + (window.D9_ARTEFAKT ? '' : '?v=' + v.v);
+    const vis = (x, k = 0, spil) => { nu = { x, k }; [...ch.children].forEach((b, j) => b.setAttribute('aria-pressed', String(xs[j] === x))); vEl.pause(); vEl.poster = src(x.v, x.v.billede); vEl.src = src(x.v, x.v.dele ? x.v.dele[k] : x.v.fil); vEl.setAttribute('aria-label', p + ': ' + x.n);
+      vOm.textContent = x.n + ' · ' + tid(x.v.sek) + ' min. ' + x.t + (x.v.dele ? ' Del ' + (k + 1) + ' af ' + x.v.dele.length + ', kører selv videre.' : ''); if (spil) { const q = vEl.play(); if (q && q.catch) q.catch(() => {}); } };
+    vEl.addEventListener('ended', () => { if (nu.x.v.dele && nu.k + 1 < nu.x.v.dele.length) vis(nu.x, nu.k + 1, true); });      // the preview's videos are cut into parts
+    xs.forEach((x) => { const b = el('button', { type: 'button', className: 'd9-chip', textContent: x.n }); b.addEventListener('click', () => vis(x, 0, true)); ch.append(b); });
+    if (xs.length > 1) vb.append(ch); vb.append(vEl, vOm); vis(xs[0]); vb.hidden = false;
+  });
+
+  // 3. the awards, with the numbers behind them
+  const pt = [...h.awards.querySelectorAll('.d9-tile')].filter((x) => kit.priserAf(p).includes(x.querySelector('.lbl').textContent)).map((x) => x.cloneNode(true)); pt.forEach((x) => { const u = x.querySelectorAll('.sub')[1]; if (u && !/^Delt/.test(u.textContent)) u.remove(); });
+  for (const q of kit.lead.filter((x) => x.hvem.includes(p))) pt.push(tile(q.navn, p, q.tekst));
+  const pb = el('div', { className: 'd9-fun-tiles' }, ...pt); if (pt.length) ud.push(blok(h.live ? 'Priser, som det står nu' : 'Priser', pb)); if (typeof spkFliser === 'function') spkFliser(sc, id, kit, h, pb, p);
+
+
+  // 4. the numbers
+  const sm = boxLine(o.rs, 'sum'), p10 = boxLine(o.rs, 'per10'), tb = scroll(), hdr = ['', 'Pr. kamp', 'Placering', 'I alt', 'Pr. 10 min.', 'Flest i én kamp'];
+  const R = [['PTS', 'Point'], ['REB', 'Rebounds'], ['OREB', 'Offensive rebounds'], ['AST', 'Assists'], ['STL', 'Steals'], ['BLK', 'Blocks'], ['SAST', 'Screen assists'], ['TOV', 'Boldtab'], ['P2', "2'ere (ramt–forsøg)"], ['FG', 'Skud (ramt–forsøg)'], ['FGP', 'Skud-%'], ['TS', 'TS%'], ['PM', '+/-'], ['PER', 'PER'], ['MIN', 'Minutter'], ['DIST', 'Meter løbet']].map(([k, navn]) => {
+    const c = BOX_COLS.find((x) => x.id === k), v = o.b[k]; if (!c || v == null || (c.pair && v[0] == null)) return null;
+    const pctr = !!c.pct, f = c.pair ? c.pair[0] : k, xs = pctr ? [] : F.rs.map((r) => num(r[f])).filter((x) => x !== null), mx = xs.length ? Math.max(...xs) : null;
+    return [navn, String(boxFmt(c, v, 'fmt')).replace(/^-0,0$/, '0,0').replace(/^-/, '−'), ['TOV', 'MIN', 'DIST'].includes(k) ? '–' : nr((q) => sortVal(c, kit.L.get(q).b[k])).replace('nr.', 'Nr.') || '–', pctr ? '–' : boxFmt(c, sm[k], 'sum'), pctr || k === 'MIN' ? '–' : boxFmt(c, p10[k], 'per10'), mx == null ? '–' : c.int ? da(mx) : c.signed ? sgn(mx).replace(',0', '') : dk(mx).replace(',0', '')];
+  }).filter(Boolean);
+  plainTable(tb, hdr, R);
+  ud.push(blok('Tallene', tb, note('Pr. kamp og pr. 10 min. er formatjusteret (regnet om til 3 mod 3); i alt og flest i én kamp er, som det blev talt. Kampe 2 mod 2 er ikke med. ' + (kit.kval.includes(p) ? 'Placering er blandt de ' + kit.kval.length + ' spillere med mindst ' + nOf(kit.min, 'kamp', 'kampe') + ' i sæsonen.' : 'Placering kræver mindst ' + nOf(kit.min, 'kamp', 'kampe') + ' i sæsonen.'))));
+  if (s && s.fga >= 10) {
+    const zb = scroll(), zs = [['Ved kurven (højst 2 m)', 'rim'], ['2–4 meter', 'z24'], ['4–6 meter', 'z46'], ['6 meter og ud', 'z6']], ialt = zs.reduce((q, [, k]) => q + s[k].a, 0);
+    plainTable(zb, ['Skud fra', 'Ramt', 'Træf-%', 'Alle spillere', 'Andel af skuddene'], zs.map(([l, k]) => { const a = S.list.reduce((q, y) => ({ m: q.m + y[k].m, a: q.a + y[k].a }), { m: 0, a: 0 }); return [l, s[k].m + ' af ' + s[k].a, pctTxt(s[k].m, s[k].a), pctTxt(a.m, a.a), pctTxt(s[k].a, ialt)]; }));
+    ud.push(blok('Skuddene efter afstand', zb, note('Kun skud med en målt plads på banen, så summen kan være lavere end i tabellen over.')));
+  }
+
+  // 5. the development, with the player in colour among the others
+  ud.push(kit.udv);
+
+  // 6. curiosa
+  const cu = sspCuri(sc, p, F, S); if (cu.length) ud.push(blok('Curiosum', el('ul', { className: 'ssp-curi' }, ...cu)));
+
+  // 7. with and against, and every game
+  const mb = scroll(), st = (q) => (q ? q.w + '–' + (q.n - q.w) : '–');
+  plainTable(mb, ['Spiller', 'På samme hold', 'Mod hinanden'], kit.ps.filter((q) => q !== p && (F.med.has(q) || F.mod.has(q))).sort((a, b) => ((F.med.get(b) || { n: 0 }).n + (F.mod.get(b) || { n: 0 }).n) - ((F.med.get(a) || { n: 0 }).n + (F.mod.get(a) || { n: 0 }).n)).map((q) => [q, st(F.med.get(q)), st(F.mod.get(q))]));
+  ud.push(blok('Med og mod', mb, note('Sejre–nederlag set fra ' + p + '.')));
+  const gt = (rs) => { const b = scroll(); plainTable(b, ['Kamp', 'Resultat', 'Linje', 'Skud', 'Game Score'], rs.map((r) => [F.G.get(r.game_id).game, (Number(r.won) ? 'Sejr ' : 'Nederlag ') + sspRes(r), fullBox(r) ? statLine(r) : '–', num(r.FGA) === null ? '–' : r.FGM + ' af ' + r.FGA, fullBox(r) ? dk(gmsc(r)).replace('-', '−') : '–'])); return b; };
+  const bedst = F.rs.filter(fullBox).sort((a, b) => gmsc(b) - gmsc(a)).slice(0, 3);
+  ud.push(blok('De bedste kampe', gt(bedst), ...(F.rs.length > 3 ? [el('details', null, el('summary', { textContent: 'Se alle ' + F.rs.length + ' kampe' }), gt(F.rs))] : [])));
+  ud.push(nav()); return ud;
+}
+
+// 23 Dec 2026 (Jacob: "lave samlekort til de andre priser med billeder man ikke har set før. Så f.eks mvp, makkerpar osv",
+// "Hvis du kan finde andre fede samlekort så må du også gerne lave det", "Når årets mål bliver afgjort skal det også have et
+// samlerkort"). 24 Dec (Jacob: "det er for mange ... Mvp, defensive player, clutch, most improved, makkerpar og årets point.
+// Kortene skal kun vises når man trykker på prisen, men være synlige som et billede der indikerer at der er en pris"): six cards,
+// each shown as the back of a card on its award tile and opened by a press on the tile. Names and numbers are read from the
+// season page's own tiles, records and shots, so a card follows every correction. The pictures are made by
+// highlights/kortbilleder.py (saeson/kort/pris/<kort>_<navn>.webp, listed in saeson/video.json as priskort); when the winner
+// changes and has no picture for that card, the picture from the player's own card is used. "Årets mål" is filled in when
+// saeson/afstemning_<id>.json in highlights has "vinder": <nr>.
+document.head.append(Object.assign(document.createElement('style'), { textContent: `
+.d9-tile.spk-har { position: relative; padding-left: 106px !important; min-height: 121px; box-sizing: border-box; cursor: pointer; }
+.d9-tile.spk-har:hover { border-color: var(--color-fg-muted); }
+.d9-tile.spk-har:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.spk-bag { position: absolute; left: 12px; top: 12px; width: 80px; height: 100px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); transition: transform .15s; }
+.d9-tile.spk-har:hover .spk-bag { transform: rotate(-3deg) scale(1.05); }
+#spk-dlg { border: 0; padding: 0; background: transparent; margin: auto; width: min(94vw, calc((100dvh - 90px) * .8), 40rem); max-width: 94vw; max-height: none; overflow: visible; }
+#spk-dlg::backdrop { background: rgba(0, 0, 0, .8); }
+#spk-dlg img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: var(--cds-radius); }
+#spk-dlg div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+#spk-dlg .ssk-liv { display: block; margin: 0; }` }));
+
+const SPK_BILLED = new Map(), SPK_FAERDIG = new Map();
+const spkHent = (f) => { if (!SPK_BILLED.has(f)) SPK_BILLED.set(f, new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = f; })); return SPK_BILLED.get(f); };
+
+// the season's cards: { k: key, t: title, bag: the word behind the player, h: hue, folk: names, stor: the number, tekst }
+function spkListe(sc, id, kit, h, V) {
+  const ud = [], add = (k, t, bag, hue, folk, stor, tekst) => { if (folk && folk.length) ud.push({ k, t, bag, h: hue, folk: folk.slice(0, 3), stor, tekst }); };
+  const fliser = [...h.awards.querySelectorAll('.d9-tile')].map((x) => [...x.querySelectorAll('span')].map((y) => y.textContent)), flis = (t) => fliser.find((x) => x[0] === t);
+  const pris = (k, t, bag, hue, f) => { const x = flis(t); if (!x) return; let folk = x[1].split(' + '); if (/^Delt med /.test(x[3] || '')) folk = [...new Set([...folk, ...x[3].slice(9).split(/\s*(?:\+|,| og )\s*/)])].filter((p) => kit.ps.includes(p)); const [a, b] = f(x[2], x); add(k, t, bag, hue, folk, a, b); };
+  const del = (s) => { const d = s.split(' · '); return [d[0], d.slice(1).join(' · ')]; };
+  pris('mvp', 'MVP', 'MVP', 42, del);
+  pris('forsvar', 'Årets forsvarsspiller', 'STOP', 215, (s) => { const m = s.match(/^(.*?), ([\d,]+ def\. rebounds) pr\. kamp · (.*)$/); return m ? [m[1] + ' pr. kamp', m[2] + ' pr. kamp · ' + m[3]] : del(s); });
+  pris('clutch', 'Clutch Player', 'CLUTCH', 355, (s) => { const m = s.match(/^([\d,]+ clutch-point pr\. kamp) \((\d+) i (\d+ kampe)\)(.*)$/); return m ? [m[1], m[2] + ' clutch-point i ' + m[3] + m[4]] : [s, '']; });
+  pris('mip', 'Most Improved', 'OP', 145, (s) => { const m = s.match(/^Game Score pr\. kamp: (\S+) (i snit .*?) mod (\S+) (.*)$/); return m ? ['Fra ' + m[3] + ' til ' + m[1] + ' i Game Score', m[1] + ' ' + m[2] + ' mod ' + m[3] + ' ' + m[4]] : [s, '']; });
+  pris('makkerpar', 'Årets makkerpar', 'DUO', 285, (s, x) => [s, /^Delt med /.test(x[3] || '') ? 'Delt mellem ' + x[1].replace(' + ', ' og ') + ' samt ' + x[3].slice(9).replace(' + ', ' og ') : '']);
+  // the vote: the winning clip's own picture, and until then a card that waits
+  const A = (V || {}).afstemning, K = A && (A.kandidater || []), v = A && A.vinder && K.find((x) => x.nr === A.vinder);
+  if (v) ud.push({ k: 'maal', t: 'Årets mål', h: 20, folk: [v.spiller], stor: v.tekst.charAt(0).toUpperCase() + v.tekst.slice(1), tekst: v.kamp + ' · valgt blandt ' + K.length + ' kandidater', klip: ['saeson/' + v.billede] });
+  else if (K && K.length) ud.push({ k: 'maal', t: 'Årets mål', h: 20, folk: [], navn: 'Hvem vinder?', stor: K.length + ' kandidater', tekst: 'Afgøres ved afstemningen. Så kommer vinderens billede her.', klip: K.map((x) => 'saeson/' + x.billede), venter: true });
+  return ud;
+}
+
+async function spkTegn(c, id, V, live, lag) {      // lag: 'bag' or 'for' -> that layer alone as a canvas, for a card that moves (sskLiv)
+  const noegle = JSON.stringify([c, id, live, (V || {}).priskort, (V || {}).kort]); if (!lag && SPK_FAERDIG.has(noegle)) return SPK_FAERDIG.get(noegle);
+  if (document.fonts && document.fonts.load) await Promise.all([500, 600, 700].map((w) => document.fonts.load(w + ' 40px "Barlow Condensed"'))).catch(() => {});
+  const fil = (p) => { const a = ((V || {}).priskort || {})[c.k + '_' + p] || ((V || {}).kort || {})[p]; return a ? 'saeson/' + a : null; };
+  const fotos = await Promise.all(c.folk.map((p) => (fil(p) ? spkHent(fil(p)) : null))), klip = c.klip ? (await Promise.all(c.klip.map(spkHent))).filter(Boolean) : [];
+  const W = 1080, H = 1350, cv = el('canvas', { width: W * 1.5, height: H * 1.5 }), x = cv.getContext('2d'), hue = c.h, cx = W / 2, cy = 430, GULD = [[0, '#f9e7a0'], [0.4, '#e0b23c'], [0.62, '#fff3c4'], [1, '#c8922a']];
+  const F = (px, w) => w + ' ' + px + 'px "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif', guld = (x0, y0, x1, y1) => { const g = x.createLinearGradient(x0, y0, x1, y1); GULD.forEach(([k, f]) => g.addColorStop(k, f)); return g; };
+  const skriv = (s, X, Y, px, col, w = 600, mx = W - 150) => { x.textAlign = 'center'; do { x.font = F(px, w); px -= 2; } while (px > 20 && x.measureText(s).width > mx); x.fillStyle = col; x.fillText(s, X, Y); return px + 2; };
+  x.scale(1.5, 1.5); x.imageSmoothingQuality = 'high';      // drawn as 1080 x 1350, saved as 1620 x 2025
+  // the background: night with the award's colour behind the player, gold rays and a dot screen
+  let g; if (lag !== 'for') {
+  g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'hsl(' + hue + ' 45% 13%)'); g.addColorStop(1, '#070604'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  { g = x.createRadialGradient(cx, cy, 30, cx, cy, 700); g.addColorStop(0, 'hsla(' + hue + ',90%,58%,.95)'); g.addColorStop(0.45, 'hsla(' + hue + ',85%,38%,.55)'); g.addColorStop(1, 'hsla(' + hue + ',80%,20%,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+  x.fillStyle = 'rgba(255,226,140,.13)'; for (let i = 0; i < 24; i += 1) { const v = (i / 24) * 2 * Math.PI + 0.05; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + 1500 * Math.cos(v), cy + 1500 * Math.sin(v)); x.lineTo(cx + 1500 * Math.cos(v + 0.11), cy + 1500 * Math.sin(v + 0.11)); x.fill(); }
+  x.fillStyle = 'rgba(0,0,0,.3)'; for (let r = 0; r * 24 < H; r += 1) for (let k = 0; k * 28 < W + 28; k += 1) { const X = k * 28 + (r % 2) * 14, Y = r * 24, u = Math.min(1, Math.hypot(X - cx, Y - cy) / 760); if (u > 0.3) { x.beginPath(); x.arc(X, Y, 11 * (u - 0.3), 0, 7); x.fill(); } }
+  if (c.bag) { x.textAlign = 'center'; let px = 560; do { x.font = F(px, 700); px -= 10; } while (x.measureText(c.bag).width > W - 110); const m = x.measureText(c.bag), Y = 190 + Math.max(m.actualBoundingBoxAscent, 300); x.fillStyle = 'rgba(255,226,140,.16)'; x.fillText(c.bag, cx, Y); x.strokeStyle = 'rgba(255,226,140,.6)'; x.lineWidth = 4; x.strokeText(c.bag, cx, Y); }
+  }
+  // the hall where it happened, without the clip's captions, behind the winner of the vote
+  if (c.klip && !c.venter && lag !== 'for' && klip[0]) { const f = klip[0], sh = f.height * 0.66, sw = Math.min(f.width * 0.8, (sh * W) / 860); x.globalAlpha = 0.6; x.drawImage(f, (f.width - sw) / 2, f.height * 0.1, sw, sh, 0, 0, W, 860); x.globalAlpha = 1; }
+  if (lag === 'bag') return cv;
+  // the players: one large, two side by side, three with the shared one in front
+  const n = c.folk.length;
+  const saet = (i, X, z, Y = 0) => { const f = fotos[i]; if (!f) return; const w = W * z, hh = H * z, X0 = X - w / 2, Y0 = 170 - 170 * z + Y; x.shadowColor = 'rgba(255,226,140,.75)'; x.shadowBlur = 45; x.drawImage(f, X0, Y0, w, hh); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 24; x.shadowOffsetX = 15; x.shadowOffsetY = 12; x.drawImage(f, X0, Y0, w, hh); x.shadowColor = 'transparent'; x.shadowBlur = x.shadowOffsetX = x.shadowOffsetY = 0; };
+  if (lag && !c.venter) { /* they move in layers of their own */ } else if (c.klip) {
+    if (c.venter) { const kol = 2, bw = 478, bh = 269; if (!lag) klip.slice(0, 6).forEach((f, i) => { x.globalAlpha = 0.5; x.drawImage(f, 56 + (i % kol) * (bw + 12), 130 + Math.floor(i / kol) * (bh + 12), bw, bh); }); x.globalAlpha = 1; x.fillStyle = 'rgba(8,6,3,.35)'; x.fillRect(0, 120, W, 860); x.shadowColor = 'rgba(0,0,0,.8)'; x.shadowBlur = 40; skriv('?', cx, 690, 640, guld(300, 200, 780, 700), 700); x.shadowBlur = 0; }
+    else saet(0, cx, 1);
+  } else if (n === 3) { saet(0, 235, 0.86, 30); saet(2, 845, 0.86, 30); saet(1, 540, 0.98, 60); }
+  else if (n === 2) { saet(0, 300, 0.94); saet(1, 780, 0.94); }
+  else saet(0, cx, 1);
+  g = x.createLinearGradient(0, 640, 0, H); g.addColorStop(0, 'rgba(7,6,4,0)'); g.addColorStop(0.27, 'rgba(7,6,4,.82)'); g.addColorStop(0.42, 'rgba(7,6,4,.95)'); g.addColorStop(1, 'rgba(7,6,4,.98)'); x.fillStyle = g; x.fillRect(0, 640, W, H - 640);
+  g = x.createLinearGradient(0, 0, 0, 170); g.addColorStop(0, 'rgba(7,6,4,.88)'); g.addColorStop(1, 'rgba(7,6,4,0)'); x.fillStyle = g; x.fillRect(0, 0, W, 170);
+  x.strokeStyle = guld(0, 0, W, H); x.lineWidth = 12; x.strokeRect(26, 26, W - 52, H - 52); x.lineWidth = 2; x.strokeRect(42, 42, W - 84, H - 84);
+  skriv('D9 STREETBALL · SÆSON ' + seasonName(id), cx, 98, 36, 'rgba(255,255,255,.88)', 500);
+  // the plate with the award, the name, the number and what is behind it
+  const T = c.t.toUpperCase(); x.font = F(58, 700); const bw = Math.min(W - 150, x.measureText(T).width + 132), bx = cx - bw / 2, by = 846; x.fillStyle = guld(bx, by, bx + bw, by + 78); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 18; x.fillRect(bx, by, bw, 78); x.shadowBlur = 0; x.save(); x.translate(bx + 24, by + 17); x.scale(1.3, 1.3); pokal(x, 0, 0); x.restore(); skriv(T, cx + 27, by + 59, 58, '#2a1c00', 700, bw - 120);
+  const navn = (c.navn || c.folk.join(n === 3 ? ' · ' : ' + ')).toUpperCase(); skriv(navn, cx, 1056, 148, '#fff', 700); skriv(c.stor, cx, 1130, 62, '#f6dc8a', 700);
+  const linjer = (px) => { x.font = F(px, 500); const ud = []; let l = ''; for (const o of c.tekst.split(' ')) { if (l && x.measureText(l + ' ' + o).width > W - 150) { ud.push(l); l = o; } else l = l ? l + ' ' + o : o; } if (l) ud.push(l); return ud; };
+  let px = 44, ls = linjer(px); while (ls.length > 2 && px > 34) ls = linjer(px -= 2); ls.slice(0, 3).forEach((l, i) => skriv(l.replace(/^· | ·$/g, ''), cx, 1190 + i * 47, px, 'rgba(255,255,255,.9)', 500));
+  if (!c.venter && ls.length < 3) skriv(live ? 'SOM DET STÅR NU · SÆSONEN ER I GANG' : 'SÆSON ' + seasonName(id), cx, 1294, 26, 'rgba(246,220,138,.75)', 600);
+  if (lag) return cv;
+  const s = cv.toDataURL('image/jpeg', 0.9); cv.width = cv.height = 0; SPK_FAERDIG.set(noegle, s); return s;
+}
+
+// 24 Dec 2026 (Jacob: "Alt skal være en gif"): the moving layers of a card, placed as saet places the stills in spkTegn. The award's own
+// moving picture first, else the one from the player's own card, else his still; null when nobody on the card moves
+function spkLag(c, V) {
+  const L = (V || {}).liv || {}, n = c.folk.length; if (c.venter) return L.maal_kandidater ? [{ fil: L.maal_kandidater, fri: true }] : null;
+  const st = n === 3 ? [[0, 235, 0.86, 30], [2, 845, 0.86, 30], [1, 540, 0.98, 60]] : n === 2 ? [[0, 300, 0.94, 0], [1, 780, 0.94, 0]] : [[0, 540, 1, 0]];
+  if (!n || !c.folk.some((p) => L[c.k + '_' + p] || L[p])) return null;
+  return st.map(([i, X, z, Y]) => { const p = c.folk[i]; return { fil: L[c.k + '_' + p] || L[p] || (V.priskort || {})[c.k + '_' + p] || (V.kort || {})[p], x: X / 1080 - z / 2, y: (170 - 170 * z + Y) / 1350, z }; }).filter((q) => q.fil);
+}
+
+function spkVis(c, id, src, mere, V, live) {
+  let d = document.getElementById('spk-dlg');
+  if (!d) {
+    d = el('dialog', { id: 'spk-dlg' }, el('img', { width: 1080, height: 1350 }), el('div', null, el('button', { type: 'button', className: 'd9-chip' }), el('button', { type: 'button', className: 'd9-chip', textContent: 'Del eller gem kortet' }), el('button', { type: 'button', className: 'd9-chip', textContent: 'Luk' }))); document.body.append(d);
+    const [mere, del, luk] = d.querySelectorAll('button'); mere.addEventListener('click', () => { d.close(); if (d.mere) d.mere[1](); }); luk.addEventListener('click', () => d.close()); d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    del.addEventListener('click', async () => {
+      const s = d.kort.src, fil = d.dataset.fil, b = atob(s.split(',')[1]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+      const f = new File([u], fil, { type: 'image/jpeg' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+      const a = el('a', { href: s, download: fil }); d.append(a); a.click(); a.remove();
+    });
+  }
+  const i = d.kort = d.kort || d.querySelector('img'), lagene = {}, fil = spkLag(c, V);
+  sskLiv(i, null); if (fil) Promise.all(['bag', 'for'].map((l) => spkTegn(c, id, V, live, l).then((x) => { lagene[l] = x; }))).then(() => { if (d.open && i.src === src) sskLiv(i, fil, (l) => lagene[l], 'rgba(255,226,140,.7)'); });
+  i.src = src; i.alt = spkAlt(c); d.setAttribute('aria-label', 'Samlekort: ' + c.t); d.dataset.fil = 'D9-' + c.t.replace(/[^\wæøåÆØÅ]+/g, '-').replace(/^-|-$/g, '') + '-' + id + '.jpg'; d.mere = mere; const mk = d.querySelector('button'); mk.hidden = !mere; mk.style.display = mere ? '' : 'none'; if (mere) mk.textContent = mere[0]; d.showModal();
+}
+const spkAlt = (c) => 'Samlekort: ' + c.t + ', ' + (c.navn || c.folk.join(' og ')) + '. ' + c.stor + '. ' + c.tekst;
+
+// the back of a card, the picture on the award tile: the colour of the award, a trophy and its name
+const SPK_RYG = { mvp: 'MVP', forsvar: 'FORSVAR', clutch: 'CLUTCH', mip: 'IMPROVED', makkerpar: 'MAKKERPAR', maal: 'ÅRETS MÅL' };
+async function spkRyg(c) {
+  const n = 'ryg/' + c.k; if (SPK_FAERDIG.has(n)) return SPK_FAERDIG.get(n);
+  if (document.fonts && document.fonts.load) await document.fonts.load('700 40px "Barlow Condensed"').catch(() => {});
+  const W = 240, H = 300, cv = el('canvas', { width: W, height: H }), x = cv.getContext('2d'), h = c.h; let g = x.createRadialGradient(W / 2, 125, 5, W / 2, 125, 200); g.addColorStop(0, 'hsl(' + h + ' 85% 50%)'); g.addColorStop(1, 'hsl(' + h + ' 75% 12%)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = 'rgba(255,226,140,.18)'; for (let i = 0; i < 16; i += 1) { const v = (i / 16) * 2 * Math.PI; x.beginPath(); x.moveTo(W / 2, 125); x.lineTo(W / 2 + 400 * Math.cos(v), 125 + 400 * Math.sin(v)); x.lineTo(W / 2 + 400 * Math.cos(v + 0.17), 125 + 400 * Math.sin(v + 0.17)); x.fill(); }
+  g = x.createLinearGradient(0, 0, W, H); [[0, '#f9e7a0'], [0.4, '#e0b23c'], [0.62, '#fff3c4'], [1, '#c8922a']].forEach(([k, f]) => g.addColorStop(k, f)); x.strokeStyle = g; x.lineWidth = 10; x.strokeRect(5, 5, W - 10, H - 10);
+  x.fillStyle = g; x.beginPath(); x.arc(W / 2, 125, 78, 0, 7); x.fill(); x.save(); x.translate(W / 2 - 54, 71); x.scale(3.2, 3.2); pokal(x, 0, 0); x.restore();
+  let px = 58; do { x.font = '700 ' + px + 'px "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif'; px -= 2; } while (x.measureText(SPK_RYG[c.k]).width > W - 36); x.textAlign = 'center'; x.fillStyle = '#fff'; x.fillText(SPK_RYG[c.k], W / 2, 263);
+  const s = cv.toDataURL('image/png'); SPK_FAERDIG.set(n, s); return s;
+}
+
+// the award tiles in box get the card's back, and a press opens the card. The tile's own "Se video" (site/forside.js) still
+// opens the video at once, and the open card has a button for it. On the front "Årets mål" gets a tile of its own.
+function spkFliser(sc, id, kit, h, box, spiller) {
+  sspVideoer().then((d) => {
+    const V = d[id];
+    for (const c of spkListe(sc, id, kit, h, V)) {
+      let t = [...box.querySelectorAll('.d9-tile')].find((q) => q.querySelector('.lbl').textContent === c.t);
+      if (!t && c.k === 'maal' && (!spiller || c.folk.includes(spiller))) { t = el('div', { className: 'd9-tile spk-ekstra' }, el('span', { className: 'lbl', textContent: c.t }), el('span', { className: 'big', textContent: c.venter ? 'Afgøres ved afstemning' : c.folk[0] }), el('span', { className: 'sub', textContent: c.venter ? c.stor + ' kan få din stemme længere nede på siden' : c.stor + ' · ' + c.tekst })); box.append(t); }
+      if (!t || t.classList.contains('spk-har')) continue;
+      t.classList.add('spk-har'); t.tabIndex = 0; t.setAttribute('role', 'button'); t.setAttribute('aria-label', c.t + ': ' + (c.navn || c.folk.join(' og ')) + '. Åbn samlekortet');
+      spkRyg(c).then((s) => t.prepend(el('img', { className: 'spk-bag', src: s, alt: '', width: 80, height: 100 })));
+      let film = false;
+      const mere = () => (t.dataset.video ? ['▶ Se video', () => { film = true; t.click(); film = false; }] : c.k === 'maal' && !spiller && document.getElementById('ssn-stem') ? ['Gå til afstemningen', () => document.getElementById('ssn-stem').scrollIntoView()] : null);
+      const tryk = (e) => { if (film || e.target.closest('a, .ssn-se')) return; if (e.type === 'keydown') { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); } e.stopPropagation(); spkTegn(c, id, V, h.live).then((s) => spkVis(c, id, s, mere(), V, h.live)); };
+      t.addEventListener('click', tryk); t.addEventListener('keydown', tryk);
+    }
+  });
+}
 </script>
 <script>
 // Everything on the page is worked out from the three datasets, after the
@@ -4542,7 +5114,7 @@ function drawSeason(scope, to) {      // to: { awards, recs, streaks, ended } fo
   if (duo.length) tile('Årets makkerpar', duo[0].pair, duo[0].wins + ' sejre i ' + duo[0].games + ' kampe sammen',
     tied.length ? 'Delt med ' + og(tied.map((q) => q.pair)) : duo[1] ? 'Nr. 2: ' + duo[1].pair + ' (' + duo[1].wins + ' af ' + duo[1].games + ')' : '');
   const T = to || { awards: $('#awards'), recs: $('#records-table'), streaks: $('#streaks-table') };
-  T.awards.replaceChildren(...(to ? tiles : []));
+  T.awards.replaceChildren(...tiles);
   plainTable(T.recs, ['Rekord', 'Værdi', 'Hvem og hvornår'], X.book.recs);
   plainTable(T.streaks, ['Stime', 'Længde', 'Hvem og hvornår'], T.ended ? X.book.streaks.filter((r) => !/^Aktiv/.test(r[0])) : X.book.streaks);   // a finished season has no active streak
   return tiles.length;
@@ -4866,7 +5438,7 @@ function drawSeasonCards() {
   const ssn = seasonValid(P().season, scope.allGames), note = $('#season-valgt');
   const nAw = drawSeason(ssn ? seasonScope(ssn) : scope), ingen = $('#awards-none'); drawElo(scope);
   if (ingen) ingen.hidden = nAw > 0;
-  if (note) { note.hidden = !ssn; note.textContent = ssn ? 'Viser sæson ' + seasonName(ssn) + ' (skift i filteret øverst). Vælg "Alle sæsoner" for rekorder over alle kampe.' : ''; }
+  if (note) { note.hidden = !ssn; note.textContent = ssn ? 'Viser sæson ' + seasonName(ssn) + ' (skift i filteret øverst). Vælg "Alle sæsoner" for priser og rekorder over alle kampe.' : ''; }
 }
 
 // "Hvornår er tallene pålidelige?" (user, 13 Nov 2026): where each player stands now. Games with shot stats, shots and
@@ -5156,7 +5728,7 @@ dash.onData(drawAll);
   synk();
 })();
 </script>
-<script src="forside.js?v=20261212b"></script>
+<script src="forside.js?v=20261227"></script>
 <script src="rekorder.js?v=20261222"></script>
 </body>
 </html>
