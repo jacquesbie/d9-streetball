@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-27T21:07|3cef14e016e05a02">
+<meta name="d9-opdateret" content="2026-12-28T07:53|5dc957a57cae0a6e">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -350,7 +350,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-27T21:07">27. dec. 2026 kl. 21:07</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-28T07:53">28. dec. 2026 kl. 07:53</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent i de valgte kampe: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -871,7 +871,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 </div>
 
 
-<p class="d9-foot">Opdateret 27. dec. 2026 kl. 21:07 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3), 14. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 28. dec. 2026 kl. 07:53 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3), 14. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -1537,7 +1537,7 @@ function sspTekst(sc, p, F, kit, h, S) {
   const top = F.rs.filter(fullBox).sort((a, b) => gmsc(b) - gmsc(a))[0];
   if (top) t.push('Den bedste enkeltkamp var ' + F.G.get(top.game_id).game + ': ' + statLine(top) + (sspRes(top) ? ' i ' + (Number(top.won) ? 'sejren på ' : 'nederlaget på ') + sspRes(top) : '') + '.');
   const mk = [...F.med.values()].filter((q) => q.n >= 4).sort((a, b) => b.w / b.n - a.w / a.n || b.n - a.n)[0], ms = [...F.mod.values()].filter((q) => q.n >= 4).sort((a, b) => a.w / a.n - b.w / b.n || b.n - a.n)[0];
-  if (mk && mk.w / mk.n > o.w / o.gp) t.push('Det gik bedst på hold med ' + mk.q + ' (sejr i ' + sspDe(mk.w, mk.n) + ')' + (ms && ms.w / ms.n < o.w / o.gp ? ' og sværest ' + (ms.q === mk.q ? 'med ham som modstander' : 'mod ' + ms.q) + ' (sejr i ' + sspDe(ms.w, ms.n) + ')' : '') + '.');
+  if (mk && mk.w / mk.n > o.w / o.gp) t.push('Det gik bedst på hold med ' + mk.q + ' (sejr i ' + sspDe(mk.w, mk.n) + ')' + (ms && ms.w / ms.n < o.w / o.gp ? ' og sværest ' + (ms.q === mk.q ? 'med ' + mk.q + ' som modstander' : 'mod ' + ms.q) + ' (sejr i ' + sspDe(ms.w, ms.n) + ')' : '') + '.');
   const pr = [...kit.priserAf(p), ...kit.andrePriser(p)]; if (pr.length) t.push((h.live ? 'Som det står nu, giver sæsonen ' : 'Sæsonen gav ') + (pr.length === 1 ? 'prisen ' : pr.length + ' priser: ') + og(pr) + '.');
   let stil = []; try { stil = spillerTekster(S).get(p) || []; } catch (e) { console.warn('spillertekst', e); }
   return [t.join(' '), stil.join(' ')];
@@ -1565,6 +1565,107 @@ function sspCuri(sc, p, F, S) {
   const uden = [...F.med.values()].map((q) => ({ ...q, un: n - q.n, uw: F.won(F.rs) - q.w })).filter((q) => q.n >= 4 && q.un >= 4).map((q) => ({ ...q, d: q.w / q.n - q.uw / q.un })).sort((a, b) => b.d - a.d)[0];
   if (uden && uden.d >= 0.25) add('Med og uden ' + uden.q, 'Med ' + uden.q + ' på holdet er ' + sspDe(uden.w, uden.n) + ' vundet, uden ' + (uden.uw ? uden.uw + ' af ' + uden.un : 'ingen af ' + uden.un) + '.');
   return L;
+}
+
+// 28 Dec 2026 (Jacob: "Du må gerne finde unik curiosum på hver spiller. Lige nu er det samme template på alle. Du må kunne
+// finde noget unikt uden en fast template"): facts picked by hand for each player, by reading that player's season in the
+// data. The words are fixed, every number is worked out from the page, and a line leaves the page by itself when a new game
+// or a correction makes it untrue (the function returns nothing). A new season needs its own list; a player without one gets
+// the common lines from sspCuri. The picks and the limits are mine (Claude).
+function sspData(sc, p) {
+  const G = new Map(sc.games.map((g) => [g.game_id, g])), same = (a, b) => String(a).replace('ll', 'l') === String(b).replace('ll', 'l');
+  const S = (playsIn(sc) || []).filter((r) => (r.type === 'shot' || r.type === 'make') && G.has(r.game_id)).sort((a, b) => (a.game_id < b.game_id ? -1 : a.game_id > b.game_id ? 1 : a.t - b.t)), st = new Map(), sidste = new Map(), foerste = new Map(), L = [];
+  for (const r of S) { const q = st.get(r.game_id) || { A: 0, B: 0 }; st.set(r.game_id, q); L.push({ ...r, made: Number(r.made), value: Number(r.value), f: q[r.team], m: q[r.team === 'A' ? 'B' : 'A'] });
+    if (Number(r.made) && r.tl !== 0) { q[r.team] += Number(r.value); sidste.set(r.game_id, r); if (!foerste.has(r.game_id)) foerste.set(r.game_id, r); } }
+  const alle = [...new Set(sc.rows.map((r) => r.player))], navn = (q) => alle.find((x) => same(x, q)) || q, R = (q) => sc.rows.filter((r) => r.player === navn(q));
+  const sum = (rs, k) => rs.reduce((t, r) => t + (num(r[k]) || 0), 0), vandt = (rs) => rs.filter((r) => Number(r.won)).length, nr = (r) => Number(G.get(r.game_id).game_no), fmt = (r) => G.get(r.game_id).format;
+  const kamp = (dato, n) => R(p).find((r) => r.date === dato && nr(r) === n) || null, rk = (q, gid) => R(q).find((r) => r.game_id === gid);
+  const D = dset('defevents'), M = dset('matchups'), def = D.status === 'ok' ? D.data.filter((r) => G.has(r.game_id)) : [], mu = M.status === 'ok' ? M.data.filter((r) => G.has(r.game_id)) : [];
+  const duel = (a, b) => mu.filter((r) => r.player === navn(a) && r.defender === navn(b)).reduce((o, r) => ({ m: o.m + (num(r.fgm) || 0), a: o.a + (num(r.fga) || 0), pts: o.pts + (num(r.pts) || 0), min: o.min + (num(r.sec) || 0) / 60 }), { m: 0, a: 0, pts: 0, min: 0 });
+  const par = (q) => { const o = { mw: 0, mn: 0, uw: 0, un: 0 }; for (const r of R(p)) { const x = rk(q, r.game_id); if (!x) continue; const s = x.team === r.team ? 'm' : 'u'; o[s + 'n'] += 1; o[s + 'w'] += Number(r.won) ? 1 : 0; } return o; };
+  const ram = (xs) => ({ m: xs.filter((r) => r.made).length, a: xs.length });
+  return { p, G, L, mine: L.filter((r) => r.player === p), alle, navn, R, rs: R(p), sum, vandt, nr, fmt, kamp, def, duel, par, ram, sidste, foerste,
+    pas: (a, b) => L.filter((r) => r.made && r.ast === navn(a) && r.player === navn(b)).length,
+    pc: (o) => Math.round((100 * o.m) / o.a) + '\u00a0%', afgjort: (gid) => !G.get(gid).unfinished && (sidste.get(gid) || {}).player, max: (f) => Math.max(...alle.map(f)) };
+}
+const SSP_UNIK = { '2026H2': {
+  Benjamin: [
+    ['Fabers skygge', (d) => { const x = d.par('Faber'); return x.mn >= 5 && x.un >= 5 && x.uw === 0 && x.mw / x.mn >= 0.7 && 'Med Faber på holdet: ' + x.mw + ' sejre i ' + x.mn + ' kampe. Med Faber som modstander: ' + x.un + ' kampe og ikke én sejr.'; }],
+    ['Lige glad med afstanden', (d) => { const a = { m: d.sum(d.rs, 'P2M'), a: d.sum(d.rs, 'P2A') }, b = { m: d.sum(d.rs, 'P1M'), a: d.sum(d.rs, 'P1A') }; return a.a >= 30 && a.m / a.a >= b.m / b.a - 0.01 && 'Rammer ' + d.pc(a) + ' bag 2-pointlinjen (' + a.m + ' af ' + a.a + ') og ' + d.pc(b) + ' foran den. ' + 2 * a.m + ' af sæsonens ' + d.sum(d.rs, 'PTS') + ' point er kommet derudefra.'; }],
+    ['Kræver plads på banen', (d) => { const a = d.rs.filter((r) => d.fmt(r) === '4v4'), b = d.rs.filter((r) => d.fmt(r) === '3v3'), x = d.vandt(a), y = d.vandt(b); return a.length >= 8 && b.length >= 8 && x / a.length - y / b.length >= 0.3 && x + ' sejre i ' + a.length + ' kampe, når der spilles 4 mod 4. I 3 mod 3 er det blevet til ' + y + ' i ' + b.length + '.'; }],
+    ['Vågner, når det spidser til', (d) => { const a = d.ram(d.mine.filter((r) => Math.max(r.f, r.m) < 4)), b = d.ram(d.mine.filter((r) => Math.max(r.f, r.m) >= 8)); return a.a >= 25 && b.a >= 25 && b.m / b.a - a.m / a.a >= 0.12 && 'Træfsikkerheden er ' + d.pc(a) + ', før et af holdene har 4 point, og ' + d.pc(b) + ', når et af dem har mindst 8.'; }],
+  ],
+  Casper: [
+    ['3 af 19, og alligevel helten', (d) => { const r = d.kamp('2026-12-14', 2); return r && num(r.FGM) / num(r.FGA) <= 0.2 && num(r.REB) >= 12 && Number(r.won) && d.afgjort(r.game_id) === d.p && '14. dec. gik ' + r.FGM + ' af ' + r.FGA + ' skud i kamp 2. Til gengæld blev det til ' + r.REB + ' rebounds, og den sidste af de ' + r.FGM + ' kurve var den, der vandt kampen ' + sspRes(r) + '.'; }],
+    ['Kun langskud', (d) => { const r = d.kamp('2026-11-23', 1); return r && num(r.P2M) >= 3 && num(r.P2M) === num(r.FGM) && 'I kamp 1 den 23. nov. scorede Casper ' + r.PTS + ' point på ' + r.FGM + ' kurve. Alle ' + r.FGM + " var 2'ere."; }],
+    ['Laver det selv', (d) => { const f = (q) => d.L.filter((r) => r.player === q && r.made && !r.ast).length, n = f(d.p), t = d.mine.filter((r) => r.made).length; return n === d.max(f) && n / t >= 0.6 && n + ' af ' + t + ' kurve kom uden assist. Ingen har lavet flere på egen hånd.'; }],
+    ['Lige på eller slet ikke', (d) => { const a = d.ram(d.mine.filter((r) => r.side === 'M')), b = d.ram(d.mine.filter((r) => r.side === 'V')); return a.a >= 30 && b.a >= 30 && a.m / a.a - b.m / b.a >= 0.2 && 'Lige foran kurven går ' + d.pc(a) + ' af skuddene i. Fra venstre side er det ' + d.pc(b) + ' (' + b.m + ' af ' + b.a + ').'; }],
+  ],
+  Daniel: [
+    ['Hellere lægge op', (d) => { const a = d.sum(d.rs, 'AST'), k = d.sum(d.rs, 'FGM'), andre = d.alle.filter((q) => q !== d.p && d.sum(d.R(q), 'AST') > d.sum(d.R(q), 'FGM')); return a > k && !andre.length && a + ' assists og ' + k + ' kurve. Daniel er den eneste i sæsonen med flere oplæg end scoringer.'; }],
+    ['Fast rute til Jacob', (d) => { const a = d.pas('Daniel', 'Jacob'), b = d.pas('Jacob', 'Daniel'), k = d.mine.filter((r) => r.made).length; return a >= 3 && b >= 3 && b / k >= 0.5 && 'Jacob har lagt op til ' + b + ' af Daniels ' + k + ' kurve, og Daniel har lagt op til ' + a + ' af Jacobs.'; }],
+    ['Fandt målet på den rigtige dag', (d) => { const r = d.kamp('2026-11-02', 1), k = d.sum(d.rs, 'FGM'); return r && num(r.FGM) >= 3 && num(r.FGM) / k >= 0.4 && d.afgjort(r.game_id) === d.p && r.FGM + ' af sæsonens ' + k + ' kurve faldt i én og samme kamp: kamp 1 den 2. nov. Den sidste af dem afgjorde den ' + sspRes(r) + '.'; }],
+    ['Nicklas’ besværlige modstander', (d) => { const x = d.par('Nicklas'); return x.un >= 5 && x.uw / x.un >= 0.75 && 'Når Daniel og Nicklas har stået på hver sit hold, har Daniel vundet ' + x.uw + ' af ' + x.un + ' kampe.'; }],
+  ],
+  Faber: [
+    ['Kun to kender opskriften', (d) => { const t = d.rs.filter((r) => !Number(r.won)); if (!t.length || t.length > 4) return ''; const mod = t.map((r) => d.G.get(r.game_id) && sc_mod(d, r)), f = mod.reduce((a, b) => a.filter((q) => b.includes(q))); return f.length === 2 && t.length >= 2 && d.vandt(d.rs) >= 12 && 'Faber har tabt ' + t.length + ' af ' + d.rs.length + ' kampe. ' + og(f.sort()) + ' stod på modstanderholdet hver gang.'; }],
+    ['Første kurv, fire gange i træk', (d) => { const x = [1, 2, 3, 4].map((n) => d.kamp('2026-11-16', n)); return x.every((r) => r && (d.foerste.get(r.game_id) || {}).player === d.p) && '16. nov. lavede Faber den første kurv i kamp 1, i kamp 2, i kamp 3 og i kamp 4.' + (x.every((r) => Number(r.won)) ? ' Alle fire blev vundet.' : ''); }],
+    ['Rammer over halvdelen', (d) => { const f = (q) => { const x = d.R(q).filter((r) => d.fmt(r) === '3v3'), a = d.sum(x, 'FGA'); return a >= 30 ? d.sum(x, 'FGM') / a : 0; }, x = d.rs.filter((r) => d.fmt(r) === '3v3'), o = { m: d.sum(x, 'FGM'), a: d.sum(x, 'FGA') }; return f(d.p) > 0.5 && f(d.p) === d.max(f) && 'I 3 mod 3 går ' + d.pc(o) + ' af Fabers skud i (' + o.m + ' af ' + o.a + '). Ingen anden med mindst 30 skud i 3 mod 3 når ' + (d.alle.some((q) => q !== d.p && f(q) > 0.45) ? 'højere' : 'over 45\u00a0%') + '.'; }],
+    ['Jacobs værste modstander', (d) => { const x = d.par('Jacob'), a = d.duel('Faber', 'Jacob'); return x.un >= 8 && x.uw / x.un >= 0.75 && a.a >= 10 && 'Faber og Jacob har stået på hver sit hold ' + x.un + ' gange, og Faber har vundet de ' + x.uw + '. Med Jacob som direkte modstander gik ' + a.m + ' af ' + a.a + ' skud i.'; }],
+  ],
+  Frederik: [
+    ['Bedst før kamp 3', (d) => { const a = d.rs.filter((r) => d.nr(r) <= 2), b = d.rs.filter((r) => d.nr(r) > 2), x = d.vandt(a), y = d.vandt(b); return a.length >= 6 && b.length >= 6 && x / a.length - y / b.length >= 0.5 && 'I dagens to første kampe har Frederik vundet ' + x + ' af ' + a.length + '. Fra kamp 3 og frem er det ' + y + ' af ' + b.length + '.'; }],
+    ['Den døde vinkel', (d) => { const a = d.ram(d.mine.filter((r) => r.side === 'V')), b = d.ram(d.mine.filter((r) => r.side !== 'V' && r.side)); return a.a >= 20 && a.m / a.a <= 0.1 && nOf(a.m, 'kurv', 'kurve') + ' på ' + a.a + ' skud fra venstre side. Fra resten af banen går ' + d.pc(b) + ' i.'; }],
+    ['Nicehairs private leverandør', (d) => { const a = d.pas('Frederik', 'Nicehair'), k = d.L.filter((r) => r.made && r.player === 'Nicehair').length; return a >= 8 && a / k >= 0.3 && 'Frederik har lagt op til ' + a + ' af Nicehairs ' + k + ' kurve.'; }],
+    ['Tyvens tyv', (d) => { const f = (a, b) => d.def.filter((r) => r.type === 'stl' && r.player === a && r.mod === b).length, a = f('Frederik', 'Thomas'), b = f('Benjamin', 'Frederik'); return a >= 3 && b >= 3 && 'Frederik har taget bolden fra Thomas ' + a + ' gange. Benjamin har taget den fra Frederik ' + b + ' gange.'; }],
+  ],
+  Jacob: [
+    ['1 af 11, men den rigtige', (d) => { const r = d.kamp('2026-12-14', 3); return r && num(r.FGM) === 1 && num(r.FGA) >= 9 && Number(r.won) && d.afgjort(r.game_id) === d.p && 'I kamp 3 den 14. dec. gik kun ét af ' + r.FGA + ' skud i. Det var det, der vandt kampen ' + sspRes(r) + '.'; }],
+    ['Caspers mareridt ved kurven', (d) => { const b = d.def.filter((r) => r.type === 'blk' && r.player === 'Jacob'), c = b.filter((r) => r.mod === 'Casper').length, i = d.def.filter((r) => r.type === 'blk' && r.mod === 'Casper').length; return c >= 4 && c / b.length >= 0.6 && c + ' af Jacobs ' + b.length + ' blocks er på Casper.' + (i > c ? ' Alle andre har tilsammen blokeret Casper ' + nOf(i - c, 'gang', 'gange') + '.' : ' Ingen anden har blokeret Casper.'); }],
+    ['Bedst til sidst', (d) => { const a = d.rs.filter((r) => d.nr(r) === 2), b = d.rs.filter((r) => d.nr(r) >= 4), x = d.vandt(a), y = d.vandt(b); return a.length >= 5 && b.length >= 5 && y / b.length - x / a.length >= 0.4 && 'Jacob har vundet ' + x + ' af ' + a.length + ' kampe, når det er dagens kamp 2, men ' + y + ' af ' + b.length + ' fra kamp 4 og frem.'; }],
+    ['Sæsonens travleste afleveringsrute', (d) => { let b = { n: 0 }; for (const x of d.alle) for (const y of d.alle) { const n = d.pas(x, y); if (n > b.n) b = { n, x, y }; } return b.x === 'Jacob' && b.y === 'Thomas' && 'Jacob har lagt op til Thomas ' + b.n + ' gange. Intet andet par har så mange, og den anden vej er det ' + d.pas('Thomas', 'Jacob') + '.'; }],
+  ],
+  Lous: [
+    ['Fart på', (d) => { const f = (q) => { const x = d.R(q), m = d.sum(x, 'MIN'); return m ? d.sum(x, 'DIST') / m : 0; }, v = f(d.p), n = d.alle.filter((q) => q !== d.p).sort((a, b) => f(b) - f(a))[0]; return v === d.max(f) && Math.round(v) + ' meter i minuttet. Ingen har højere tempo; ' + n + ' er nærmest med ' + Math.round(f(n)) + '.'; }],
+    ['Hurtigt fra land', (d) => { const k = d.mine.filter((r) => r.made), m = Math.ceil(Math.max(...k.map((r) => r.t)) / 60); return k.length === 2 && k[0].game_id === k[1].game_id && d.nr(k[0]) === 1 && m <= 5 && 'Begge sæsonens kurve faldt i de første ' + ['', '', 'to', 'tre', 'fire', 'fem'][m] + ' minutter af kamp 1 den 17. okt.: først på oplæg fra ' + k[0].ast + ', så fra ' + k[1].ast + '.'; }],
+    ['Duellen med Nicehair', (d) => { const a = d.duel('Lous', 'Nicehair'), b = d.duel('Nicehair', 'Lous'), al = d.alle.reduce((t, q) => t + d.duel(d.p, q).min, 0); return a.min >= 8 && a.min / al >= 0.5 && Math.round(a.min) + ' af ' + Math.round(al) + ' minutter gik med Nicehair som direkte modstander. Lous ramte ' + a.m + ' af ' + a.a + ' skud, Nicehair ' + b.m + ' af ' + b.a + '.'; }],
+  ],
+  Moltved: [
+    ['18 i én kamp', (d) => { const r = d.kamp('2026-12-07', 1), f = (q) => Math.max(0, ...d.R(q).map((x) => num(x.REB) || 0)); return r && num(r.REB) === d.max(f) && 'Moltved tog ' + r.REB + ' rebounds 7. dec. Det er flest i én kamp i sæsonen.'; }],
+    ['Tre på banen, tak', (d) => { const a = d.rs.filter((r) => d.fmt(r) === '3v3'), b = d.rs.filter((r) => d.fmt(r) === '4v4'), x = d.vandt(a), y = d.vandt(b); return a.length >= 3 && b.length >= 6 && x / a.length - y / b.length >= 0.4 && 'I 3 mod 3 er ' + x + ' af ' + a.length + ' kampe vundet. I 4 mod 4 er det ' + y + ' af ' + b.length + '.'; }],
+    ['Låste Nicehair', (d) => { const a = d.duel('Moltved', 'Nicehair'), b = d.duel('Nicehair', 'Moltved'); return a.min >= 30 && a.pts > 2 * b.pts && 'De har stået direkte over for hinanden i ' + Math.round(a.min) + ' minutter. Moltved ramte ' + a.m + ' af ' + a.a + ', Nicehair ' + b.m + ' af ' + b.a + '.'; }],
+    ['Åbnede hele dagen', (d) => { const x = [1, 2, 3].map((n) => d.kamp('2026-11-02', n)); return x.every((r) => r && (d.foerste.get(r.game_id) || {}).player === d.p) && '2. nov. blev der spillet tre kampe. Moltved lavede den første kurv i dem alle.'; }],
+  ],
+  Nicehair: [
+    ['Aldrig bag linjen', (d) => { const a = d.sum(d.rs, 'FGA'), t = d.sum(d.rs, 'P2A'), u = d.alle.filter((q) => !d.sum(d.R(q), 'P2A')).every((q) => d.sum(d.R(q), 'FGA') <= a); return a >= 80 && t === 0 && u && a + " skud i sæsonen og ikke et eneste forsøg på en 2'er."; }],
+    ['Lørdagsspiller', (d) => { const x = [1, 2].map((n) => d.kamp('2026-10-17', n)).filter(Boolean), k = d.sum(x, 'FGM'), t = d.sum(d.rs, 'FGM'); return x.length === 2 && k / t >= 0.3 && k + ' af sæsonens ' + t + ' kurve kom i de to kampe lørdag 17. okt.' + (d.vandt(x) === 2 ? ' Begge blev vundet.' : ''); }],
+    ['Fri bane mod Nicklas', (d) => { const a = d.duel('Nicehair', 'Nicklas'); return a.a >= 5 && a.m / a.a >= 0.75 && 'Med Nicklas som direkte modstander gik ' + a.m + ' af ' + a.a + ' skud i. Mod alle andre er det ' + (() => { const o = d.alle.filter((q) => q !== 'Nicklas').map((q) => d.duel('Nicehair', q)).reduce((t, x) => ({ m: t.m + x.m, a: t.a + x.a }), { m: 0, a: 0 }); return o.m + ' af ' + o.a; })() + '.'; }],
+    ['Går efter Jacob', (d) => { const s = d.def.filter((r) => r.type === 'stl' && r.player === 'Nicehair'), j = s.filter((r) => r.mod === 'Jacob').length, x = d.par('Jacob'); return s.length <= 6 && j / s.length >= 0.5 && 'Halvdelen af Nicehairs ' + s.length + ' steals er taget fra Jacob, og opgøret mellem de to står ' + x.uw + '–' + (x.un - x.uw) + ' i sejre' + (x.uw * 2 === x.un ? '. Helt lige.' : '.'); }],
+  ],
+  Nicklas: [
+    ['Kold start', (d) => { const f = (n) => { const x = d.rs.filter((r) => d.nr(r) === n); return { m: d.sum(x, 'FGM'), a: d.sum(x, 'FGA'), w: d.vandt(x), n: x.length }; }, a = f(1), c = f(3); return a.a >= 30 && c.a >= 20 && c.m / c.a - a.m / a.a >= 0.12 && 'I dagens første kamp går ' + d.pc(a) + ' af skuddene i, og ' + a.w + ' af ' + a.n + ' er vundet. I dagens tredje kamp er træfsikkerheden ' + d.pc(c) + '.'; }],
+    ['Fandt Faber med det samme', (d) => { const n = d.pas('Nicklas', 'Faber'), x = d.par('Faber'); return n >= 8 && x.mn <= 7 && d.alle.every((q) => d.pas('Nicklas', q) <= n) && 'De to har kun været på hold sammen i ' + x.mn + ' kampe, og alligevel har Nicklas lagt op til ' + n + ' af Fabers kurve. Ingen anden har fået flere fra Nicklas.'; }],
+    ['Sæsonens tætteste duel', (d) => { const a = d.duel('Nicklas', 'Jacob'), b = d.duel('Jacob', 'Nicklas'); return a.min >= 40 && Math.abs(a.pts - b.pts) <= 2 && Math.round(a.min) + ' minutter direkte over for Jacob: ' + a.pts + ' point til Nicklas og ' + b.pts + ' til Jacob.'; }],
+    ['Dobbelt åbning', (d) => { const x = [1, 2].map((n) => d.kamp('2026-10-17', n)); return x.every((r) => r && (d.foerste.get(r.game_id) || {}).player === d.p && !Number(r.won)) && '17. okt. satte Nicklas den første kurv i begge kampe. Begge blev tabt.'; }],
+  ],
+  Philip: [
+    ['Giver holdet et skud mere', (d) => { const o = d.sum(d.rs, 'OREB'), t = d.sum(d.rs, 'REB'), an = d.alle.filter((q) => q !== d.p), x = an.reduce((s, q) => s + d.sum(d.R(q), 'OREB'), 0), y = an.reduce((s, q) => s + d.sum(d.R(q), 'REB'), 0); return t >= 25 && o / t >= 0.35 && o + ' af ' + t + ' rebounds er offensive, altså taget efter holdets eget bomskud. Det er ' + d.pc({ m: o, a: t }) + '; for resten af spillerne er det ' + d.pc({ m: x, a: y }) + '.'; }],
+    ['Ramte næsten intet, lavede alt andet', (d) => { const r = d.kamp('2026-12-14', 2); return r && num(r.FGM) / num(r.FGA) <= 0.2 && num(r.REB) >= 8 && num(r.STL) >= 3 && num(r.BLK) >= 3 && Number(r.won) && 'Kamp 2 den 14. dec.: ' + r.FGM + ' af ' + r.FGA + ' skud, men også ' + r.REB + ' rebounds, ' + r.AST + ' assists, ' + r.STL + ' steals og ' + r.BLK + ' blocks, og kampen blev vundet.'; }],
+    ['Ingen går fri', (d) => { const s = d.def.filter((r) => r.type === 'stl' && r.player === d.p && r.mod), n = new Map(); s.forEach((r) => n.set(r.mod, (n.get(r.mod) || 0) + 1)); const v = [...n.values()]; return n.size >= 5 && Math.min(...v) >= 2 && s.length + ' steals fordelt på ' + n.size + ' modstandere: ' + og([...n.keys()].sort((a, b) => a.localeCompare(b, 'da'))) + ' har alle mistet bolden mindst to gange.'; }],
+    ['Med i afgørelsen', (d) => { const x = [1, 2, 3, 4, 5].map((n) => d.kamp('2026-12-14', n)).filter(Boolean), a = x.filter((r) => (d.sidste.get(r.game_id) || {}).ast === d.p).length, k = x.filter((r) => d.afgjort(r.game_id) === d.p).length; return a >= 2 && k >= 1 && d.vandt(x) === x.length && '14. dec. blev alle ' + x.length + ' kampe vundet. Philip lagde op til ' + (a === 2 ? 'to' : a) + ' af vinderkurvene og satte selv ' + (k === 1 ? 'én' : k) + '.'; }],
+  ],
+  Thomas: [
+    ['Alles modtager', (d) => { const f = (q) => new Set(d.L.filter((r) => r.made && r.player === q && r.ast).map((r) => r.ast)).size, k = d.mine.filter((r) => r.made), a = k.filter((r) => r.ast).length; return a / k.length >= 0.65 && a + ' af ' + k.length + ' kurve kom på et oplæg, fra ' + f(d.p) + ' forskellige medspillere.'; }],
+    ['Længst på benene', (d) => { const f = (q) => d.sum(d.R(q), 'DIST'), m = d.max((q) => d.R(q).length); return f(d.p) === d.max(f) && dk(f(d.p) / 1000) + ' km løbet i sæsonens kampe, mere end nogen anden' + (d.rs.length < m ? ', selv om Thomas ikke har spillet flest kampe' : '') + '.'; }],
+    ['Caspers lommetyv', (d) => { const s = d.def.filter((r) => r.type === 'stl' && r.player === d.p), c = s.filter((r) => r.mod === 'Casper').length, i = d.def.filter((r) => r.type === 'stl' && r.mod === 'Casper').length; return c >= 4 && c / i >= 0.33 && 'Casper har mistet bolden til et steal ' + i + ' gange. De ' + c + ' var til Thomas.'; }],
+    ['Fra 7 af 12 til 1 af 14', (d) => { const a = d.kamp('2026-12-14', 3), b = d.kamp('2026-12-14', 5); return a && b && num(a.FGM) === 7 && num(a.FGA) === 12 && num(b.FGM) === 1 && num(b.FGA) === 14 && '14. dec. ramte Thomas 7 af 12 skud i kamp 3. To kampe senere gik 1 af 14 i.' + (Number(b.won) ? ' Holdet vandt begge.' : ''); }],
+  ],
+} };
+const sc_mod = (d, r) => d.alle.filter((q) => d.R(q).some((x) => x.game_id === r.game_id && x.team !== r.team));
+function sspUnik(sc, id, p) {
+  const t = SSP_UNIK[id] || {}, l = t[p] || (p === 'Philip' ? t.Philip : null); if (!l) return [];
+  let d; try { d = sspData(sc, p); } catch (e) { console.warn('curiosum', e); return []; }
+  return l.map(([b, f]) => { let x = ''; try { x = f(d); } catch (e) { console.warn('curiosum', p, b, e); } return x ? el('li', null, el('b', { textContent: b }), x) : null; }).filter(Boolean);
 }
 
 function saesonSpiller(sc, id, p, h, kit) {
@@ -1625,7 +1726,7 @@ function saesonSpiller(sc, id, p, h, kit) {
   ud.push(kit.udv);
 
   // 6. curiosa
-  const cu = sspCuri(sc, p, F, S); if (cu.length) ud.push(blok('Curiosum', el('ul', { className: 'ssp-curi' }, ...cu)));
+  const eg = sspUnik(sc, id, p), cu = eg.length >= 2 ? eg : [...eg, ...sspCuri(sc, p, F, S)]; if (cu.length) ud.push(blok('Curiosum', el('ul', { className: 'ssp-curi' }, ...cu)));
 
   // 7. with and against, and every game
   const mb = scroll(), st = (q) => (q ? q.w + '–' + (q.n - q.w) : '–');
