@@ -120,13 +120,19 @@
 
     // the vote: one counter per candidate at the counting service; the visitor's one vote is remembered in the browser
     const API = 'https://abacus.jasoncameron.dev/';
+    let stemUr = 0;
     const stemTegn = () => {
+      clearTimeout(stemUr);
       const A = S && S.afstemning; stem.replaceChildren(); stem.hidden = !(A && A.kandidater && A.kandidater.length);
       if (stem.hidden) return;
       const test = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname), ns = A.ns + (test ? 't' : ''), LS = 'd9-stem-' + ns;
       const husk = { get: () => { try { return localStorage.getItem(LS); } catch (e) { return undefined; } },
         set: (v) => { try { localStorage.setItem(LS, v); return localStorage.getItem(LS) === v; } catch (e) { return false; } },
         glem: () => { try { localStorage.removeItem(LS); } catch (e) {} } };
+      // 29 Dec 2026 (Jacob: "Luk den 30. december kl 12 København tid frokost"): "lukker" in video.json is the moment the vote closes. After it
+      // nobody can vote and everyone sees the result; "resultat" (votes per candidate, in order) is the count that was taken at the close.
+      const slut = A.lukker ? new Date(A.lukker).getTime() : Infinity, lukket = () => Date.now() >= slut || !!A.resultat;
+      const slutTekst = A.lukker ? new Date(slut).toLocaleString('da-DK', { timeZone: 'Europe/Copenhagen', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).replace(/ kl\.? /, ' ').replace(/ (\d\d)[.:](\d\d)$/, ' kl. $1.$2') : '';
       const noegle = (k) => 'k' + String(k.nr).padStart(2, '0');
       const kald = (vej) => fetch(API + vej, { referrerPolicy: 'no-referrer', cache: 'no-store' })
         .then((r) => (r.status === 404 ? { value: 0 } : r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))));
@@ -146,16 +152,19 @@
       const visRes = (mit) => {
         rk.forEach((r) => { r.knap.hidden = true; r.box.classList.toggle('ssns-min', String(r.k.nr) === String(mit)); });
         const proeve = test ? ' Prøve på denne computer: stemmerne tæller ikke med i den rigtige afstemning.' : '';
-        status.textContent = 'Du har stemt på nr. ' + mit + '. Henter stillingen …';
-        return Promise.all(rk.map((r) => kald('get/' + ns + '/' + noegle(r.k)).then((o) => Number(o.value) || 0))).then((n) => {
+        const start = (lukket() ? 'Afstemningen er lukket. ' : '') + (mit ? 'Du ' + (lukket() ? 'stemte' : 'har stemt') + ' på nr. ' + mit + '. ' : '');
+        status.textContent = start + 'Henter stillingen …';
+        return (A.resultat ? Promise.resolve(A.resultat) : Promise.all(rk.map((r) => kald('get/' + ns + '/' + noegle(r.k)).then((o) => Number(o.value) || 0)))).then((n) => {
           const sum = n.reduce((a, b) => a + b, 0), top = Math.max(1, ...n);
           rk.forEach((r, i) => { r.res.hidden = false; r.bar.style.width = (100 * n[i] / top) + '%'; r.tal.textContent = n[i] + (n[i] === 1 ? ' stemme' : ' stemmer') + (sum ? ' · ' + Math.round(100 * n[i] / sum) + ' %' : ''); });
-          status.textContent = 'Du har stemt på nr. ' + mit + '. ' + sum + (sum === 1 ? ' stemme' : ' stemmer') + ' i alt.' + proeve;
-        }).catch(() => { status.textContent = 'Du har stemt på nr. ' + mit + '. Stillingen kunne ikke hentes lige nu.' + proeve; });
+          const v = A.vinder && A.kandidater.find((k) => k.nr === A.vinder);
+          status.textContent = start + (v ? 'Årets mål er nr. ' + v.nr + ', ' + v.spiller + '. ' : '') + sum + (sum === 1 ? ' stemme' : ' stemmer') + ' i alt.' + proeve;
+        }).catch(() => { status.textContent = start + 'Stillingen kunne ikke hentes lige nu.' + proeve; });
       };
       const nulstil = () => { klar = null; rk.forEach((r) => { r.knap.disabled = false; r.knap.textContent = stemTekst(r.k); r.knap.setAttribute('aria-pressed', 'false'); }); };
       rk.forEach((r) => r.knap.addEventListener('click', () => {
         const har = husk.get();
+        if (lukket()) { visRes(har); return; }
         if (har === undefined) { status.textContent = 'Din browser lader ikke siden huske din stemme, så der kan ikke stemmes herfra.'; return; }
         if (har) { visRes(har); return; }
         if (klar !== r.k) {                     // first press chooses, the second confirms
@@ -170,10 +179,11 @@
           .catch(() => { husk.glem(); nulstil(); status.textContent = 'Stemmen kunne ikke gemmes. Prøv igen om lidt.'; });
       }));
       const h = el('h2', { id: 'ssn-stem-h', textContent: 'Afstemning: ' + A.titel + ' · ' + S.navn });
-      const note = el('p', { className: 'd9-note', textContent: nOrd(rk.length) + ' kurve fra sæsonen er udtaget. Se klippene og stem på den, du synes er årets mål. Hver besøgende har én stemme, og den kan ikke ændres; stillingen vises, når du har stemt. Klippene er uden lyd.' });
+      const note = el('p', { className: 'd9-note', textContent: nOrd(rk.length) + ' kurve fra sæsonen er udtaget. ' + (lukket() ? 'Der kunne stemmes' + (slutTekst ? ' indtil ' + slutTekst : '') + ', og hver besøgende havde én stemme.' : 'Se klippene og stem på den, du synes er årets mål.' + (slutTekst ? ' Afstemningen lukker ' + slutTekst + '.' : '') + ' Hver besøgende har én stemme, og den kan ikke ændres; stillingen vises, når du har stemt.') + ' Klippene er uden lyd.' });
       stem.append(el('div', null, h, note), status, liste);
       const mit = husk.get();
-      if (mit) visRes(mit); else status.textContent = 'Du har ikke stemt endnu.';
+      if (mit || lukket()) visRes(mit); else status.textContent = 'Du har ikke stemt endnu.' + (slutTekst ? ' Du kan nå det indtil ' + slutTekst + '.' : '');
+      if (!lukket() && slut - Date.now() < 2e9) stemUr = setTimeout(stemTegn, slut - Date.now() + 500);
     };
     const nOrd = (n) => (['', 'Én', 'To', 'Tre', 'Fire', 'Fem', 'Seks', 'Syv', 'Otte', 'Ni', 'Ti'][n] || String(n));
 
