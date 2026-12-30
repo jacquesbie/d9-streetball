@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-30T07:28|5573d1c942256370">
+<meta name="d9-opdateret" content="2026-12-30T12:02|48e796686565d3d5">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -350,7 +350,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-30T07:28">30. dec. 2026 kl. 07:28</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-30T12:02">30. dec. 2026 kl. 12:02</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent i de valgte kampe: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -871,7 +871,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 </div>
 
 
-<p class="d9-foot">Opdateret 30. dec. 2026 kl. 07:28 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3), 14. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 30. dec. 2026 kl. 12:02 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3), 14. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -1235,7 +1235,7 @@ function sskLiv(img, fil, lav, glod) {
   const hvem = Array.isArray(fil) ? fil : [{ fil }];
   Promise.all([url('bag', 'image/jpeg').then(lag), ...hvem.map((q) => lag('saeson/' + q.fil)), url('for', 'image/png').then(lag)]).then((x) => {
     if (img.dataset.liv !== nr) return;
-    hvem.forEach((q, k) => { const s = x[k + 1].style; if (q.fri) s.opacity = 0.5; else s.filter = 'drop-shadow(0 0 10px ' + glod + ') drop-shadow(4px 4px 6px rgba(0,0,0,.45))'; if (q.z) { s.transformOrigin = '0 0'; s.transform = 'translate(' + 100 * q.x + '%,' + 100 * q.y + '%) scale(' + q.z + ')'; } }); boks.append(...x);
+    hvem.forEach((q, k) => { const s = x[k + 1].style; if (q.fri) s.opacity = q.fri === true ? 0.5 : q.fri; else s.filter = 'drop-shadow(0 0 10px ' + glod + ') drop-shadow(4px 4px 6px rgba(0,0,0,.45))'; if (q.z) { s.transformOrigin = '0 0'; s.transform = 'translate(' + 100 * q.x + '%,' + 100 * q.y + '%) scale(' + q.z + ')'; } }); boks.append(...x);
   }).catch(() => {});
 }
 document.head.append(Object.assign(document.createElement('style'), { textContent: `
@@ -1818,7 +1818,7 @@ async function spkTegn(c, id, V, live, lag) {      // lag: 'bag' or 'for' -> tha
   const navn = (c.navn || c.folk.join(n === 3 ? ' · ' : ' + ')).toUpperCase(); skriv(navn, cx, 1056, 148, '#fff', 700); skriv(c.stor, cx, 1130, 62, '#f6dc8a', 700);
   const linjer = (px) => { x.font = F(px, 500); const ud = []; let l = ''; for (const o of c.tekst.split(' ')) { if (l && x.measureText(l + ' ' + o).width > W - 150) { ud.push(l); l = o; } else l = l ? l + ' ' + o : o; } if (l) ud.push(l); return ud; };
   let px = 44, ls = linjer(px); while (ls.length > 2 && px > 34) ls = linjer(px -= 2); ls.slice(0, 3).forEach((l, i) => skriv(l.replace(/^· | ·$/g, ''), cx, 1190 + i * 47, px, 'rgba(255,255,255,.9)', 500));
-  if (!c.venter && ls.length < 3) skriv(live ? 'SOM DET STÅR NU · SÆSONEN ER I GANG' : 'SÆSON ' + seasonName(id), cx, 1294, 26, 'rgba(246,220,138,.75)', 600);
+  if (!c.venter && ls.length < 3) skriv(live && c.k !== 'maal' ? 'SOM DET STÅR NU · SÆSONEN ER I GANG' : 'SÆSON ' + seasonName(id), cx, 1294, 26, 'rgba(246,220,138,.75)', 600);
   if (lag) return cv;
   const s = cv.toDataURL('image/jpeg', 0.9); cv.width = cv.height = 0; SPK_FAERDIG.set(noegle, s); return s;
 }
@@ -1829,7 +1829,8 @@ function spkLag(c, V) {
   const L = (V || {}).liv || {}, n = c.folk.length; if (c.venter) return L.maal_kandidater ? [{ fil: L.maal_kandidater, fri: true }] : null;
   const st = n === 3 ? [[0, 235, 0.86, 30], [2, 845, 0.86, 30], [1, 540, 0.98, 60]] : n === 2 ? [[0, 300, 0.94, 0], [1, 780, 0.94, 0]] : [[0, 540, 1, 0]];
   if (!n || !c.folk.some((p) => L[c.k + '_' + p] || L[p])) return null;
-  return st.map(([i, X, z, Y]) => { const p = c.folk[i]; return { fil: L[c.k + '_' + p] || L[p] || (V.priskort || {})[c.k + '_' + p] || (V.kort || {})[p], x: X / 1080 - z / 2, y: (170 - 170 * z + Y) / 1350, z }; }).filter((q) => q.fil);
+  const spil = c.k === 'maal' && L.maal_vinder ? [{ fil: L.maal_vinder, fri: 1 }] : [];      // the winning basket itself, behind the winner (kortliv_vinder.py)
+  return spil.concat(st.map(([i, X, z, Y]) => { const p = c.folk[i]; return { fil: L[c.k + '_' + p] || L[p] || (V.priskort || {})[c.k + '_' + p] || (V.kort || {})[p], x: X / 1080 - z / 2, y: (170 - 170 * z + Y) / 1350, z }; }).filter((q) => q.fil));
 }
 
 function spkVis(c, id, src, mere, V, live) {

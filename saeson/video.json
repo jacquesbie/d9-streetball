@@ -2,7 +2,7 @@
  "2026H2": {
   "navn": "2026 H2",
   "foreloebig": true,
-  "pr": "2026-12-27",
+  "pr": "2026-12-30",
   "samlet": {
    "fil": "2026H2/samlet.mp4",
    "billede": "2026H2/samlet.jpg",
@@ -164,7 +164,20 @@
      "tekst": "Clutch-kurv 9–5 · 2'er"
     }
    ],
-   "lukker": "2026-12-30T12:00:00+01:00"
+   "vinder": 4,
+   "lukker": "2026-12-30T12:00:00+01:00",
+   "resultat": [
+    0,
+    1,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "spillere": {
    "Benjamin": {
@@ -279,6 +292,7 @@
    "clutch_Casper": "2026H2/liv/clutch_Casper_25af21.webp",
    "forsvar_Moltved": "2026H2/liv/forsvar_Moltved_9500a0.webp",
    "maal_kandidater": "2026H2/liv/maal_kandidater_588971.webp",
+   "maal_vinder": "2026H2/liv/maal_vinder_ef3501.webp",
    "makkerpar_Casper": "2026H2/liv/makkerpar_Casper_7b38f1.webp",
    "makkerpar_Faber": "2026H2/liv/makkerpar_Faber_9c0199.webp",
    "mip_Moltved": "2026H2/liv/mip_Moltved_8487d0.webp",
