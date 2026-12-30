@@ -1,0 +1,61 @@
+# Udgiver sitet på GitHub Pages ved hvert push til main og sætter "Sidst opdateret" til udgivelsestidspunktet (dansk tid).
+#
+# Jacob, 13. dec. 2026: "Sidst opdateret" skal altid passe, også når nogen udgiver uden deploy.sh (fx et direkte commit
+# fra en session i skyen). Derfor kører saet-tid.py her, på den kopi der lægges på Pages, i stedet for kun lokalt.
+# Tidspunktet committes ikke tilbage til repoet, så ingen push bliver afvist af et bot-commit.
+#
+# Kræver at Pages bygger fra "GitHub Actions": Settings > Pages > Build and deployment > Source.
+# En pull request kører kun "byg"-delen som et tjek; intet udgives.
+name: Udgiv side
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: [README.md, .gitignore]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  byg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sæt "Sidst opdateret" til nu (dansk tid)
+        run: python3 saet-tid.py
+      - name: Tjek at tidspunktet er nyt og står både øverst og i sidefoden
+        shell: python3 {0}
+        run: |
+          import datetime, re, zoneinfo
+          h = open("index.html", encoding="utf-8").read()
+          iso = re.search(r'name="d9-opdateret" content="([^|"]+)', h).group(1)
+          dk = zoneinfo.ZoneInfo("Europe/Copenhagen")
+          alder = datetime.datetime.now(dk) - datetime.datetime.fromisoformat(iso).replace(tzinfo=dk)
+          assert datetime.timedelta(minutes=-1) < alder < datetime.timedelta(minutes=10), f"tidspunktet er ikke nyt: {iso}"
+          assert f'<time datetime="{iso}">' in h, "linjen under titlen passer ikke"
+          md = ["jan.", "feb.", "mar.", "apr.", "maj", "jun.", "jul.", "aug.", "sep.", "okt.", "nov.", "dec."]
+          tekst = f"{int(iso[8:10])}. {md[int(iso[5:7]) - 1]} {iso[:4]} kl. {iso[11:16]}"
+          assert f'class="d9-foot">Opdateret {tekst}' in h, "sidefoden passer ikke"
+          print("Sidst opdateret", tekst)
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  udgiv:
+    if: github.event_name != 'pull_request'
+    needs: byg
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
