@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D9 Streetball Stats</title>
-<meta name="d9-opdateret" content="2026-12-30T13:46|67f68d9904e297af">
+<meta name="d9-opdateret" content="2026-12-30T17:27|230ee2f19ec55ec2">
 <meta name="description" content="Stats fra vores pickup-kampe: box scores, scouting reports med video, rekorder, Elo pr. kamp, holdgenerator, WPA, heatmaps, spillestil, impact, nemesis-tabel, pivot og makkerpar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -350,7 +350,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 <div class="d9">
   <header id="top">
     <h1 class="d9-title">D9 Streetball Stats</h1>
-    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-30T13:46">30. dec. 2026 kl. 13:46</time></p>
+    <p class="d9-updated">Sidst opdateret <time datetime="2026-12-30T17:27">30. dec. 2026 kl. 17:27</time></p>
     <p class="d9-take" id="take" data-source="games player_games"><b data-k="ov.games">—</b> kampe på <b data-k="ov.days">—</b> spilledage med
       <b data-k="ov.players">—</b> spillere (<span data-k="ov.formats">—</span>). Bedste sejrsprocent i de valgte kampe: <b data-k="ov.wins">—</b>.
       Holdene blandes hver gang, så der vises ingen holdnavne – kun hvem der spillede sammen.
@@ -871,7 +871,7 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
 </div>
 
 
-<p class="d9-foot">Opdateret 30. dec. 2026 kl. 13:46 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3), 14. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
+<p class="d9-foot">Opdateret 30. dec. 2026 kl. 17:27 · Spilledage: 28. sep (4v4), 12. okt (2v2), 17. okt (3v3), 26. okt (4v4), 2. nov (3v3), 16. nov (3v3), 23. nov (4v4), 30. nov (4v4), 7. dec (3v3), 14. dec (3v3) · Alle kurve og assists er tjekket i videoen, og 1 eller 2 er målt mod den sorte 2'er-linje; spillere i ens tøj kan være byttet om. 2v2 er fravalgt som standard (se Format).</p>
 </div>
 <script>// Public site only (20 Nov 2026, user: "Byg forslag B (kort forside med undersider)"). The page used to be 20 cards in one
 // scroll. Now the front page shows the leaders, the day video and the box score (top 5), and the other cards live on
@@ -1287,7 +1287,7 @@ function saesonEkstra(sc, id, h) {
   const min = ssnMin(sc.rows), D9 = new Map(d9ScoreRows(sc).map((r) => [r.player, r])), L = new Map(ps.map((p) => { const rs = sc.rows.filter((r) => r.player === p); return [p, { rs, b: boxLine(rs, 'fmt'), gp: rs.length, w: sum('won', rs) }]; }));
   const FELT = [['PTS', 'point', 'point'], ['REB', 'rebound', 'rebounds'], ['AST', 'assist', 'assists'], ['STL', 'steal', 'steals'], ['BLK', 'block', 'blocks'], ['P2M', "2'er", "2'ere"]];
   const kval = ps.filter((p) => L.get(p).gp >= min), vaerdi = (p, k) => { const c = BOX_COLS.find((x) => x.id === k), v = c && sortVal(c, L.get(p).b[k]); return v == null ? null : k === 'PER' ? v * 0.15 : v; };
-  const priserAf = (p) => [...h.awards.querySelectorAll('.d9-tile:not([data-top])')].filter((x) => { const s = [...x.querySelectorAll('span')].map((y) => y.textContent); return s[1].split(' + ').includes(p) || (/^Delt med/.test(s[3] || '') && s[3].split(/[\s,+]+/).includes(p)); }).map((x) => x.querySelector('.lbl').textContent);
+  const priserAf = (p) => [...h.awards.querySelectorAll('.d9-tile')].filter((x) => { const s = [...x.querySelectorAll('span')].map((y) => y.textContent); return s[1].split(' + ').includes(p) || (/^Delt med/.test(s[3] || '') && s[3].split(/[\s,+]+/).includes(p)); }).map((x) => x.querySelector('.lbl').textContent);
   // the season page's six leader tiles (#leaders) are awards too (Jacob 23 Dec: "Samlekort skal også indeholde de priser man vandt for sæsonen")
   const LV = records(sc.rows, AW_MIN), KORTNAVN = [[/^Flest point/, 'Flest point pr. kamp'], [/^Bedste FG/, 'Bedste FG%'], [/^Flest rebounds/, 'Flest rebounds pr. kamp'], [/pointforskel/, 'Bedste pointforskel'], [/sejrsprocent/, 'Bedste sejrsprocent'], [/enkeltkamp/, 'Flest point i én kamp']];
   const lead = [...document.querySelectorAll('#leaders .d9-tile')].map((x) => { const l = x.querySelector('.lbl'), b = x.querySelector('.big'), k = b && (b.dataset.k || (b.querySelector('[data-k]') || { dataset: {} }).dataset.k), t = l && (l.dataset.std || l.textContent), n = t && KORTNAVN.find(([re]) => re.test(t)); return k && n && LV[k] ? { navn: n[1], tekst: (x.querySelector('.sub') || x).textContent.replace(/\s+/g, ' ').trim(), hvem: String(LV[k]).split(/\s*(?:,|\+| og )\s*/) } : null; }).filter(Boolean);
@@ -1773,6 +1773,7 @@ function spkListe(sc, id, kit, h, V) {
   pris('clutch', 'Clutch Player', 'CLUTCH', 355, (s) => { const m = s.match(/^([\d,]+ clutch-point pr\. kamp) \((\d+) i (\d+ kampe)\)(.*)$/); return m ? [m[1], m[2] + ' clutch-point i ' + m[3] + m[4]] : [s, '']; });
   pris('mip', 'Most Improved', 'OP', 145, (s) => { const m = s.match(/^Game Score pr\. kamp: (\S+) (i snit .*?) mod (\S+) (.*)$/); return m ? ['Fra ' + m[3] + ' til ' + m[1] + ' i Game Score', m[1] + ' ' + m[2] + ' mod ' + m[3] + ' ' + m[4]] : [s, '']; });
   pris('makkerpar', 'Årets makkerpar', 'DUO', 285, (s, x) => [s, /^Delt med /.test(x[3] || '') ? 'Delt mellem ' + x[1].replace(' + ', ' og ') + ' samt ' + x[3].slice(9).replace(' + ', ' og ') : '']);
+  pris('topscorer', 'Topscorer', 'POINT', 185, del);      // 30 Dec (Jacob: "Topscoreren skal selvfølgelig også have sit eget samlekort")
   // the vote: the winning clip's own picture, and until then a card that waits
   const A = (V || {}).afstemning, K = A && (A.kandidater || []), v = A && A.vinder && K.find((x) => x.nr === A.vinder);
   if (v) ud.push({ k: 'maal', t: 'Årets mål', h: 20, folk: [v.spiller], stor: v.tekst.charAt(0).toUpperCase() + v.tekst.slice(1), tekst: v.kamp + ' · valgt blandt ' + K.length + ' kandidater', klip: ['saeson/' + v.billede] });
@@ -1851,7 +1852,7 @@ function spkVis(c, id, src, mere, V, live) {
 const spkAlt = (c) => 'Samlekort: ' + c.t + ', ' + (c.navn || c.folk.join(' og ')) + '. ' + c.stor + '. ' + c.tekst;
 
 // the back of a card, the picture on the award tile: the colour of the award, a trophy and its name
-const SPK_RYG = { mvp: 'MVP', forsvar: 'FORSVAR', clutch: 'CLUTCH', mip: 'IMPROVED', makkerpar: 'MAKKERPAR', maal: 'ÅRETS MÅL' };
+const SPK_RYG = { mvp: 'MVP', forsvar: 'FORSVAR', clutch: 'CLUTCH', mip: 'IMPROVED', makkerpar: 'MAKKERPAR', maal: 'ÅRETS MÅL', topscorer: 'TOPSCORER' };
 async function spkRyg(c) {
   const n = 'ryg/' + c.k; if (SPK_FAERDIG.has(n)) return SPK_FAERDIG.get(n);
   if (document.fonts && document.fonts.load) await document.fonts.load('700 40px "Barlow Condensed"').catch(() => {});
@@ -5343,6 +5344,18 @@ function ssnLeaders(rows, min, minShots) {
     return [navn, top[0] ? txt(top[0]) : '–', top[1] ? txt(top[1]) : '–', top[2] ? txt(top[2]) : '–'];
   });
 }
+// 30 Dec 2026 (Jacob: "Tilføj på sæson siden hvem der var topscorer", then "Topscoreren skal selvfølgelig også have sit eget samlekort.
+// Jeg synes det skal være samlede antal point"): most points in all in the season's 3v3 and 4v4 games. An award tile like the others, so
+// it is on the player's own page and card too, and site_saesonpriskort.js gives it a card
+function topscorerFlis(sc, awards) {
+  const by = new Map(); for (const r of sc.rows) if (r.PTS != null) { const s = by.get(r.player) || { p: r.player, n: 0, f: 0, pts: 0 }; s.n += 1; s.pts += Number(r.PTS); s.f += Number(r.PTS) * fmtK(r); by.set(r.player, s); }
+  const xs = [...by.values()].filter((s) => s.pts > 0).sort((a, b) => b.pts - a.pts || a.n - b.n); if (!xs.length) return;
+  const sn = (s) => k1(s.f / s.n), top = xs.filter((s) => s.pts === xs[0].pts), rest = xs.slice(top.length), sub = (t) => el('span', { className: 'sub', textContent: t });
+  const hoej = xs.filter((s) => s.n >= AW_MIN).sort((a, b) => b.f / b.n - a.f / a.n)[0];
+  awards.append(el('div', { className: 'd9-tile' }, el('span', { className: 'lbl', textContent: 'Topscorer' }), el('span', { className: 'big', textContent: top.map((s) => s.p).join(' + ') }),
+    sub(nOf(xs[0].pts, 'point', 'point') + ' i alt · ' + (top.length === 1 ? sn(xs[0]) + ' pr. kamp, formatjusteret, i ' + nOf(xs[0].n, 'kamp', 'kampe') : 'delt førsteplads')),
+    ...(rest[0] ? [sub('Nr. ' + (top.length + 1) + ': ' + rest[0].p + ' (' + rest[0].pts + ')' + (rest[1] ? ' · nr. ' + (top.length + 2) + ': ' + rest[1].p + ' (' + rest[1].pts + ')' : '') + (hoej && !top.includes(hoej) ? ' · flest pr. kamp: ' + hoej.p + ' (' + sn(hoej) + ')' : ''))] : [])));
+}
 function drawSaeson() {
   const card = $('#saeson-card'); if (!card || !ssnBox || card.classList.contains('d9-off')) return;
   const all = scoutScope(); if (!all) return;
@@ -5385,7 +5398,7 @@ function drawSaeson() {
   // the other parts: the head only, with one line about which games count, then the part's own cards
   if (delt && del !== 'overblik') { {
     // 23 Dec 2026 (Jacob): the players' own pages, and the box score and rivals moved off the season's front (site_saesonspiller.js, site_saesonkort.js)
-    const har = typeof saesonEkstra === 'function', sp = window.D9_SSN_SP || '', aw = el('div'), ek = (spiller) => { drawSeason(sc, { awards: aw, recs: scroll(), streaks: scroll(), ended: !live }); return saesonEkstra(sc, id, { blok, note, scroll, awards: aw, live, spiller, stimer: seasonAll(sc).book.streaks }); };
+    const har = typeof saesonEkstra === 'function', sp = window.D9_SSN_SP || '', aw = el('div'), ek = (spiller) => { if (drawSeason(sc, { awards: aw, recs: scroll(), streaks: scroll(), ended: !live })) topscorerFlis(sc, aw); return saesonEkstra(sc, id, { blok, note, scroll, awards: aw, live, spiller, stimer: seasonAll(sc).book.streaks }); };
     if (har && del === 'spiller') {
       const er = sc.rows.some((r) => r.player === sp), noegle = [id, er ? sp : '', dset('plays').status, dset('events').status].join('|');
       if (ssnBox.dataset.sp === noegle) return; ssnBox.dataset.sp = noegle;      // the page stays as it is when a card below is changed, so a video plays on
@@ -5401,19 +5414,8 @@ function drawSaeson() {
   // front, in this first card and above the season's four key figures; the records and streaks that drawSeason fills with them stay further down (5.)
   const awards = el('div', { className: 'd9-fun-tiles' }), recs = scroll(), streaks = scroll();
   const nA = drawSeason(sc, { awards, recs, streaks, ended: !live });
-  // 30 Dec 2026 (Jacob: "Tilføj på sæson siden hvem der var topscorer"): points per game like the "Flest point pr. kamp" the players'
-  // own pages already carry (data-top: so it is not counted there twice), and who has the most points in all
-  if (nA) {
-    const by = new Map(); for (const r of sc.rows) if (r.PTS != null) { const s = by.get(r.player) || { p: r.player, n: 0, f: 0, pts: 0 }; s.n += 1; s.pts += Number(r.PTS); s.f += Number(r.PTS) * fmtK(r); by.set(r.player, s); }
-    const xs = [...by.values()].filter((s) => s.n >= AW_MIN).sort((a, b) => b.f / b.n - a.f / a.n || b.pts - a.pts), sn = (s) => k1(s.f / s.n);
-    if (xs.length) {
-      const mest = Math.max(...[...by.values()].map((s) => s.pts)), hvem = [...by.values()].filter((s) => s.pts === mest).map((s) => s.p), sub = (t) => el('span', { className: 'sub', textContent: t });
-      const t = el('div', { className: 'd9-tile' }, el('span', { className: 'lbl', textContent: 'Topscorer' }), el('span', { className: 'big', textContent: xs[0].p }), sub(sn(xs[0]) + ' point pr. kamp, formatjusteret · ' + xs[0].pts + ' point i alt i ' + xs[0].n + ' kampe'),
-        ...(xs[1] ? [sub('Nr. 2: ' + xs[1].p + ' (' + sn(xs[1]) + ')' + (xs[2] ? ' · nr. 3: ' + xs[2].p + ' (' + sn(xs[2]) + ')' : ''))] : []), ...(hvem.includes(xs[0].p) ? [] : [sub('Flest point i alt: ' + og(hvem) + ' (' + mest + ')')]));
-      t.dataset.top = '1'; awards.append(t);
-    }
-  }
-  out.push(blok('Sæsonens priser', ...(nA ? [awards, note('Regnet pr. kamp på sæsonens kampe. En pris kræver mindst ' + AW_MIN + ' kampe i sæsonen, årets makkerpar ' + DUO_MIN + ' kampe sammen.' + (live ? ' Sæsonen er i gang, så vinderne kan nå at skifte.' : ''))]
+  if (nA) topscorerFlis(sc, awards);
+  out.push(blok('Sæsonens priser', ...(nA ? [awards, note('Regnet pr. kamp på sæsonens kampe, bortset fra topscoreren, som er flest point i alt. En anden pris kræver mindst ' + AW_MIN + ' kampe i sæsonen, årets makkerpar ' + DUO_MIN + ' kampe sammen.' + (live ? ' Sæsonen er i gang, så vinderne kan nå at skifte.' : ''))]
     : [note('En pris kræver mindst ' + AW_MIN + ' kampe i sæsonen (årets makkerpar: ' + DUO_MIN + ' kampe sammen), og det har ingen i denne sæson endnu.')])));
 
   const tile = (lbl, big, sub) => el('div', { className: 'd9-tile' }, el('span', { className: 'lbl', textContent: lbl }), el('span', { className: 'big', textContent: big }), el('span', { className: 'sub', textContent: sub }));
