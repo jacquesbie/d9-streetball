@@ -207,35 +207,20 @@ a.d9-chip[aria-current=page] { background: var(--color-fg); color: var(--color-b
   </section>
   <p class="d9-foot">Ligaen regnes ud fra de samme kampe som resten af siden.</p>
 </div></div>
+<script src="serier.js?v=1"></script>
 <script>
 // Ligaen. Læser window.D9_DATA fra stats-siden (../index.html), hver gang siden åbnes, ligesom holdgeneratoren og fantasy, så den
 // følger med efter en almindelig ./deploy.sh. Kampe fra dage uden video står i uden-video.json (se README).
+// Hvad der tæller som en serie, står i serier.js, som holdgeneratoren også bruger.
 (async function () {
-const MIN_SERIER=3,MIN_2026H2=2,START='2027H1',KEY='d9-liga-v1';
+const {MIN_SERIER,START,saesonAf,combos,serier}=D9Liga,MIN_2026H2=2,KEY='d9-liga-v1';
 const WEB='../',MENU=[['Forside','index.html'],['Liga',''],['Spillere','?side=spillere'],['Kampene','kampe/'],['Hold og dueller','?side=hold'],['Grafer','?side=grafer'],['Banen','?side=banen'],['Avanceret','?side=avanceret'],['Rekorder og sjove tal','?side=sjove'],['Om tallene','?side=om'],['Holdgenerator','hold/'],['Fantasy','fantasy/']];
 const $=i=>document.getElementById(i),esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 $('menu').innerHTML=MENU.map(([n,u])=>u?`<a href="${WEB}${u==='index.html'?'':u}">${n}</a>`:`<a href="#top" aria-current="page">${n}</a>`).join('');
 let S={vis:START,ude:[],typ:3,hvem:'',all:false,allT:false},SAES={},NAVNE=[];
-const saesonAf=d=>d.slice(0,4)+(Number(d.slice(5,7))<=6?'H1':'H2'),saesonNavn=id=>id.slice(0,4)+' '+id.slice(4);
-// serie: [dag, format, vindere, tabere, kampe set fra vinderne, video, status]; status 1 = tæller, 0 = ikke færdig, 2 = ekstra med samme hold
-function serier(kampe){
-  const grp=new Map(),id=t=>[...t].sort().join();
-  for(const k of [...kampe].sort((a,b)=>a.date.localeCompare(b.date)||a.game_no-b.game_no)){
-    const n=k.date+'|'+[id(k.winners),id(k.losers)].sort().join('|');if(!grp.has(n))grp.set(n,[]);grp.get(n).push(k)}
-  const ud=[];
-  for(const ks of grp.values()){
-    let a=ks[0].winners,b=ks[0].losers,brugt=[];const v=[0,0],f=k=>[k.session,k.format[0]];
-    for(const k of ks){if(Math.max(...v)===2)break;const i=id(k.winners)===id(a)?0:1,p=[k.score_w,k.score_l];v[i]++;brugt.push(i?[p[1],p[0]]:p)}
-    const rest=ks.slice(brugt.length);
-    if(v[1]>v[0]){[a,b]=[b,a];brugt=brugt.map(p=>[p[1],p[0]])}
-    ud.push([...f(ks[0]),a,b,brugt,ks[0].video,Math.max(...v)===2?1:0]);
-    for(const k of rest)ud.push([...f(k),k.winners,k.losers,[[k.score_w,k.score_l]],k.video,2]);
-  }
-  return ud;
-}
+const saesonNavn=id=>id.slice(0,4)+' '+id.slice(4);
 const MIN=()=>S.vis==='2026H2'?MIN_2026H2:MIN_SERIER,alle=()=>SAES[S.vis]||[],can=()=>NAVNE.filter(p=>!S.ude.includes(p)),num=x=>x.toFixed(2).replace('.',','),sg=x=>(x>0?'+':x<0?'−':'')+Math.abs(x);
 const nice=a=>a.length<2?a.map(esc).join(''):a.slice(0,-1).map(esc).join(', ')+' og '+esc(a.at(-1)),da=(a,b)=>a.localeCompare(b,'da');
-const combos=(t,n)=>n?t.flatMap((p,i)=>combos(t.slice(i+1),n-1).map(c=>[p,...c])):[[]];
 const taber=g=>g[4].length===3?1:0;
 function table(n){ // alle hold på n spillere, der har stået på samme side i en serie, der tæller
   const T={};
@@ -285,11 +270,11 @@ try{
   const html=await r.text(),m=html.match(/window\.D9_DATA\s*=\s*(\{[\s\S]*?\});\s*<\/script>/),o=html.match(/<p class="d9-updated">Sidst opdateret <time datetime="([^"]*)">([^<]*)</);
   if(!m)throw new Error('D9_DATA mangler');
   const u=await fetch('uden-video.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).catch(()=>[]);
-  let kampe=JSON.parse(m[1]).games.map(k=>({...k,video:1}));const dage=new Set(kampe.map(k=>k.date));
-  kampe=[...kampe,...u.filter(k=>!dage.has(k.date)).map(k=>({...k,video:0}))].filter(k=>['3v3','4v4'].includes(k.format));
+  const kampe=D9Liga.kampe(JSON.parse(m[1]).games,u);
   SAES={[START]:[]};for(const id of new Set(kampe.map(k=>saesonAf(k.date))))SAES[id]=serier(kampe.filter(k=>saesonAf(k.date)===id));
   NAVNE=[...new Set(kampe.flatMap(k=>[...k.winners,...k.losers]))].sort(da);
-  S.vis=Object.keys(SAES).sort().reverse().find(id=>SAES[id].length)||START; // en ny sæson vises først, når den har kampeif(!NAVNE.includes(S.hvem))S.hvem='';
+  S.vis=Object.keys(SAES).sort().reverse().find(id=>SAES[id].length)||START; // en ny sæson vises først, når den har kampe
+  if(!NAVNE.includes(S.hvem))S.hvem='';
   $('opd').textContent=o?'Sidst opdateret '+o[2]:'';
   draw();
 }catch(e){$('opd').textContent='Kunne ikke hente kampene fra stats-siden ('+e.message+').';for(const x of document.querySelectorAll('section,#kilde,.d9-field'))x.hidden=true}

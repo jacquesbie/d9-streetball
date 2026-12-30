@@ -107,7 +107,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
 .d9-hist b.n { font-family: var(--font-cond); font-weight: 400; font-size: 1.35rem; line-height: 1.1; color: var(--tc); }
 .d9-hist p { margin: 0; font-size: var(--fs-body); }
 .d9-hist ul { list-style: none; margin: 2px 0; padding: 0; display: grid; gap: 3px; font-size: var(--fs-body); }
-.d9-hist li { overflow-wrap: anywhere; }
+.d9-team .d9-hist li { display: block; padding: 0; border: 0; font-size: inherit; overflow-wrap: anywhere; }
 .d9-hist li b { font-weight: 600; }
 .d9-hist li i { font-style: normal; color: var(--color-fg-muted); }
 .d9-odds { display: grid; gap: 8px; background: var(--color-bg); border-radius: var(--radius); padding: var(--pad-md) var(--pad-lg); }
@@ -141,6 +141,11 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
 .d9-how summary { cursor: pointer; font-size: var(--fs-heading); font-weight: 600; }
 .d9-how ul { margin: 0; padding-left: 1.1rem; display: grid; gap: var(--gap-sm); max-width: 85ch; font-size: var(--fs-body); }
 .d9-foot { margin: 0; color: var(--color-fg-muted); font-size: var(--fs-caption); }
+.d9-liga { display: grid; gap: 6px; border: 1px solid var(--d9-accent); border-radius: var(--radius); padding: var(--pad-md) var(--pad-lg); }
+.d9-liga h3 { font-size: var(--fs-body); font-weight: 600; }
+.d9-liga p { margin: 0; font-size: var(--fs-body); }
+.d9-liga ul, .d9-today ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: var(--fs-body); }
+.d9-today li { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); }
 </style>
 </head>
 <body>
@@ -169,10 +174,19 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
   </section>
 
   <div class="d9-actions" id="actions" hidden>
-    <button class="d9-btn main" id="even" type="button">Lige hold</button>
+    <button class="d9-btn main" id="league" type="button">Lige hold til ligaen</button>
+    <button class="d9-btn" id="even" type="button">Lige hold</button>
     <button class="d9-btn" id="random" type="button">Tilfældige hold</button>
     <button class="d9-btn" id="own" type="button" aria-pressed="false">Egne hold</button>
   </div>
+
+  <p class="d9-note" id="league-msg" hidden></p>
+
+  <section class="d9-card d9-today" id="today" aria-labelledby="today-h" hidden>
+    <h2 id="today-h">Serier i dag</h2>
+    <ol id="today-list"></ol>
+    <p class="d9-note">De samme hold foreslås ikke igen i dag. Listen huskes kun på denne telefon, og resultatet kommer på ligasiden som altid.</p>
+  </section>
 
   <section class="d9-card" id="result" aria-labelledby="result-h" aria-live="polite" hidden>
     <div class="d9-head"><h2 id="result-h">Holdene</h2><span class="d9-count" id="result-sub"></span></div>
@@ -189,12 +203,18 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     </div>
     <div class="d9-teams" id="teams"></div>
     <p class="d9-verdict" id="verdict"></p>
-    <div class="d9-row"><button class="d9-btn small" id="again" type="button">Nyt bud</button><button class="d9-btn small" id="copy" type="button">Kopiér holdene</button><span class="d9-copied" id="copied" aria-live="polite"></span></div>
+    <div class="d9-liga" id="liga" hidden></div>
+    <div class="d9-row"><button class="d9-btn small" id="again" type="button">Nyt bud</button><button class="d9-btn small" id="play" type="button">Vi spiller de her hold</button><button class="d9-btn small" id="copy" type="button">Kopiér holdene</button><span class="d9-copied" id="copied" aria-live="polite"></span></div>
   </section>
 
   <details class="d9-card d9-how" id="how" hidden>
     <summary>Sådan laves holdene</summary>
     <ul>
+      <li><b>Lige hold til ligaen:</b> i <a href="../liga/">ligaen</a> skal tre spillere have mindst 3 serier sammen, før de kan komme
+        i tabellen og i finalerunden. Siden tager først alle delinger, hvor vinderchancen er højst 5 procentpoint fra den mest lige.
+        Blandt dem vælger den dén, der bringer flest hold på tre tættere på 3 serier. Et hold, der kun mangler én serie, vejer mest.
+        Hold, der allerede har 3, tæller ikke med i valget. Tryk "Vi spiller de her hold", når I går i gang. Så er næste bud et nyt
+        opgør, for de samme hold tæller kun én gang pr. dag. Knappen kræver 6 til 9 spillere, for ligaen er 3 mod 3 og 4 mod 4.</li>
       <li><b>Lige hold:</b> siden prøver alle måder at dele de valgte i to hold (8 spillere kan deles på 35 måder) og vælger den,
         hvor vinderchancen ligger tættest på 50 %. Delinger, der højst er 2 procentpoint fra den mest lige, er lige gode, og der
         trækkes lod mellem dem. Tryk igen for et nyt bud. Når de lige gode er brugt, kommer de næstmest lige.</li>
@@ -220,6 +240,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
 </div>
 
 <script src="historie.js?v=1"></script>
+<script src="../liga/serier.js?v=1"></script>
 <script>
 // Team maker for D9 Streetball. Reads window.D9_DATA out of the stats page (../index.html) on every load, like the
 // fantasy page, so a new ./deploy.sh is all it takes. Strength = Elo per game, worked out here by eloPerGame(), the
@@ -231,6 +252,10 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
   const ELO_K = 32, ELO_N = 10, ELO_MIN = 3;   // as in eloRun() on the stats page
   const NEW_ELO = 1500;                        // players not in the stats yet
   const TOL_P = 0.02;                          // splits whose win chance is this close to the most even one's are just as even
+  const TOL_LIGA = 0.05;                       // ligahold: how much less even than the most even split a suggestion may be
+  const LIGA_W = [1, 3, 9];                    // value of one more series for a trio that has 0, 1 or 2 (3 or more: nothing)
+  const LIGA_MIN = 6, LIGA_MAX = 9;            // players; the league only counts 3v3 and 4v4 (with one rotating at most)
+  const PLAN_DAYS = 14;                        // a noted series is forgotten after this if its day never reaches the stats
   const BETA_DEFAULT = 3, BETA_MIN = 1, BETA_MAX = 6;  // win-chance scale; fitted on the games played, see fitBeta()
   const MAX_EXACT = 2e5;                       // above this many splits (over 20 players), search instead of trying them all
   const STORE = 'd9-hold-v1';
@@ -298,11 +323,12 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
   // ---------- state ----------
   let ELO = new Map(), KNOWN = [], UPDATED = '', GAMES = 0;
   let TR = null, HIST = [null, null];          // scouting traits from the stats page; the famous team each side resembles
+  let LIGA = null, PLAN = [];                  // LIGA: series per trio this season + days in the stats. PLAN: series noted on this phone
   const S = { sel: new Set(), guests: [], mode: null, queue: [], qi: 0, total: 0, teams: null, own: new Map(), ownStart: false };
   // S.own: Egne hold, player -> 1 or 2 (only players in S.sel); S.mode === 'own' while that view is on
 
   function save() {
-    try { localStorage.setItem(STORE, JSON.stringify({ sel: [...S.sel], guests: S.guests, own: Object.fromEntries(S.own), egne: S.mode === 'own' })); } catch (e) { /* private window: just don't remember */ }
+    try { localStorage.setItem(STORE, JSON.stringify({ sel: [...S.sel], guests: S.guests, plan: PLAN, own: Object.fromEntries(S.own), egne: S.mode === 'own' })); } catch (e) { /* private window: just don't remember */ }
   }
   function restore() {
     try {
@@ -312,6 +338,8 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
       for (const p of o.sel || []) if (KNOWN.includes(p) || S.guests.includes(p)) S.sel.add(p);
       for (const [p, t] of Object.entries(o.own || {})) if (S.sel.has(p) && (t === 1 || t === 2)) S.own.set(p, t);
       S.ownStart = o.egne === true;
+      const old = dayOf(Date.now() - PLAN_DAYS * 864e5);
+      PLAN = (Array.isArray(o.plan) ? o.plan : []).filter((x) => x && x.date > old && Array.isArray(x.t) && x.t.length === 2 && !(LIGA && LIGA.days.has(x.date)));
     } catch (e) { /* nothing remembered */ }
   }
   const rating = (p) => (ELO.has(p) ? ELO.get(p).elo : NEW_ELO);
@@ -347,10 +375,37 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     CAL = fitBeta(games, rows); BETA = CAL.beta;
     KNOWN = [...new Set((data.player_games || []).map((r) => r.player).filter(Boolean))].sort(sortDa);
     if (!KNOWN.length) return fail('Der er ingen spillere i stats endnu.');
+    await loadLeague(data.games || []);
     restore();
     setup();
     loadTraits();
   }
+
+  // ---------- the league (rules shared with ../liga/ through ../liga/serier.js) ----------
+  // the evening belongs to the day it started: a series after midnight still counts as the day before
+  const dayOf = (t) => { const d = new Date(t - 4 * 36e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const today = () => dayOf(Date.now());
+  const pairId = (ts) => ts.map(D9Liga.holdId).sort().join('|');
+  async function loadLeague(games) {
+    try {
+      const uden = await fetch('../liga/uden-video.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+      const now = D9Liga.saesonAf(today()), season = now < D9Liga.START ? D9Liga.START : now;
+      const all = D9Liga.kampe(games, uden).filter((k) => D9Liga.saesonAf(k.date) === season), count = new Map();
+      for (const s of D9Liga.serier(all)) if (s[6] === 1) for (const t of [s[2], s[3]]) for (const c of D9Liga.trioer(t)) count.set(c, (count.get(c) || 0) + 1);
+      LIGA = { count, days: new Set(all.map((k) => k.date)), all };
+    } catch (e) { LIGA = null; /* serier.js missing: the league button stays off, the rest works */ }
+  }
+  // series together per trio: the season's, plus the ones noted here that are not in the stats yet
+  function leagueCount() {
+    const c = new Map(LIGA.count);
+    for (const x of PLAN) for (const t of x.t) for (const k of D9Liga.trioer(t)) c.set(k, (c.get(k) || 0) + 1);
+    return c;
+  }
+  // match-ups already played or noted today: the same teams only count once a day
+  const playedToday = () => new Set([...PLAN.filter((x) => x.date === today()).map((x) => pairId(x.t)),
+    ...LIGA.all.filter((k) => k.date === today()).map((k) => pairId([k.winners, k.losers]))]);
+  const leagueSize = (n) => !!LIGA && n >= LIGA_MIN && n <= LIGA_MAX;
+  const leagueValue = (teams, count) => teams.reduce((s, t) => s + D9Liga.trioer(t).reduce((a, k) => a + (LIGA_W[count.get(k) || 0] || 0), 0), 0);
 
   // ---------- which famous team each side resembles ----------
   // The scouting report's z-scores (23 traits per player) are worked out by the stats page itself, so the page is opened
@@ -466,6 +521,10 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     $('#own-help').hidden = !own;
     $('#own').setAttribute('aria-pressed', String(own));
     $('#even').disabled = $('#random').disabled = n < 2;
+    $('#league').disabled = !leagueSize(n);
+    $('#league-msg').hidden = n < 2 || leagueSize(n);
+    $('#league-msg').textContent = !LIGA ? 'Kunne ikke hente ligaen, så "Lige hold til ligaen" er slået fra lige nu.'
+      : 'Ligaen er 3 mod 3 og 4 mod 4, så "Lige hold til ligaen" kræver ' + LIGA_MIN + ' til ' + LIGA_MAX + ' spillere.';
   }
   function selectionChanged() {
     if (S.mode === 'own') { syncOwn(); save(); drawPlayers(); return drawOwn(); }
@@ -490,7 +549,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
   function startOwn() {
     if (S.mode === 'own') return;
     // start from the suggestion on screen, if there is one, so it can be adjusted by hand
-    if (S.teams && (S.mode === 'even' || S.mode === 'random')) { S.own = new Map(); S.teams.forEach((t, i) => t.forEach((p) => S.own.set(p, i + 1))); }
+    if (S.teams && S.mode !== 'own') { S.own = new Map(); S.teams.forEach((t, i) => t.forEach((p) => S.own.set(p, i + 1))); }
     S.mode = 'own'; S.queue = [];
     selectionChanged();
   }
@@ -574,6 +633,66 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     S.teams = S.queue[S.qi].teams;
     drawResult();
   }
+  // Ligahold: among the splits at most TOL_LIGA from the most even one, the one that brings most trios closer to the
+  // league's minimum of series together. Match-ups already played today are left out.
+  function makeLeague() {
+    leaveOwn();
+    const ps = chosen();
+    if (!leagueSize(ps.length)) return;
+    if (S.mode !== 'league' || !S.queue.length) {
+      const count = leagueCount(), played = playedToday(), all = allSplits(ps);
+      let list = all.map((s) => ({ teams: teamsOf(ps, s), d: s.d })).filter((s) => !played.has(pairId(s.teams)));
+      S.repeat = !list.length;                  // every split has been played today: start over
+      if (S.repeat) list = all.map((s) => ({ teams: teamsOf(ps, s), d: s.d }));
+      const lim = edge(list[0].d) + TOL_LIGA + 1e-12;
+      list = shuffle(list.filter((s) => edge(s.d) <= lim));
+      for (const s of list) s.v = leagueValue(s.teams, count);
+      S.queue = list.sort((x, y) => y.v - x.v || x.d - y.d);
+      S.qi = 0; S.mode = 'league';
+    } else S.qi = (S.qi + 1) % S.queue.length;
+    S.teams = S.queue[S.qi].teams;
+    drawResult();
+  }
+  const names = (k) => { const a = k.split(',').sort(sortDa); return a.slice(0, -1).join(', ') + ' og ' + a[a.length - 1]; };
+  function drawLeague() {
+    const box = $('#liga'), ok = leagueSize(S.teams[0].length + S.teams[1].length) && Math.min(S.teams[0].length, S.teams[1].length) >= 3;
+    const noted = ok && playedToday().has(pairId(S.teams));
+    $('#play').hidden = !ok; $('#play').disabled = noted;
+    $('#play').textContent = noted ? 'Noteret i dag' : 'Vi spiller de her hold';
+    box.hidden = !ok || S.mode !== 'league';
+    if (box.hidden) return;
+    if (noted) return box.replaceChildren(el('h3', { textContent: 'Holdene er noteret' }), el('p', { textContent: S.repeat
+      ? 'I har spillet alle de opgør, der kan laves med de her spillere i dag. En serie mere med samme hold tæller ikke i ligaen.'
+      : 'Tryk "Lige hold til ligaen", når I er klar til næste serie. Så kommer der et nyt opgør.' }));
+    const count = leagueCount(), at = [[], [], []];
+    for (const t of S.teams) for (const k of D9Liga.trioer(t)) { const n = count.get(k) || 0; if (n < 3) at[n].push(k); }
+    const kids = [el('h3', { textContent: 'Det rykker i ligaen' })], n = (x, one, many) => (x === 1 ? 'Ét hold ' + one : x + ' hold ' + many);
+    if (at[2].length) kids.push(el('p', { textContent: 'Får deres 3. serie sammen og kommer med i tabellen:' }), el('ul', {}, at[2].map((k) => el('li', {}, [el('b', { textContent: names(k) })]))));
+    if (at[1].length) kids.push(el('p', { textContent: n(at[1].length, 'får sin 2. serie sammen og mangler så kun én.', 'får deres 2. serie sammen og mangler så kun én.') }));
+    if (at[0].length) kids.push(el('p', { textContent: n(at[0].length, 'får sin første serie sammen.', 'får deres første serie sammen.') }));
+    if (kids.length === 1) kids.push(el('p', { textContent: 'Alle hold her har allerede 3 serier sammen, så serien tæller kun på deres snit.' }));
+    box.replaceChildren(...kids);
+  }
+  function drawToday() {
+    const list = PLAN.filter((x) => x.date === today());
+    $('#today').hidden = !list.length;
+    $('#today-list').replaceChildren(...list.map((x) => {
+      const b = el('button', { className: 'd9-btn small', type: 'button', textContent: 'Fjern' }), txt = x.t.map((t) => t.join(', ')).join(' mod ');
+      b.setAttribute('aria-label', 'Fjern serien ' + txt);
+      b.addEventListener('click', () => { PLAN = PLAN.filter((y) => y !== x); planChanged(); });
+      return el('li', {}, [el('span', { textContent: txt }), b]);
+    }));
+  }
+  function planChanged() {
+    if (S.mode === 'league') S.queue = [];      // the next press works out new suggestions
+    save(); drawToday();
+    if (S.teams) drawResult();
+  }
+  function notePlayed() {
+    if (!S.teams || playedToday().has(pairId(S.teams))) return;
+    PLAN.push({ date: today(), t: S.teams.map((t) => strongFirst(t)) });
+    planChanged();
+  }
   function makeRandom() {
     leaveOwn();
     const ps = shuffle(chosen()), a = Math.ceil(ps.length / 2);
@@ -652,6 +771,11 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
           : q.tie ? ' Tryk "Lige hold" igen for det næstmest lige bud.' : ' Tryk "Lige hold" igen for næste bud.';
       }
       $('#verdict').replaceChildren(first + ': forskel ', el('b', { textContent: gapTxt }), '.' + next);
+    } else if (S.mode === 'league') {
+      $('#result-h').textContent = 'Lige hold til ligaen';
+      $('#result-sub').textContent = S.queue.length > 1 ? 'Bud ' + (S.qi + 1) + ' af ' + S.queue.length : '';
+      const left = edge(gap) > 0.1 && PLAN.some((x) => x.date === today());
+      $('#verdict').replaceChildren('Forskel ', el('b', { textContent: gapTxt }), '.' + (left ? ' De mere lige opgør har I spillet i dag, og de tæller kun én gang.' : ''));
     } else if (S.mode === 'own') {
       $('#result-h').textContent = 'Egne hold';
       $('#result-sub').textContent = t1.length + ' mod ' + t2.length;
@@ -663,8 +787,9 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
       $('#verdict').replaceChildren('Ren lodtrækning: forskel ', el('b', { textContent: gapTxt }),
         edge(gap) <= TOL_P ? ' – det blev faktisk lige.' : '. Tryk igen for en ny lodtrækning.');
     }
-    $('#again').textContent = S.mode === 'even' ? 'Nyt lige bud' : 'Ny lodtrækning';
-    $('#again').hidden = S.mode === 'own' || (S.mode === 'even' && S.queue.length < 2);
+    drawLeague();
+    $('#again').textContent = S.mode === 'even' ? 'Nyt lige bud' : S.mode === 'league' ? 'Næste bud' : 'Ny lodtrækning';
+    $('#again').hidden = S.mode === 'own' || (S.mode === 'even' && S.queue.length < 2) || (S.mode === 'league' && S.queue.length === 1);
     $('#copied').textContent = '';
     const box = $('#result'), was = box.hidden;
     box.hidden = false;
@@ -691,7 +816,8 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
   function setup() {
     const known = KNOWN.filter((p) => ELO.has(p)).length;
     $('#take').replaceChildren('Vælg hvem der er mødt op, og lav to hold: ', el('b', { textContent: 'tilfældigt' }), ' eller ',
-      el('b', { textContent: 'så lige som muligt' }), ' efter Elo pr. kamp (' + known + ' spillere, ' + GAMES + ' kampe). Eller sæt ',
+      el('b', { textContent: 'så lige som muligt' }), ' efter Elo pr. kamp (' + known + ' spillere, ' + GAMES + ' kampe). ',
+      el('b', { textContent: 'Lige hold til ligaen' }), ' sørger også for, at flere hold når 3 serier sammen. Eller sæt ',
       el('b', { textContent: 'egne hold' }), ' og se deres vinderchance.');
     $('#players').addEventListener('click', (e) => {
       const drop = e.target.closest('[data-drop]');
@@ -708,10 +834,12 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     $('#add').addEventListener('click', addNames);
     $('#add-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addNames(); } });
     $('#even').addEventListener('click', makeEven);
+    $('#league').addEventListener('click', makeLeague);
+    $('#play').addEventListener('click', notePlayed);
     $('#random').addEventListener('click', makeRandom);
     $('#own').addEventListener('click', startOwn);
     $('#copy').addEventListener('click', copyTeams);
-    $('#again').addEventListener('click', () => (S.mode === 'even' ? makeEven() : makeRandom()));
+    $('#again').addEventListener('click', () => (S.mode === 'even' ? makeEven() : S.mode === 'league' ? makeLeague() : makeRandom()));
     const b = String(BETA).replace('.', ',');
     $('#beta').textContent = b;
     $('#beta-how').textContent = CAL.n
@@ -722,7 +850,7 @@ body { background: var(--color-bg); color: var(--color-fg); font-family: var(--f
     for (const id of ['who-card', 'actions', 'how']) $('#' + id).hidden = false;
     $('#foot').textContent = 'Elo pr. kamp fra stats-siden' + (UPDATED ? ' (opdateret ' + UPDATED + ')' : '') + ', hentet kl. '
       + new Date().toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' }) + '.';
-    drawPlayers();
+    drawPlayers(); drawToday();
     if (S.ownStart) startOwn();
   }
 

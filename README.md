@@ -46,7 +46,7 @@ felterne `STL`, `BLK` og `TOV`.
 finalerunde sidste spilledag. Siden henter kampene fra `index.html`, hver gang den åbnes, så den følger med efter `./deploy.sh`.
 En sæson er som på resten af siden januar til juni (H1) og juli til december (H2). Reglerne (Jacob 27. dec. 2026): der spilles
 bedst af 3, og kun den første serie pr. dag med præcis de samme hold tæller; 3v3 og 4v4 er én fælles liga, hvor serien tæller for alle trioer på
-samme side. Sejr giver 3 point, nederlag 2-1 giver 1. Et hold skal have mindst 3 serier sammen (`MIN_SERIER`).
+samme side. Sejr giver 3 point, nederlag 2-1 giver 1. Et hold skal have mindst 3 serier sammen (`MIN_SERIER` i `liga/serier.js`).
 Kampe fra dage uden video skrives i `liga/uden-video.json` med samme felter som `games` i `index.html`:
 `{"date":"2027-01-11","session":"11. jan","game_no":1,"format":"3v3","winners":["A","B","C"],"losers":["D","E","F"],"score_w":11,"score_l":8}`.
 Er dagen også i `index.html`, bruges kampene derfra. Menupunktet sættes ind af `forside.js`.
@@ -62,6 +62,12 @@ serien, delt i 2–0 og 2–1, og chancen for en tredje kamp. Det regnes ud fra 
 2 × p × p × (1 − p)), hver kamp for sig; `bestOf3()` afrunder, så de fire udfald giver 100. Det står også i den kopierede tekst.
 Siden henter tallene fra `index.html`, hver gang den åbnes, ligesom fantasy. `eloPerGame()` i `hold/index.html` er en tvilling
 af `eloRun()` i dashboardets `index.html`, så ret begge, hvis Elo-reglen ændres. Valget huskes i browseren (localStorage).
+
+**Lige hold til ligaen** (30. dec.): knappen vælger blandt de delinger, der højst er 5 procentpoint fra den mest lige
+(`TOL_LIGA`), den, der bringer flest trioer tættere på ligaens 3 serier sammen (vægt 1, 3 og 9 for en trio med 0, 1 og 2
+serier, `LIGA_W`). Kræver 6 til 9 spillere. "Vi spiller de her hold" noterer serien på telefonen, så samme opgør ikke foreslås
+igen den dag; noten glemmes, når dagen er i stats, eller efter 14 dage. Hvad der tæller som en serie, står ét sted,
+`liga/serier.js`, som både ligasiden og holdgeneratoren bruger (ret `?v=` begge steder, når filen ændres).
 
 **Minder om (20. nov.):** under hvert hold står det kendte NBA-hold, holdet ligner mest: et par for to spillere, en trio for
 tre, en kvartet for fire og en femmer for fem (andre størrelser får ingen). Listen ligger i `hold/historie.js` (spillere med
